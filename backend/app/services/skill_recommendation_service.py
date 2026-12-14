@@ -40,11 +40,15 @@ def get_full_catalog() -> Dict[str, Any]:
     catalog = _load_local_catalog()
     live_resources = _fetch_live_creator_resources()
     if live_resources:
-        existing_ids = {r["id"] for r in catalog["learning_resources"]}
-        merged = list(catalog["learning_resources"])
-        for lr in live_resources:
-            if lr.get("id") not in existing_ids:
-                merged.append(lr)
+        seen = set()
+        merged = []
+        # Prefer live Supabase rows (which may include updated affiliate URLs & creator trainings)
+        for lr in live_resources + catalog["learning_resources"]:
+            key = lr.get("slug") or lr.get("id") or f"{lr.get('track_id')}-{lr.get('title')}"
+            if key in seen:
+                continue
+            seen.add(key)
+            merged.append(lr)
         catalog["learning_resources"] = merged
     return catalog
 

@@ -31,16 +31,16 @@ export async function fetchLiveCreatorResources() {
 
 export function mergeResources(liveResources = []) {
   if (!liveResources || liveResources.length === 0) return BASE_LEARNING_RESOURCES;
-  const existingIds = new Set(BASE_LEARNING_RESOURCES.map((r) => r.id));
-  const merged = [...liveResources, ...BASE_LEARNING_RESOURCES.filter((r) => !existingIds.has(r.id))];
-  // Ensure uniqueness by id
+  // Deduplicate by slug || id (Supabase rows have UUID id + slug matching local JSON id)
   const seen = new Set();
-  return merged.filter((item) => {
-    const key = item.id || `${item.track_id}-${item.title}`;
-    if (seen.has(key)) return false;
+  const merged = [];
+  for (const item of [...liveResources, ...BASE_LEARNING_RESOURCES]) {
+    const key = item.slug || item.id || `${item.track_id}-${item.title}`;
+    if (seen.has(key)) continue;
     seen.add(key);
-    return true;
-  });
+    merged.push(item);
+  }
+  return merged;
 }
 
 function getMatchingDegreePrograms(track) {
