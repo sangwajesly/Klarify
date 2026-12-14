@@ -78,8 +78,21 @@ const Layout = ({
   }, []);
   const navigate = useNavigate();
 
+  const [signingOut, setSigningOut] = useState(false);
+
   const handleSignOut = async () => {
-    await signOut();
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await signOut();
+    } catch (err) {
+      console.error("Sign out error:", err);
+    } finally {
+      setIsProfileOpen(false);
+      setIsMobileMenuOpen(false);
+      setSigningOut(false);
+      navigate("/", { replace: true });
+    }
   };
 
   return (
@@ -162,7 +175,7 @@ const Layout = ({
                           <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1">Signed in as</p>
                           <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{user.email}</p>
                         </div>
-                        <div className="p-2">
+                        <div className="p-2 space-y-1">
                           <Link
                             to="/profile"
                             onClick={() => setIsProfileOpen(false)}
@@ -171,17 +184,36 @@ const Layout = ({
                             <User size={16} />
                             {t("nav.profile")}
                           </Link>
+                          {user.user_metadata?.user_type === "INSTITUTION_ADMIN" && (
+                            <Link
+                              to="/partner/dashboard"
+                              onClick={() => setIsProfileOpen(false)}
+                              className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-primary-50 dark:hover:bg-primary-900/40 hover:text-primary-600 dark:hover:text-secondary-400 rounded-xl transition-colors"
+                            >
+                              <User size={16} />
+                              Partner Dashboard
+                            </Link>
+                          )}
+                          {user.email?.toLowerCase() === "adminklarify@gmail.com" && (
+                            <Link
+                              to="/admin/guides"
+                              onClick={() => setIsProfileOpen(false)}
+                              className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-primary-600 dark:text-secondary-400 hover:bg-primary-50 dark:hover:bg-primary-900/40 rounded-xl transition-colors"
+                            >
+                              <User size={16} />
+                              Admin Guides Panel
+                            </Link>
+                          )}
                         </div>
                         <div className="p-2 border-t border-slate-100 dark:border-slate-800">
                           <button
-                            onClick={() => {
-                              handleSignOut();
-                              setIsProfileOpen(false);
-                            }}
-                            className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 rounded-xl transition-colors"
+                            type="button"
+                            disabled={signingOut}
+                            onClick={handleSignOut}
+                            className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                            {t("nav.signOut")}
+                            {signingOut ? "Signing out..." : t("nav.signOut")}
                           </button>
                         </div>
                       </motion.div>
@@ -362,13 +394,11 @@ const Layout = ({
                     </Link>
                     <button
                       type="button"
-                      onClick={() => {
-                        handleSignOut();
-                        setIsMobileMenuOpen(false);
-                      }}
-                      className="text-left text-base font-medium text-red-500 hover:text-red-600 transition-colors"
+                      disabled={signingOut}
+                      onClick={handleSignOut}
+                      className="text-left text-base font-medium text-red-500 hover:text-red-600 transition-colors disabled:opacity-50 cursor-pointer"
                     >
-                      {t("nav.signOut")}
+                      {signingOut ? "Signing out..." : t("nav.signOut")}
                     </button>
                   </>
                 ) : (

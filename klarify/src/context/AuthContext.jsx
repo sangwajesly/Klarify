@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
+import queryClient from "../services/queryClient";
 
 const AuthContext = createContext(null);
 
@@ -92,8 +93,41 @@ export function AuthProvider({ children }) {
   };
 
   const signOut = async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) throw error;
+    try {
+      // Attempt global sign-out first; fall back to local sign-out if offline or session expired
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+      }
+    } catch {
+      await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+    } finally {
+      // Always clear in-memory auth state, cached queries, and leftover session keys
+      setUser(null);
+      setSession(null);
+      try {
+        queryClient.clear();
+      } catch {
+        // Ignore queryClient errors
+      }
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
+            localStorage.removeItem(k);
+          }
+        });
+        [
+          "flow_persona",
+          "flow_track",
+          "flow_subjects",
+          "flow_interest",
+          "flow_user_skills",
+          "flow_user_preferences",
+        ].forEach((k) => sessionStorage.removeItem(k));
+      } catch {
+        // Ignore storage errors
+      }
+    }
   };
 
   const signInWithGoogle = async () => {
