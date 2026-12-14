@@ -38,21 +38,27 @@ const PersonaCard = ({
   subtitle,
   highlight,
   selected,
+  disabled = false,
   onClick,
 }) => (
   <button
     type="button"
-    onClick={onClick}
-    className={`group relative w-full flex flex-col justify-between p-5 sm:p-6 rounded-3xl border text-left transition-all duration-200 cursor-pointer select-none min-h-[180px] sm:min-h-[220px] ${
-      selected
-        ? "border-secondary-500 bg-secondary-500/10 dark:bg-secondary-500/15 shadow-md shadow-secondary-500/10 ring-2 ring-secondary-500"
-        : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 hover:shadow-xs"
+    disabled={disabled}
+    onClick={disabled ? undefined : onClick}
+    className={`group relative w-full flex flex-col justify-between p-5 sm:p-6 rounded-3xl border text-left transition-all duration-200 select-none min-h-[180px] sm:min-h-[220px] ${
+      disabled
+        ? "border-slate-200/70 dark:border-slate-800/70 bg-slate-100/70 dark:bg-slate-900/40 opacity-60 cursor-not-allowed"
+        : selected
+        ? "cursor-pointer border-secondary-500 bg-secondary-500/10 dark:bg-secondary-500/15 shadow-md shadow-secondary-500/10 ring-2 ring-secondary-500"
+        : "cursor-pointer border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 hover:shadow-xs"
     }`}
   >
     <div className="flex items-start justify-between w-full mb-4">
       <div
         className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
-          selected
+          disabled
+            ? "bg-slate-200/80 dark:bg-slate-800 text-slate-400 dark:text-slate-500"
+            : selected
             ? "bg-secondary-500 text-slate-950 font-black shadow-xs"
             : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-primary-50 dark:group-hover:bg-primary-950/60 group-hover:text-primary-600 dark:group-hover:text-secondary-400"
         }`}
@@ -62,26 +68,36 @@ const PersonaCard = ({
 
       <div className="flex items-center gap-2">
         {badge && (
-          <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+          <span
+            className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
+              disabled
+                ? "bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300"
+                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+            }`}
+          >
             {badge}
           </span>
         )}
-        <div
-          className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border transition-all ${
-            selected
-              ? "bg-secondary-500 text-slate-950 border-secondary-500 shadow-xs"
-              : "border-slate-300 dark:border-slate-600 group-hover:border-slate-400"
-          }`}
-        >
-          {selected && <Check size={14} className="stroke-[3]" />}
-        </div>
+        {!disabled && (
+          <div
+            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border transition-all ${
+              selected
+                ? "bg-secondary-500 text-slate-950 border-secondary-500 shadow-xs"
+                : "border-slate-300 dark:border-slate-600 group-hover:border-slate-400"
+            }`}
+          >
+            {selected && <Check size={14} className="stroke-[3]" />}
+          </div>
+        )}
       </div>
     </div>
 
     <div>
       <h3
         className={`font-bold text-base sm:text-lg mb-1.5 transition-colors ${
-          selected
+          disabled
+            ? "text-slate-500 dark:text-slate-400"
+            : selected
             ? "text-slate-900 dark:text-white"
             : "text-slate-800 dark:text-slate-200 group-hover:text-primary-600 dark:group-hover:text-secondary-400"
         }`}
@@ -93,7 +109,13 @@ const PersonaCard = ({
       </p>
 
       {highlight && (
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-primary-600 dark:text-secondary-400">
+        <span
+          className={`inline-flex items-center gap-1 text-[11px] font-bold ${
+            disabled
+              ? "text-slate-400 dark:text-slate-500"
+              : "text-primary-600 dark:text-secondary-400"
+          }`}
+        >
           <Sparkles size={12} />
           {highlight}
         </span>
@@ -165,7 +187,16 @@ const InputFlow = () => {
   const { t } = useLanguage();
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const step = parseInt(searchParams.get("step")) || 1;
+  const rawStep = parseInt(searchParams.get("step"), 10) || 1;
+
+  const [persona, setPersona] = useState(() => {
+    const saved = sessionStorage.getItem("flow_persona") || "";
+    return saved === "graduate" ? "" : saved;
+  });
+
+  const totalSteps = persona === "professional" ? 3 : 4;
+  const step = !persona ? 1 : Math.min(Math.max(rawStep, 1), totalSteps);
+
   const [direction, setDirection] = useState(1);
   const prevStepRef = useRef(step);
 
@@ -178,6 +209,18 @@ const InputFlow = () => {
     prevStepRef.current = step;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [step]);
+
+  useEffect(() => {
+    if (rawStep !== step) {
+      setSearchParams(
+        (prev) => {
+          prev.set("step", step.toString());
+          return prev;
+        },
+        { replace: true }
+      );
+    }
+  }, [rawStep, step, setSearchParams]);
 
   const setStep = (newStep, replace = false) => {
     setSearchParams(
@@ -192,9 +235,6 @@ const InputFlow = () => {
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const [persona, setPersona] = useState(
-    () => sessionStorage.getItem("flow_persona") || ""
-  );
   const [track, setTrack] = useState(
     () => sessionStorage.getItem("flow_track") || ""
   );
@@ -393,8 +433,6 @@ const InputFlow = () => {
     { question: t("flow.faq.q4"), answer: t("flow.faq.a4") },
   ];
 
-  const totalSteps = !persona || persona === "highschool" ? 4 : 3;
-
   // Validation rules for Next / Submit action
   const canProceed = () => {
     if (step === 1) return !!persona;
@@ -530,19 +568,12 @@ const InputFlow = () => {
 
                     <PersonaCard
                       icon={BookOpen}
-                      badge="Degrees & Concours"
+                      badge="Coming Soon"
                       title={t("flow.persona.graduate.title")}
-                      subtitle="Undergraduate student or degree holder. Explore competitive civil service concours (ENAM, IRIC, FMSB), postgraduate master's degrees, or conversion paths."
-                      highlight="Postgraduate & Concours"
-                      selected={persona === "graduate"}
-                      onClick={() => {
-                        if (persona !== "graduate") {
-                          setPersona("graduate");
-                          setTrack("");
-                          setSelectedSubjects([]);
-                          setInterest([]);
-                        }
-                      }}
+                      subtitle="Undergraduate student or degree holder. Postgraduate master's degrees and civil service concours recommendations are temporarily paused while we expand this catalog."
+                      highlight="Temporarily Unavailable"
+                      selected={false}
+                      disabled={true}
                     />
 
                     <PersonaCard

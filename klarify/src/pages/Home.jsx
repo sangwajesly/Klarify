@@ -345,42 +345,36 @@ const Home = () => {
                 </div>
               </div>
 
-              {/* Card 2: Soft Pastel Lavender/Sky (Bachelor's Degree Holders) */}
+              {/* Card 2: Soft Pastel Lavender/Sky (Bachelor's Degree Holders - Temporarily Disabled) */}
               <div
-                onClick={() => {
-                  sessionStorage.setItem('flow_persona', 'graduate');
-                  navigate("/flow?step=2");
-                }}
-                className="p-8 rounded-[2rem] bg-[#E9EBF4] text-slate-900 flex flex-col justify-between min-h-[260px] shadow-lg shadow-black/5 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 cursor-pointer group"
+                aria-disabled="true"
+                className="p-8 rounded-[2rem] bg-[#E9EBF4]/75 text-slate-700 flex flex-col justify-between min-h-[260px] shadow-md shadow-black/5 opacity-75 cursor-not-allowed select-none"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-600 block mb-1">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-1">
                         Bachelor's Graduates
                       </span>
-                      <h3 className="text-xl font-black text-slate-950 tracking-tight leading-snug">
+                      <h3 className="text-xl font-black text-slate-700 tracking-tight leading-snug">
                         Master&apos;s & Postgraduates
                       </h3>
                     </div>
                     <img
                       src={studentPraise}
                       alt="Graduate student"
-                      className="w-11 h-11 rounded-full object-cover ring-2 ring-white/80 shadow-xs shrink-0"
+                      className="w-11 h-11 rounded-full object-cover ring-2 ring-white/80 shadow-xs shrink-0 grayscale-[35%]"
                     />
                   </div>
-                  <p className="text-slate-800 text-xs sm:text-sm leading-relaxed font-medium">
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
                     Discover specialized master&apos;s degrees, professional postgraduate concours, and research tracks to elevate your academic and technical specialization.
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between mt-6 pt-4 border-t border-black/10">
-                  <span className="text-xs font-bold text-slate-900 group-hover:underline">
-                    Explore Master&apos;s Paths
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                    Coming Soon
                   </span>
-                  <div className="w-10 h-10 rounded-full bg-white shadow-xs flex items-center justify-center text-slate-950 group-hover:scale-110 transition-transform shrink-0">
-                    <ArrowRight size={15} className="stroke-[2.5]" />
-                  </div>
                 </div>
               </div>
 

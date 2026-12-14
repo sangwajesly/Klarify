@@ -222,16 +222,14 @@
 @keyframes softFadeLift {
   0% {
     opacity: 0;
-    transform: translateY(8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .animate-soft-enter {
-  animation: softFadeLift 380ms var(--ease-out-expo) both;
+  animation: softFadeLift 260ms ease-out;
 }
 
 /* Slide transitions for card slider */

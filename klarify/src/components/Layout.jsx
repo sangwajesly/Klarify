@@ -467,7 +467,7 @@ const Layout = ({
 
       {/* Page Content */}
       <main
-        className={`flex-1 animate-soft-enter ${
+        className={`flex-1 ${
           fullScreen ? "h-full max-h-screen overflow-hidden flex flex-col" : ""
         } ${noPadding ? "" : "max-w-7xl w-full mx-auto px-6 md:px-12 pt-6 md:pt-8 pb-12"}`}
       >

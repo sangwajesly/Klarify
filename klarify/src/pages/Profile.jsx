@@ -435,31 +435,27 @@ const Profile = () => {
                 </div>
               </div>
 
-              {/* Track 2: Bachelor's Graduates */}
+              {/* Track 2: Bachelor's Graduates (Temporarily Disabled) */}
               <div
-                onClick={() => {
-                  sessionStorage.setItem("flow_persona", "graduate");
-                  navigate("/flow?step=2");
-                }}
-                className="p-4 rounded-2xl bg-[#E9EBF4]/50 dark:bg-slate-800/60 border border-[#E9EBF4] dark:border-slate-700 hover:border-primary-500/50 transition-all cursor-pointer group flex flex-col justify-between"
+                aria-disabled="true"
+                className="p-4 rounded-2xl bg-[#E9EBF4]/40 dark:bg-slate-800/40 border border-[#E9EBF4] dark:border-slate-700/70 opacity-65 cursor-not-allowed select-none flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-primary-500 dark:text-sky-400">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Graduates
                     </span>
-                    <BookOpen size={14} className="text-primary-500 dark:text-sky-400" />
+                    <BookOpen size={14} className="text-slate-400 dark:text-slate-500" />
                   </div>
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">
                     Master&apos;s & Postgraduates
                   </h4>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
                     Explore specialized professional master&apos;s degrees, research cycles, and postgraduate concours.
                   </p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11px] font-bold text-primary-600 dark:text-sky-300 group-hover:underline">
-                  <span>Explore Master&apos;s</span>
-                  <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                <div className="mt-3 pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                  <span>Coming Soon</span>
                 </div>
               </div>
 
