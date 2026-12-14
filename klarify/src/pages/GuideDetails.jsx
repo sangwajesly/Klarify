@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Compass } from "lucide-react";
+import { ArrowLeft, ArrowRight, Compass, Share2, Sparkles, ShieldCheck } from "lucide-react";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
 import {
   fetchGuideBySlug,
   fetchFeaturedInstitutions,
   fetchGuides,
+  checkIsPlatformAdmin,
 } from "../services/api";
+import { useAuth } from "../context/AuthContext";
+import { formatGuideForWhatsApp, openWhatsAppShare } from "../utils/whatsappShare";
 
 // Interactive Stream Matcher Widget within the dynamic template
 const StreamMatcherWidget = () => {
@@ -130,10 +133,29 @@ const StreamMatcherWidget = () => {
 const GuideDetails = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [relatedGuides, setRelatedGuides] = useState([]);
   const [featuredPartner, setFeaturedPartner] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+
+  useEffect(() => {
+    if (user) checkIsPlatformAdmin(user).then(setIsAdmin);
+    else setIsAdmin(false);
+  }, [user]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) return;
+      const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+      setReadProgress(pct);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setLoading(true);
@@ -232,34 +254,87 @@ const GuideDetails = () => {
         structuredData={articleSchema}
       />
 
+      {/* Reading Progress Bar */}
+      <div className="sticky top-0 left-0 right-0 h-1 bg-slate-200/40 dark:bg-slate-800 z-50">
+        <div
+          className="h-full bg-secondary-500 transition-all duration-150"
+          style={{ width: `${readProgress}%` }}
+        />
+      </div>
+
       {/* Guide Header Banner */}
-      <section className="bg-slate-950 text-white border-b border-slate-900 pt-28 pb-16 px-6 relative overflow-hidden">
+      <section className="bg-slate-950 text-white border-b border-slate-900 pt-14 sm:pt-20 pb-12 sm:pb-14 px-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-secondary-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-2xl mx-auto z-10 relative">
           <Link
             to="/guides"
-            className="inline-flex items-center gap-1.5 text-xs text-secondary-600 dark:text-secondary-400 font-bold uppercase tracking-widest mb-6 hover:text-secondary-500 dark:text-secondary-300 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-secondary-600 dark:text-secondary-400 font-bold uppercase tracking-widest mb-5 hover:text-secondary-500 dark:text-secondary-300 transition-colors"
           >
             <ArrowLeft size={12} />
             Back to Educational Guides
           </Link>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-tight mb-4">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight mb-4">
             {article.title}
           </h1>
-          <div className="flex items-center gap-3 text-xs text-slate-400 font-medium">
-            <span>By {article.author}</span>
-            <span>&bull;</span>
-            <span>{article.readTime}</span>
-            <span>&bull;</span>
-            <span>{article.date}</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-400 font-medium">
+              <span>By {article.author}</span>
+              {article.author_role && (
+                <span className="px-2 py-0.5 rounded-full bg-white/10 text-secondary-300 text-[10px] font-bold">
+                  {article.author_role}
+                </span>
+              )}
+              <span>&bull;</span>
+              <span>{article.readTime}</span>
+              <span>&bull;</span>
+              <span>{article.date}</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  openWhatsAppShare(formatGuideForWhatsApp(article), {
+                    location: "guide_details",
+                    slug: article.slug,
+                  })
+                }
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20ba56] text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                <Share2 size={13} />
+                <span>Share</span>
+              </button>
+              {isAdmin && (
+                <Link
+                  to={`/guides/write?edit=${article.slug}`}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold"
+                >
+                  <ShieldCheck size={13} className="text-secondary-400" />
+                  <span>Edit</span>
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Clean Single-Column Reading Body (Medium style) */}
-      <article className="bg-white dark:bg-slate-900 py-12 px-6">
-        <div className="max-w-2xl mx-auto text-slate-700 dark:text-slate-300 text-base sm:text-sm sm:text-base leading-relaxed space-y-6">
+      <article className="bg-white dark:bg-slate-900 py-10 sm:py-12 px-6">
+        <div className="max-w-2xl mx-auto text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed space-y-6">
+          {article.takeaways && article.takeaways.length > 0 && (
+            <div className="p-5 rounded-2xl bg-primary-50/70 dark:bg-primary-950/30 border border-primary-200/80 dark:border-primary-900/50">
+              <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-primary-700 dark:text-secondary-400 mb-2.5">
+                <Sparkles size={14} />
+                <span>Key Takeaways</span>
+              </div>
+              <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                {article.takeaways.map((point, idx) => (
+                  <li key={idx}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           {article.content.map((block, idx) => {
             switch (block.type) {
               case "p":

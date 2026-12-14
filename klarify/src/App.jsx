@@ -24,6 +24,8 @@ import CreatorTrainings from "./pages/CreatorTrainings";
 import PartnerLogin from "./pages/PartnerLogin";
 import GuideDetails from "./pages/GuideDetails";
 import Guides from "./pages/Guides";
+import GuideEditor from "./pages/GuideEditor";
+import AdminGuides from "./pages/AdminGuides";
 import SkillResults from "./pages/SkillResults";
 import InstallPrompt from "./components/InstallPrompt";
 import ScrollToTop from "./components/ScrollToTop";
@@ -76,7 +78,9 @@ function App() {
         <Route path="/programs" element={<Programs />} />
         <Route path="/programs/:id" element={<ProgramDetails />} />
         <Route path="/guides" element={<Guides />} />
+        <Route path="/guides/write" element={<GuideEditor />} />
         <Route path="/guides/:slug" element={<GuideDetails />} />
+        <Route path="/admin/guides" element={<AdminGuides />} />
         <Route
           path="/careers"
           element={<ComingSoon title="Career Pathways" />}

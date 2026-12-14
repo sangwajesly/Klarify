@@ -12,7 +12,9 @@ import {
   BookOpen,
   Loader2,
   CheckCircle2,
+  Share2,
 } from "lucide-react";
+import { formatProgramForWhatsApp, openWhatsAppShare } from "../utils/whatsappShare";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
 import ProgramCard from "../components/ProgramCard";
@@ -195,17 +197,32 @@ const ProgramDetails = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-3 w-full md:w-auto shrink-0 pt-2 md:pt-0">
+            <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto shrink-0 pt-2 md:pt-0">
+              <button
+                type="button"
+                onClick={() =>
+                  openWhatsAppShare(formatProgramForWhatsApp(program), {
+                    location: "program_details",
+                    program_id: program.id,
+                  })
+                }
+                className="p-3 rounded-xl bg-[#25D366] hover:bg-[#20ba56] text-white transition-all flex items-center gap-2 text-xs font-bold shadow-sm cursor-pointer"
+                aria-label="Share program on WhatsApp"
+              >
+                <Share2 size={16} />
+                <span>Share on WhatsApp</span>
+              </button>
+
               <button
                 onClick={handleToggleSave}
                 disabled={isSaving}
-                className={`p-3 rounded-xl border transition-all flex items-center gap-2 text-xs font-bold ${
+                className={`p-3 rounded-xl border transition-all flex items-center gap-2 text-xs font-bold cursor-pointer ${
                   isSaved
-                    ? "bg-secondary-500 border-secondary-500 text-white"
+                    ? "bg-secondary-500 border-secondary-500 text-slate-950"
                     : "bg-white/10 dark:bg-slate-900/10 border-white/20 text-white hover:bg-white/20 dark:bg-slate-900/20"
                 }`}
               >
-                <Bookmark size={18} className={isSaved ? "fill-current" : ""} />
+                <Bookmark size={16} className={isSaved ? "fill-current" : ""} />
                 <span>{isSaved ? "Saved" : "Save"}</span>
               </button>
 

@@ -731,6 +731,33 @@ export const recoverPartnerProfile = async (user) => {
   return institutionRecord;
 };
 
+const DEFAULT_GUIDE_COVER =
+  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop";
+
+const normalizeGuide = (g) => {
+  if (!g) return null;
+  return {
+    ...g,
+    readTime: g.readTime || g.read_time || "5 min read",
+    read_time: g.read_time || g.readTime || "5 min read",
+    image: g.image || DEFAULT_GUIDE_COVER,
+    date:
+      g.date ||
+      (g.created_at
+        ? new Date(g.created_at).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          })
+        : "Recently"),
+    author: g.author || "Klarify Team",
+    author_role: g.author_role || "Contributor",
+    takeaways: Array.isArray(g.takeaways) ? g.takeaways : [],
+    content: Array.isArray(g.content) ? g.content : [],
+    status: g.status || (g.published ? "published" : "pending_review"),
+  };
+};
+
 /**
  * Fetch all published educational guides from Supabase.
  * Gracefully falls back to local data if the database table is missing/empty.
@@ -743,18 +770,13 @@ export const fetchGuides = async () => {
       .eq("published", true)
       .order("created_at", { ascending: false });
 
-    if (error) {
-      console.warn("Supabase fetchGuides error, falling back to local data:", error);
-      return guidesData.filter(g => g.published);
+    if (error || !data || data.length === 0) {
+      return guidesData.filter((g) => g.published).map(normalizeGuide);
     }
-
-    if (!data || data.length === 0) {
-      return guidesData.filter(g => g.published);
-    }
-    return data;
+    return data.map(normalizeGuide);
   } catch (err) {
     console.warn("Exception during fetchGuides, falling back to local data:", err);
-    return guidesData.filter(g => g.published);
+    return guidesData.filter((g) => g.published).map(normalizeGuide);
   }
 };
 
@@ -770,17 +792,122 @@ export const fetchGuideBySlug = async (slug) => {
       .eq("slug", slug)
       .single();
 
-    if (error) {
-      console.warn(`Supabase fetchGuideBySlug error for ${slug}, falling back to local data:`, error);
-      return guidesData.find(g => g.slug === slug);
+    if (error || !data) {
+      return normalizeGuide(guidesData.find((g) => g.slug === slug));
     }
-
-    if (!data) {
-      return guidesData.find(g => g.slug === slug);
-    }
-    return data;
+    return normalizeGuide(data);
   } catch (err) {
     console.warn(`Exception during fetchGuideBySlug for ${slug}, falling back to local data:`, err);
-    return guidesData.find(g => g.slug === slug);
+    return normalizeGuide(guidesData.find((g) => g.slug === slug));
   }
+};
+
+/**
+ * Check if the currently logged-in user is a Klarify Platform Admin.
+ */
+export const checkIsPlatformAdmin = async (user) => {
+  if (!user?.email) return false;
+  const emailLower = user.email.toLowerCase();
+  try {
+    const { data, error } = await supabase
+      .from("platform_admins")
+      .select("email, role")
+      .ilike("email", emailLower)
+      .maybeSingle();
+
+    if (!error && data) return true;
+  } catch {
+    // Fallback check below
+  }
+  return emailLower === "adminklarify@gmail.com";
+};
+
+/**
+ * Fetch guides authored by the logged-in contributor.
+ */
+export const fetchMyGuides = async (userId) => {
+  if (!userId) return [];
+  const { data, error } = await supabase
+    .from("guides")
+    .select("*")
+    .eq("author_id", userId)
+    .order("updated_at", { ascending: false });
+
+  if (error) {
+    console.warn("fetchMyGuides error:", error);
+    return [];
+  }
+  return (data || []).map(normalizeGuide);
+};
+
+/**
+ * Admin: Fetch all guides across all statuses (pending_review, published, draft, rejected).
+ */
+export const fetchAllGuidesForAdmin = async () => {
+  const { data, error } = await supabase
+    .from("guides")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) throw error;
+  return (data || []).map(normalizeGuide);
+};
+
+/**
+ * Create or update an educational guide (Contributor or Admin).
+ */
+export const saveGuide = async (guidePayload, existingId = null) => {
+  const now = new Date().toISOString();
+  const payload = {
+    ...guidePayload,
+    updated_at: now,
+  };
+
+  if (existingId) {
+    const { data, error } = await supabase
+      .from("guides")
+      .update(payload)
+      .eq("id", existingId)
+      .select()
+      .single();
+    if (error) throw error;
+    return normalizeGuide(data);
+  }
+
+  const { data, error } = await supabase
+    .from("guides")
+    .insert([payload])
+    .select()
+    .single();
+  if (error) throw error;
+  return normalizeGuide(data);
+};
+
+/**
+ * Admin: Approve/Publish, Unpublish, or Reject a guide.
+ */
+export const updateGuideStatus = async (guideId, status, rejectionReason = null) => {
+  const isPublished = status === "published";
+  const { data, error } = await supabase
+    .from("guides")
+    .update({
+      status,
+      published: isPublished,
+      rejection_reason: rejectionReason,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", guideId)
+    .select()
+    .single();
+  if (error) throw error;
+  return normalizeGuide(data);
+};
+
+/**
+ * Admin or Draft Author: Permanently delete a guide.
+ */
+export const deleteGuide = async (guideId) => {
+  const { error } = await supabase.from("guides").delete().eq("id", guideId);
+  if (error) throw error;
+  return true;
 };

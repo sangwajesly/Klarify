@@ -11,9 +11,20 @@ import {
   Briefcase,
   Bookmark,
   MessageCircle,
+  Share2,
+  Check,
 } from "lucide-react";
+import { formatProgramForWhatsApp, openWhatsAppShare } from "../utils/whatsappShare";
 
-const ProgramCard = ({ program, isSaved, onSave, onRemove }) => {
+const ProgramCard = ({
+  program,
+  isSaved,
+  onSave,
+  onRemove,
+  selectable = false,
+  isSelected = false,
+  onToggleSelect,
+}) => {
   const navigate = useNavigate();
   const [expanded, setExpanded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -39,27 +50,65 @@ const ProgramCard = ({ program, isSaved, onSave, onRemove }) => {
   };
 
   return (
-    <div className="card overflow-hidden group">
+    <div
+      className={`card overflow-hidden group transition-all ${
+        selectable && isSelected
+          ? "ring-2 ring-[#25D366] border-[#25D366]/60"
+          : ""
+      }`}
+    >
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-        <div className="flex-1 pr-4">
-          <div className="flex items-start justify-between">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-secondary-400 transition-colors">
-              {program.name}
-            </h3>
-            {(onSave || onRemove) && (
+        <div className="flex-1 pr-2 sm:pr-4">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-start gap-2.5 min-w-0">
+              {selectable && (
+                <button
+                  type="button"
+                  onClick={() => onToggleSelect && onToggleSelect(program.id)}
+                  className={`mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-[#25D366] border-[#25D366] text-white"
+                      : "border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"
+                  }`}
+                  aria-label={isSelected ? "Deselect program for sharing" : "Select program for sharing"}
+                >
+                  {isSelected && <Check size={12} strokeWidth={3} />}
+                </button>
+              )}
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-secondary-400 transition-colors">
+                {program.name}
+              </h3>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0 ml-2">
               <button
-                onClick={handleToggleSave}
-                disabled={isSaving}
-                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors shrink-0 ml-4 ${
-                  isSaved
-                    ? "bg-secondary-100 dark:bg-secondary-950/50 text-secondary-900 dark:text-secondary-300 hover:bg-secondary-200 dark:hover:bg-secondary-900/60"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-600 dark:text-slate-400"
-                } ${isSaving ? "opacity-50 cursor-not-allowed" : ""}`}
-                aria-label={isSaved ? "Remove from saved" : "Save program"}
+                type="button"
+                onClick={() =>
+                  openWhatsAppShare(formatProgramForWhatsApp(program), {
+                    location: "program_card",
+                    program_id: program.id,
+                  })
+                }
+                className="w-9 h-9 rounded-full flex items-center justify-center bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-[#25D366] hover:text-white transition-colors cursor-pointer"
+                title="Share program on WhatsApp"
+                aria-label="Share program on WhatsApp"
               >
-                <Bookmark size={18} className={isSaved ? "fill-current" : ""} />
+                <Share2 size={16} />
               </button>
-            )}
+              {(onSave || onRemove) && (
+                <button
+                  onClick={handleToggleSave}
+                  disabled={isSaving}
+                  className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
+                    isSaved
+                      ? "bg-secondary-100 dark:bg-secondary-950/50 text-secondary-900 dark:text-secondary-300 hover:bg-secondary-200 dark:hover:bg-secondary-900/60"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-600 dark:text-slate-400"
+                  } ${isSaving ? "opacity-50 cursor-not-allowed" : ""}`}
+                  aria-label={isSaved ? "Remove from saved" : "Save program"}
+                >
+                  <Bookmark size={17} className={isSaved ? "fill-current" : ""} />
+                </button>
+              )}
+            </div>
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             <div className="inline-flex items-center gap-1.5 flex-wrap">

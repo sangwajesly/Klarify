@@ -22,8 +22,15 @@ import {
   Edit3,
   Check,
   RotateCcw,
-  BookOpen
+  BookOpen,
+  Share2,
+  Copy,
+  CheckSquare,
 } from "lucide-react";
+import {
+  formatProgramListForWhatsApp,
+  openWhatsAppShare,
+} from "../utils/whatsappShare";
 import { useAuth } from "../context/AuthContext";
 import { getSavedPrograms, removeSavedProgram } from "../services/api";
 import {
@@ -61,8 +68,52 @@ const Profile = () => {
   const [fullNameInput, setFullNameInput] = useState("");
   const [savingName, setSavingName] = useState(false);
 
-  // Program category filter
+  // Program category filter & WhatsApp multi-share state
   const [programFilter, setProgramFilter] = useState("all");
+  const [shareSelectMode, setShareSelectMode] = useState(false);
+  const [selectedShareIds, setSelectedShareIds] = useState(new Set());
+  const [copiedShareList, setCopiedShareList] = useState(false);
+
+  const handleToggleSelectShare = (programId) => {
+    setSelectedShareIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(programId)) next.delete(programId);
+      else next.add(programId);
+      return next;
+    });
+  };
+
+  const getProgramsToShare = () => {
+    if (shareSelectMode && selectedShareIds.size > 0) {
+      return filteredPrograms.filter((p) => selectedShareIds.has(p.id));
+    }
+    return filteredPrograms;
+  };
+
+  const handleShareSavedWhatsApp = () => {
+    const list = getProgramsToShare();
+    if (list.length === 0) return;
+    const senderName = user?.user_metadata?.full_name || "";
+    const text = formatProgramListForWhatsApp(list, senderName);
+    openWhatsAppShare(text, {
+      location: "profile_saved_list",
+      count: list.length,
+    });
+  };
+
+  const handleCopySavedSummary = async () => {
+    const list = getProgramsToShare();
+    if (list.length === 0) return;
+    const senderName = user?.user_metadata?.full_name || "";
+    const text = formatProgramListForWhatsApp(list, senderName);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedShareList(true);
+      setTimeout(() => setCopiedShareList(false), 2500);
+    } catch {
+      // Fallback
+    }
+  };
 
   // Redirect if unauthenticated
   useEffect(() => {
@@ -714,6 +765,73 @@ const Profile = () => {
               </div>
             </div>
 
+            {filteredPrograms.length > 0 && (
+              <div className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShareSelectMode((prev) => !prev);
+                      setSelectedShareIds(new Set());
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                      shareSelectMode
+                        ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-transparent"
+                        : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+                    }`}
+                  >
+                    <CheckSquare size={14} />
+                    <span>{shareSelectMode ? "Done Selecting" : "Select Programs"}</span>
+                  </button>
+
+                  {shareSelectMode && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (selectedShareIds.size === filteredPrograms.length) {
+                          setSelectedShareIds(new Set());
+                        } else {
+                          setSelectedShareIds(new Set(filteredPrograms.map((p) => p.id)));
+                        }
+                      }}
+                      className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                    >
+                      {selectedShareIds.size === filteredPrograms.length ? "Clear All" : "Select All"}
+                    </button>
+                  )}
+
+                  <span className="text-xs text-slate-600 dark:text-slate-400">
+                    {shareSelectMode
+                      ? `${selectedShareIds.size} selected`
+                      : `Share your shortlist with parents or guardians`}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopySavedSummary}
+                    disabled={shareSelectMode && selectedShareIds.size === 0}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  >
+                    {copiedShareList ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+                    <span>{copiedShareList ? "Copied!" : "Copy Text"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleShareSavedWhatsApp}
+                    disabled={shareSelectMode && selectedShareIds.size === 0}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba56] text-white text-xs font-bold shadow-xs disabled:opacity-40 transition-colors cursor-pointer"
+                  >
+                    <Share2 size={14} />
+                    <span>
+                      Share {shareSelectMode && selectedShareIds.size > 0 ? `(${selectedShareIds.size})` : "List"} on WhatsApp
+                    </span>
+                  </button>
+                </div>
+              </div>
+            )}
+
             {loading ? (
               <div className="flex justify-center items-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
                 <Loader2 className="animate-spin text-primary-500" size={24} />
@@ -726,6 +844,9 @@ const Profile = () => {
                     program={program}
                     isSaved={true}
                     onRemove={handleRemoveProgram}
+                    selectable={shareSelectMode}
+                    isSelected={selectedShareIds.has(program.id)}
+                    onToggleSelect={handleToggleSelectShare}
                   />
                 ))}
               </div>
