@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { Mail, Phone, Lock, User, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import { Mail, Phone, Lock, User, ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
 import Layout from "../components/Layout";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
@@ -15,28 +15,46 @@ const normalizePhone = (value) => {
 
 const SignUp = () => {
   const navigate = useNavigate();
-  const { signUp, signUpWithPhone, user } = useAuth();
+  const location = useLocation();
+  const { signUp, signUpWithPhone, signInWithOAuthProvider, user } = useAuth();
   const { t } = useLanguage();
+
+  const returnTo = location.state?.from || sessionStorage.getItem("post_login_redirect") || "/flow";
 
   const [formData, setFormData] = useState({
     fullName: "",
     identifier: "",
     password: "",
-    confirmPassword: "",
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
-  const [agreeToTerms, setAgreeToTerms] = useState(false);
   const [confirmationSent, setConfirmationSent] = useState(false);
   const [confirmedEmail, setConfirmedEmail] = useState("");
 
   const usingPhone = isPhone(formData.identifier);
 
   React.useEffect(() => {
-    if (user) navigate("/flow");
-  }, [user, navigate]);
+    if (user) {
+      sessionStorage.removeItem("post_login_redirect");
+      navigate(returnTo, { replace: true });
+    }
+  }, [user, navigate, returnTo]);
+
+  const handleGoogleSignUp = async () => {
+    setError("");
+    setGoogleLoading(true);
+    try {
+      if (returnTo && returnTo !== "/flow") {
+        sessionStorage.setItem("post_login_redirect", returnTo);
+      }
+      await signInWithOAuthProvider("google", returnTo);
+    } catch (err) {
+      setError(err.message || "Could not continue with Google. Please try again.");
+      setGoogleLoading(false);
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -68,14 +86,6 @@ const SignUp = () => {
       setError(t("auth.signUp.errors.passwordLength"));
       return false;
     }
-    if (formData.password !== formData.confirmPassword) {
-      setError(t("auth.signUp.errors.passwordMatch"));
-      return false;
-    }
-    if (!agreeToTerms) {
-      setError(t("auth.signUp.errors.agreeTerms"));
-      return false;
-    }
     return true;
   };
 
@@ -94,7 +104,8 @@ const SignUp = () => {
           formData.fullName,
         );
         if (session) {
-          navigate("/flow");
+          sessionStorage.removeItem("post_login_redirect");
+          navigate(returnTo, { replace: true });
         } else {
           setError(t("auth.signUp.messages.accountCreated"));
         }
@@ -105,7 +116,8 @@ const SignUp = () => {
           formData.fullName,
         );
         if (session) {
-          navigate("/flow");
+          sessionStorage.removeItem("post_login_redirect");
+          navigate(returnTo, { replace: true });
         } else {
           // Supabase sent a confirmation email : show the check-your-email screen
           setConfirmedEmail(formData.identifier);
@@ -230,12 +242,40 @@ const SignUp = () => {
               </p>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[2rem] p-8 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[2rem] p-6 sm:p-8 shadow-sm">
             {error && (
-              <div className="mb-6 p-4 bg-red-50 border border-red-100 rounded-2xl">
-                <p className="text-red-600 text-sm font-medium text-center">{error}</p>
+              <div className="mb-5 p-3.5 bg-red-50 border border-red-100 rounded-2xl">
+                <p className="text-red-600 text-xs sm:text-sm font-medium text-center">{error}</p>
               </div>
             )}
+
+            {/* 1-Tap Google Sign-Up (Fastest for Android Smartphone Users) */}
+            <button
+              type="button"
+              onClick={handleGoogleSignUp}
+              disabled={googleLoading || loading}
+              className="w-full py-3.5 px-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center gap-2.5 text-sm font-bold text-slate-800 dark:text-white transition-all shadow-2xs cursor-pointer disabled:opacity-50"
+            >
+              {googleLoading ? (
+                <Loader2 className="w-4 h-4 animate-spin text-slate-500" />
+              ) : (
+                <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                </svg>
+              )}
+              <span>Continue with Google (Fastest)</span>
+            </button>
+
+            <div className="my-5 flex items-center gap-3">
+              <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Or with Phone / Email
+              </span>
+              <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
+            </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -331,123 +371,40 @@ const SignUp = () => {
                 )}
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-2">
-                  {t("auth.signUp.confirmPassword")}
-                </label>
-                <div className="relative">
-                  <Lock
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                    size={18}
-                    aria-hidden="true"
-                  />
-                  <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    name="confirmPassword"
-                    value={formData.confirmPassword}
-                    onChange={handleChange}
-                    placeholder="••••••••"
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-2xl pl-12 pr-11 py-3.5 text-slate-900 dark:text-white font-medium text-sm focus:outline-none focus:border-secondary-500 focus:ring-4 focus:ring-secondary-500/10 transition-all placeholder:text-slate-400 placeholder:font-normal"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:text-slate-400 transition-colors"
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff size={18} />
-                    ) : (
-                      <Eye size={18} />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              <label className="flex items-start gap-3 cursor-pointer py-2 group">
-                <span className="relative flex items-center mt-0.5">
-                  <input
-                    type="checkbox"
-                    checked={agreeToTerms}
-                    onChange={(e) => setAgreeToTerms(e.target.checked)}
-                    className="peer sr-only"
-                  />
-                  <span className="w-5 h-5 rounded-md border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 peer-checked:bg-secondary-500 peer-checked:border-secondary-500 transition-colors flex items-center justify-center">
-                    <svg
-                      className="w-3 h-3 text-white hidden peer-checked:block"
-                      viewBox="0 0 10 10"
-                      fill="none"
-                    >
-                      <path
-                        d="M1.5 5L4 7.5L8.5 2.5"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </span>
-                <span className="text-slate-500 dark:text-slate-400 font-medium text-sm leading-relaxed group-hover:text-slate-700 dark:text-slate-300 transition-colors">
-                  {t("auth.signUp.agreeToTerms")}{" "}
-                  <Link
-                    to="/terms"
-                    className="text-secondary-600 dark:text-secondary-400 font-bold hover:text-secondary-600 dark:text-secondary-400 transition-colors"
-                  >
-                    {t("auth.termsLabel")}
-                  </Link>{" "}
-                  {t("auth.and")}{" "}
-                  <Link
-                    to="/privacy"
-                    className="text-secondary-600 dark:text-secondary-400 font-bold hover:text-secondary-600 dark:text-secondary-400 transition-colors"
-                  >
-                    {t("auth.privacyLabel")}
-                  </Link>
-                </span>
-              </label>
-
               <button
                 type="submit"
-                disabled={loading}
-                className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm py-4 rounded-2xl transition-colors duration-200 flex items-center justify-center gap-2 mt-6"
+                disabled={loading || googleLoading}
+                className="w-full bg-primary-500 hover:bg-primary-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm py-3.5 rounded-2xl transition-colors duration-200 flex items-center justify-center gap-2 mt-4 cursor-pointer"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">
-                    <svg
-                      className="animate-spin h-4 w-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                      />
-                    </svg>
+                    <Loader2 className="animate-spin h-4 w-4" />
                     {usingPhone
                       ? t("auth.signUp.sendingCode")
                       : t("auth.signUp.creating")}
                   </span>
                 ) : (
                   <>
-                    {usingPhone
-                      ? t("auth.signUp.sendVerificationCode")
-                      : t("auth.createAccount")}
+                    {t("auth.createAccount")}
                     <ArrowRight size={16} />
                   </>
                 )}
               </button>
+
+              <p className="text-[11px] text-center text-slate-500 dark:text-slate-400 leading-relaxed pt-1">
+                By creating an account, you agree to Klarify&apos;s{" "}
+                <Link to="/terms" className="text-primary-600 dark:text-secondary-400 font-semibold hover:underline">
+                  {t("auth.termsLabel")}
+                </Link>{" "}
+                {t("auth.and")}{" "}
+                <Link to="/privacy" className="text-primary-600 dark:text-secondary-400 font-semibold hover:underline">
+                  {t("auth.privacyLabel")}
+                </Link>
+                .
+              </p>
             </form>
 
-            <div className="my-8 flex items-center gap-4">
+            <div className="my-6 flex items-center gap-4">
               <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700" />
               <span className="text-slate-400 text-xs font-bold uppercase tracking-wider">
                 {t("auth.signUp.alreadyHaveAccount")}
@@ -457,17 +414,21 @@ const SignUp = () => {
 
             <Link
               to="/login"
-              className="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white dark:text-white hover:border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 dark:bg-slate-950 font-bold text-sm py-4 rounded-2xl transition-all duration-200 flex items-center justify-center"
+              state={location.state}
+              className="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-sm py-3.5 rounded-2xl transition-all duration-200 flex items-center justify-center"
             >
               {t("auth.signIn")}
             </Link>
           </div>
 
-          <p className="text-center text-slate-500 dark:text-slate-400 font-medium text-xs mt-6">
-            {t("auth.signUp.readyText")}{" "}
-            <span className="text-slate-900 dark:text-white font-bold">
-              {t("auth.signUp.readyAction")}
-            </span>
+          <p className="text-center text-slate-500 dark:text-slate-400 font-medium text-xs mt-5">
+            Represent a school, company, or teach a skill?{" "}
+            <Link
+              to="/partner/register"
+              className="text-primary-600 dark:text-secondary-400 font-bold hover:underline"
+            >
+              Register as a Partner &rarr;
+            </Link>
           </p>
         </div>
         </div>

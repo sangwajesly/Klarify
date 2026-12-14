@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { Mail, Phone, Lock, Eye, EyeOff, Loader2, ArrowRight } from "lucide-react";
 import Layout from "../components/Layout";
 import { useAuth } from "../context/AuthContext";
@@ -16,8 +16,13 @@ const normalizePhone = (value) => {
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { signIn, signInWithPhone, signInWithOAuthProvider, user } = useAuth();
   const { t } = useLanguage();
+
+  const returnTo =
+    location.state?.from || sessionStorage.getItem("post_login_redirect") || "/flow";
+  const fromAssessment = Boolean(location.state?.reason === "unlock_matches");
 
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -28,13 +33,21 @@ const Login = () => {
 
   const usingPhone = isPhone(identifier);
 
+  const resolveDestination = (loggedUser) => {
+    if (!loggedUser) return "/flow";
+    if (loggedUser.email?.toLowerCase() === "adminklarify@gmail.com") {
+      return "/profile";
+    }
+    if (loggedUser.user_metadata?.user_type === "INSTITUTION_ADMIN") {
+      return "/partner/dashboard";
+    }
+    return returnTo || "/flow";
+  };
+
   React.useEffect(() => {
     if (user) {
-      if (user.user_metadata?.user_type === "INSTITUTION_ADMIN") {
-        navigate("/partner/dashboard");
-      } else {
-        navigate("/flow");
-      }
+      sessionStorage.removeItem("post_login_redirect");
+      navigate(resolveDestination(user), { replace: true });
     }
   }, [user, navigate]);
 
@@ -42,17 +55,20 @@ const Login = () => {
     setError("");
     setSocialLoading(provider);
     try {
+      if (returnTo && returnTo !== "/flow") {
+        sessionStorage.setItem("post_login_redirect", returnTo);
+      }
       if (provider === "linkedin") {
         try {
-          await signInWithOAuthProvider("linkedin_oidc");
+          await signInWithOAuthProvider("linkedin_oidc", returnTo);
           return;
         } catch (oidcErr) {
           console.warn("linkedin_oidc error, trying legacy linkedin provider:", oidcErr);
-          await signInWithOAuthProvider("linkedin");
+          await signInWithOAuthProvider("linkedin", returnTo);
           return;
         }
       } else {
-        await signInWithOAuthProvider(provider);
+        await signInWithOAuthProvider(provider, returnTo);
       }
     } catch (err) {
       console.error(`${provider} OAuth error:`, err);
@@ -97,11 +113,8 @@ const Login = () => {
       }
 
       const loggedUser = loginData?.user;
-      if (loggedUser?.user_metadata?.user_type === "INSTITUTION_ADMIN") {
-        navigate("/partner/dashboard");
-      } else {
-        navigate("/flow");
-      }
+      sessionStorage.removeItem("post_login_redirect");
+      navigate(resolveDestination(loggedUser), { replace: true });
     } catch (err) {
       const msg = err.message || "";
       if (
@@ -192,7 +205,9 @@ const Login = () => {
                 Continue Your Path
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-normal">
-                Sign in to access your recommendations, saved courses, and dashboard.
+                {fromAssessment
+                  ? "Your subjects & interests are saved! Tap Google or sign in below to view your personalized university matches."
+                  : "Sign in to access your recommendations, saved courses, and dashboard."}
               </p>
             </div>
 

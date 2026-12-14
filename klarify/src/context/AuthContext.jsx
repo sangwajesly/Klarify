@@ -130,15 +130,18 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const signInWithGoogle = async () => {
-    return signInWithOAuthProvider("google");
+  const signInWithGoogle = async (redirectPath) => {
+    return signInWithOAuthProvider("google", redirectPath);
   };
 
-  const signInWithOAuthProvider = async (provider) => {
+  const signInWithOAuthProvider = async (provider, redirectPath) => {
+    const targetPath =
+      redirectPath || sessionStorage.getItem("post_login_redirect") || "/flow";
+    const safePath = targetPath.startsWith("/") ? targetPath : "/flow";
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${window.location.origin}/flow`,
+        redirectTo: `${window.location.origin}${safePath}`,
       },
     });
     if (error) throw error;

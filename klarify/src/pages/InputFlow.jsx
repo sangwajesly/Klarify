@@ -254,11 +254,22 @@ const InputFlow = () => {
     );
   }, [persona, track, selectedSubjects, interest, userSkills, skillPreferences]);
 
+  const autoSubmittedRef = useRef(false);
+
+  // Seamless return: if user just signed in to unlock Step 4 A-Level matches, auto-submit once
   useEffect(() => {
-    if (!authLoading && !user) {
-      navigate("/login", { state: { from: "/flow" } });
+    if (
+      !authLoading &&
+      user &&
+      searchParams.get("autoSubmit") === "1" &&
+      persona === "highschool" &&
+      interest.length > 0 &&
+      !autoSubmittedRef.current
+    ) {
+      autoSubmittedRef.current = true;
+      handleSubmit();
     }
-  }, [authLoading, user, navigate]);
+  }, [authLoading, user, searchParams, persona, interest]);
 
   const handleNext = () => {
     if (step === 1 && persona) {
@@ -305,6 +316,15 @@ const InputFlow = () => {
   const handleSubmit = async () => {
     if (interest.length === 0) return;
 
+    if (!user) {
+      const returnPath = "/flow?step=4&autoSubmit=1";
+      sessionStorage.setItem("post_login_redirect", returnPath);
+      navigate("/login", {
+        state: { from: returnPath, reason: "unlock_matches" },
+      });
+      return;
+    }
+
     setLoading(true);
     setSubmitError("");
     try {
@@ -325,7 +345,11 @@ const InputFlow = () => {
     } catch (error) {
       console.error(error);
       if (error.response?.status === 401) {
-        navigate("/login", { state: { from: "/flow" } });
+        const returnPath = "/flow?step=4&autoSubmit=1";
+        sessionStorage.setItem("post_login_redirect", returnPath);
+        navigate("/login", {
+          state: { from: returnPath, reason: "unlock_matches" },
+        });
       } else {
         setSubmitError("Failed to get recommendations. Please try again.");
       }
@@ -368,10 +392,6 @@ const InputFlow = () => {
     { question: t("flow.faq.q3"), answer: t("flow.faq.a3") },
     { question: t("flow.faq.q4"), answer: t("flow.faq.a4") },
   ];
-
-  if (authLoading || !user) {
-    return null;
-  }
 
   const totalSteps = !persona || persona === "highschool" ? 4 : 3;
 
