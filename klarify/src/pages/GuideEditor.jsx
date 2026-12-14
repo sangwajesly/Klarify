@@ -7,7 +7,13 @@ import {
   Send,
   Save,
   Heading2,
+  Heading3,
+  Bold,
+  Italic,
+  Underline,
+  Code,
   List,
+  ListOrdered,
   Quote,
   Compass,
   Sparkles,
@@ -20,6 +26,10 @@ import {
   Upload,
   Crop,
   Link2,
+  Video,
+  Image as ImageIcon,
+  Minus,
+  X,
 } from "lucide-react";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
@@ -33,6 +43,11 @@ import {
   deleteGuide,
 } from "../services/api";
 import { uploadGuideCoverImage } from "../utils/imageCrop";
+import {
+  renderInlineRichText,
+  parseVideoEmbedUrl,
+  sanitizeUrl,
+} from "../utils/richText";
 
 const CATEGORIES = [
   "Concours",
@@ -83,9 +98,15 @@ function parseTextToBlocks(rawText) {
       continue;
     }
 
-    if (line.startsWith("## ")) {
+    if (line.startsWith("### ")) {
+      flushList();
+      blocks.push({ type: "h3", text: line.slice(4).trim() });
+    } else if (line.startsWith("## ")) {
       flushList();
       blocks.push({ type: "h2", text: line.slice(3).trim() });
+    } else if (line === "---" || line === "***") {
+      flushList();
+      blocks.push({ type: "divider" });
     } else if (line.startsWith("> ")) {
       flushList();
       blocks.push({ type: "blockquote", text: line.slice(2).trim() });
@@ -101,6 +122,14 @@ function parseTextToBlocks(rawText) {
         subtext:
           "Use the Klarify Recommender to match your A-Level subjects or skills with verified programs and roadmaps.",
       });
+    } else if (/^\[!EMBED\]\(([^)\s]+)\)$/.test(line)) {
+      flushList();
+      const m = line.match(/^\[!EMBED\]\(([^)\s]+)\)$/);
+      blocks.push({ type: "embed", url: m[1].trim() });
+    } else if (/^!\[([^\]]*)\]\(([^)\s]+)\)$/.test(line)) {
+      flushList();
+      const m = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+      blocks.push({ type: "image", alt: m[1].trim(), url: m[2].trim() });
     } else if (line.startsWith("- ") || line.startsWith("* ")) {
       if (listItems.length > 0 && listOrdered) flushList();
       listOrdered = false;
@@ -126,8 +155,12 @@ function blocksToText(blocks = []) {
   return blocks
     .map((b) => {
       if (b.type === "h2") return `## ${b.text}`;
+      if (b.type === "h3") return `### ${b.text}`;
+      if (b.type === "divider") return "---";
       if (b.type === "blockquote") return `> ${b.text}`;
       if (b.type === "callout") return `[!TIP] ${b.text}`;
+      if (b.type === "embed" && b.url) return `[!EMBED](${b.url})`;
+      if (b.type === "image" && b.url) return `![${b.alt || ""}](${b.url})`;
       if (b.type === "widget" && b.widgetType === "flowCta") return "[!FLOW_CTA]";
       if (b.type === "list" && Array.isArray(b.items)) {
         return b.items
@@ -172,6 +205,13 @@ const GuideEditor = () => {
   const [coverError, setCoverError] = useState(null);
   const [showUrlInput, setShowUrlInput] = useState(false);
   const fileInputRef = useRef(null);
+  const bodyTextareaRef = useRef(null);
+  const [activeToolTray, setActiveToolTray] = useState(null); // null | "link" | "embed" | "image"
+  const [linkLabel, setLinkLabel] = useState("");
+  const [linkUrl, setLinkUrl] = useState("");
+  const [embedUrl, setEmbedUrl] = useState("");
+  const [inlineImgUrl, setInlineImgUrl] = useState("");
+  const [inlineImgCaption, setInlineImgCaption] = useState("");
   const [takeawaysText, setTakeawaysText] = useState("");
   const [bodyText, setBodyText] = useState("");
   const [saving, setSaving] = useState(false);
@@ -269,8 +309,109 @@ const GuideEditor = () => {
     [takeawaysText]
   );
 
-  const insertSnippet = (snippet) => {
-    setBodyText((prev) => (prev ? `${prev}\n\n${snippet}` : snippet));
+  const applyTextareaEdit = (nextText, selStart, selEnd) => {
+    setBodyText(nextText);
+    requestAnimationFrame(() => {
+      const el = bodyTextareaRef.current;
+      if (el) {
+        el.focus();
+        el.setSelectionRange(selStart, selEnd);
+      }
+    });
+  };
+
+  const wrapSelection = (prefix, suffix = prefix, placeholder = "text") => {
+    const el = bodyTextareaRef.current;
+    const start = el ? el.selectionStart : bodyText.length;
+    const end = el ? el.selectionEnd : bodyText.length;
+    const selected = bodyText.slice(start, end) || placeholder;
+    const next = bodyText.slice(0, start) + prefix + selected + suffix + bodyText.slice(end);
+    applyTextareaEdit(next, start + prefix.length, start + prefix.length + selected.length);
+  };
+
+  const prefixLines = (prefix, placeholder = "Text here", ordered = false) => {
+    const el = bodyTextareaRef.current;
+    const start = el ? el.selectionStart : bodyText.length;
+    const end = el ? el.selectionEnd : bodyText.length;
+    const selected = bodyText.slice(start, end);
+    const content = selected || placeholder;
+    const formatted = content
+      .split("\n")
+      .map((line, i) => (ordered ? `${i + 1}. ${line}` : `${prefix}${line}`))
+      .join("\n");
+    const needsLeadingBreak = start > 0 && bodyText[start - 1] !== "\n" ? "\n\n" : "";
+    const needsTrailingBreak = end < bodyText.length && bodyText[end] !== "\n" ? "\n\n" : "";
+    const inserted = needsLeadingBreak + formatted + needsTrailingBreak;
+    const next = bodyText.slice(0, start) + inserted + bodyText.slice(end);
+    const cursorPos = start + inserted.length;
+    applyTextareaEdit(next, cursorPos, cursorPos);
+  };
+
+  const insertAtCursor = (snippet) => {
+    const el = bodyTextareaRef.current;
+    const start = el ? el.selectionStart : bodyText.length;
+    const end = el ? el.selectionEnd : bodyText.length;
+    const needsLeadingBreak = start > 0 && bodyText[start - 1] !== "\n" ? "\n\n" : "";
+    const needsTrailingBreak = end < bodyText.length && bodyText[end] !== "\n" ? "\n\n" : "";
+    const inserted = needsLeadingBreak + snippet + needsTrailingBreak;
+    const next = bodyText.slice(0, start) + inserted + bodyText.slice(end);
+    const cursorPos = start + inserted.length;
+    applyTextareaEdit(next, cursorPos, cursorPos);
+  };
+
+  const openLinkTray = () => {
+    const el = bodyTextareaRef.current;
+    const selected = el ? bodyText.slice(el.selectionStart, el.selectionEnd) : "";
+    setLinkLabel(selected || "");
+    setLinkUrl("");
+    setActiveToolTray((prev) => (prev === "link" ? null : "link"));
+  };
+
+  const handleInsertLink = () => {
+    const cleanUrl = sanitizeUrl(linkUrl);
+    if (!cleanUrl) return;
+    const label = linkLabel.trim() || cleanUrl;
+    const el = bodyTextareaRef.current;
+    const start = el ? el.selectionStart : bodyText.length;
+    const end = el ? el.selectionEnd : bodyText.length;
+    const markdown = `[${label}](${cleanUrl})`;
+    const next = bodyText.slice(0, start) + markdown + bodyText.slice(end);
+    applyTextareaEdit(next, start + markdown.length, start + markdown.length);
+    setLinkLabel("");
+    setLinkUrl("");
+    setActiveToolTray(null);
+  };
+
+  const handleInsertEmbed = () => {
+    const cleanUrl = sanitizeUrl(embedUrl);
+    if (!cleanUrl) return;
+    insertAtCursor(`[!EMBED](${cleanUrl})`);
+    setEmbedUrl("");
+    setActiveToolTray(null);
+  };
+
+  const handleInsertInlineImage = () => {
+    const cleanUrl = sanitizeUrl(inlineImgUrl);
+    if (!cleanUrl) return;
+    insertAtCursor(`![${inlineImgCaption.trim() || "Guide image"}](${cleanUrl})`);
+    setInlineImgUrl("");
+    setInlineImgCaption("");
+    setActiveToolTray(null);
+  };
+
+  const handleEditorKeyDown = (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const key = e.key.toLowerCase();
+    if (key === "b") {
+      e.preventDefault();
+      wrapSelection("**", "**", "bold text");
+    } else if (key === "i") {
+      e.preventDefault();
+      wrapSelection("*", "*", "italic text");
+    } else if (key === "k") {
+      e.preventDefault();
+      openLinkTray();
+    }
   };
 
   const handleSave = async (targetStatus) => {
@@ -656,63 +797,281 @@ const GuideEditor = () => {
               </div>
             </div>
 
-            {/* Formatting Toolbar */}
+            {/* Blog Post Formatting Toolbar & Canvas */}
             <div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+              <div className="flex items-center justify-between gap-2 mb-2">
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                   Guide Content * <span className="text-slate-400 font-normal">({readTime})</span>
                 </label>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => insertSnippet("## Section Heading")}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                  >
-                    <Heading2 size={13} />
-                    Heading
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => insertSnippet("- Point 1\n- Point 2\n- Point 3")}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                  >
-                    <List size={13} />
-                    List
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => insertSnippet("> Key quote or encouragement here.")}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                  >
-                    <Quote size={13} />
-                    Quote
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => insertSnippet("[!TIP] Practical insider tip for students.")}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
-                  >
-                    <Compass size={13} />
-                    Tip Box
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => insertSnippet("[!FLOW_CTA]")}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-secondary-500/20 text-[11px] font-bold text-secondary-800 dark:text-secondary-300 hover:bg-secondary-500/30 cursor-pointer"
-                  >
-                    <Sparkles size={13} />
-                    Recommender CTA
-                  </button>
-                </div>
+                <span className="hidden sm:inline text-[11px] text-slate-400">
+                  Select text and click a control (Ctrl+B bold, Ctrl+I italic, Ctrl+K link)
+                </span>
               </div>
 
-              <textarea
-                rows={12}
-                value={bodyText}
-                onChange={(e) => setBodyText(e.target.value)}
-                placeholder={"Write naturally in paragraphs.\n\n## Use ## for Section Headings\n\n- Use - for bullet points\n\n[!TIP] Use [!TIP] for highlighted advice boxes."}
-                className="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white leading-relaxed font-normal"
-              />
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 overflow-hidden focus-within:border-primary-500/60 dark:focus-within:border-secondary-500/60 transition-colors">
+                {/* Classic Blog Editor Toolbar */}
+                <div className="flex flex-wrap items-center gap-1 px-2.5 py-2 bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800">
+                  {/* Inline Text Styles */}
+                  <button
+                    type="button"
+                    title="Bold (Ctrl+B)"
+                    onClick={() => wrapSelection("**", "**", "bold text")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Bold size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Italic (Ctrl+I)"
+                    onClick={() => wrapSelection("*", "*", "italic text")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Italic size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Underline"
+                    onClick={() => wrapSelection("__", "__", "underlined text")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Underline size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Inline Code / Highlight"
+                    onClick={() => wrapSelection("`", "`", "code")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Code size={15} />
+                  </button>
+
+                  <span className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1" />
+
+                  {/* Structure: Headings, Lists, Quote, Divider */}
+                  <button
+                    type="button"
+                    title="Heading (H2)"
+                    onClick={() => prefixLines("## ", "Section Heading")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Heading2 size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Subheading (H3)"
+                    onClick={() => prefixLines("### ", "Subheading")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Heading3 size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Bullet List"
+                    onClick={() => prefixLines("- ", "Point 1\nPoint 2")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <List size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Numbered List"
+                    onClick={() => prefixLines("", "First step\nSecond step", true)}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <ListOrdered size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Blockquote"
+                    onClick={() => prefixLines("> ", "Inspiring quote or key takeaway.")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Quote size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Divider Line"
+                    onClick={() => insertAtCursor("---")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Minus size={15} />
+                  </button>
+
+                  <span className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1" />
+
+                  {/* Media & Links */}
+                  <button
+                    type="button"
+                    title="Insert Link (Ctrl+K)"
+                    onClick={openLinkTray}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      activeToolTray === "link"
+                        ? "bg-primary-500 text-white"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    <Link2 size={14} />
+                    <span className="hidden sm:inline">Link</span>
+                  </button>
+                  <button
+                    type="button"
+                    title="Embed YouTube / Vimeo Video"
+                    onClick={() => setActiveToolTray((p) => (p === "embed" ? null : "embed"))}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      activeToolTray === "embed"
+                        ? "bg-primary-500 text-white"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    <Video size={14} />
+                    <span className="hidden sm:inline">Embed</span>
+                  </button>
+                  <button
+                    type="button"
+                    title="Insert Inline Image"
+                    onClick={() => setActiveToolTray((p) => (p === "image" ? null : "image"))}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                      activeToolTray === "image"
+                        ? "bg-primary-500 text-white"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    <ImageIcon size={14} />
+                    <span className="hidden sm:inline">Image</span>
+                  </button>
+
+                  <span className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1" />
+
+                  {/* Klarify Special Blocks */}
+                  <button
+                    type="button"
+                    title="Tip Callout Box"
+                    onClick={() => prefixLines("[!TIP] ", "Practical insider tip for students.")}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200/60 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                  >
+                    <Compass size={13} />
+                    <span>Tip</span>
+                  </button>
+                  <button
+                    type="button"
+                    title="Insert Klarify Recommender CTA Card"
+                    onClick={() => insertAtCursor("[!FLOW_CTA]")}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-secondary-500/20 text-[11px] font-bold text-secondary-800 dark:text-secondary-300 hover:bg-secondary-500/30 cursor-pointer"
+                  >
+                    <Sparkles size={13} />
+                    <span>CTA</span>
+                  </button>
+                </div>
+
+                {/* Inline Link / Embed / Image Popover Trays */}
+                {activeToolTray === "link" && (
+                  <div className="px-3 py-2.5 bg-primary-50/60 dark:bg-primary-950/30 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <input
+                      type="text"
+                      value={linkLabel}
+                      onChange={(e) => setLinkLabel(e.target.value)}
+                      placeholder="Link text (e.g. Official ENSP Portal)"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                    />
+                    <input
+                      type="url"
+                      value={linkUrl}
+                      onChange={(e) => setLinkUrl(e.target.value)}
+                      placeholder="https://example.com"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                    />
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={handleInsertLink}
+                        className="px-3 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold cursor-pointer"
+                      >
+                        Insert Link
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveToolTray(null)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activeToolTray === "embed" && (
+                  <div className="px-3 py-2.5 bg-primary-50/60 dark:bg-primary-950/30 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <input
+                      type="url"
+                      value={embedUrl}
+                      onChange={(e) => setEmbedUrl(e.target.value)}
+                      placeholder="Paste YouTube or Vimeo URL (e.g. https://youtu.be/...)"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                    />
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={handleInsertEmbed}
+                        className="px-3 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold cursor-pointer"
+                      >
+                        Embed
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveToolTray(null)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activeToolTray === "image" && (
+                  <div className="px-3 py-2.5 bg-primary-50/60 dark:bg-primary-950/30 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <input
+                      type="url"
+                      value={inlineImgUrl}
+                      onChange={(e) => setInlineImgUrl(e.target.value)}
+                      placeholder="Image URL (https://...)"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                    />
+                    <input
+                      type="text"
+                      value={inlineImgCaption}
+                      onChange={(e) => setInlineImgCaption(e.target.value)}
+                      placeholder="Caption (optional)"
+                      className="flex-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                    />
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={handleInsertInlineImage}
+                        className="px-3 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold cursor-pointer"
+                      >
+                        Insert
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveToolTray(null)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <textarea
+                  ref={bodyTextareaRef}
+                  rows={14}
+                  value={bodyText}
+                  onChange={(e) => setBodyText(e.target.value)}
+                  onKeyDown={handleEditorKeyDown}
+                  placeholder={"Write your guide here...\n\nHighlight any text and click Bold, Italic, Link, Quote, or Embed in the toolbar above."}
+                  className="w-full px-4 py-3.5 bg-transparent text-sm text-slate-900 dark:text-white leading-relaxed font-normal focus:outline-none resize-y"
+                />
+              </div>
             </div>
 
             {/* Save / Submit Actions */}
@@ -793,16 +1152,70 @@ const GuideEditor = () => {
                 if (block.type === "h2")
                   return (
                     <h3 key={idx} className="text-xl font-black text-slate-900 dark:text-white pt-3">
-                      {block.text}
+                      {renderInlineRichText(block.text)}
                     </h3>
                   );
+                if (block.type === "h3")
+                  return (
+                    <h4 key={idx} className="text-lg font-extrabold text-slate-800 dark:text-slate-100 pt-2">
+                      {renderInlineRichText(block.text)}
+                    </h4>
+                  );
+                if (block.type === "divider")
+                  return <hr key={idx} className="my-6 border-slate-200 dark:border-slate-800" />;
+                if (block.type === "image")
+                  return (
+                    <figure key={idx} className="my-5">
+                      <img
+                        src={sanitizeUrl(block.url)}
+                        alt={block.alt || "Guide illustration"}
+                        className="w-full rounded-2xl border border-slate-200/80 dark:border-slate-800 object-cover"
+                      />
+                      {block.alt && (
+                        <figcaption className="text-center text-xs text-slate-400 mt-2">
+                          {block.alt}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                if (block.type === "embed") {
+                  const embedSrc = parseVideoEmbedUrl(block.url);
+                  if (embedSrc) {
+                    return (
+                      <div
+                        key={idx}
+                        className="aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 my-5"
+                      >
+                        <iframe
+                          src={embedSrc}
+                          title="Embedded video"
+                          className="w-full h-full"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      </div>
+                    );
+                  }
+                  const safeHref = sanitizeUrl(block.url);
+                  return safeHref ? (
+                    <a
+                      key={idx}
+                      href={safeHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs font-bold text-primary-600 dark:text-secondary-400 hover:underline break-all"
+                    >
+                      {safeHref}
+                    </a>
+                  ) : null;
+                }
                 if (block.type === "blockquote")
                   return (
                     <blockquote
                       key={idx}
                       className="border-l-2 border-secondary-500 pl-4 py-1 italic text-slate-800 dark:text-slate-200 font-medium"
                     >
-                      "{block.text}"
+                      "{renderInlineRichText(block.text)}"
                     </blockquote>
                   );
                 if (block.type === "callout")
@@ -811,7 +1224,7 @@ const GuideEditor = () => {
                       key={idx}
                       className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm"
                     >
-                      {block.text}
+                      {renderInlineRichText(block.text)}
                     </div>
                   );
                 if (block.type === "list") {
@@ -822,7 +1235,7 @@ const GuideEditor = () => {
                       className={`${block.ordered ? "list-decimal" : "list-disc"} pl-6 space-y-1.5 text-sm`}
                     >
                       {block.items.map((it, i) => (
-                        <li key={i}>{it}</li>
+                        <li key={i}>{renderInlineRichText(it)}</li>
                       ))}
                     </Tag>
                   );
@@ -839,7 +1252,7 @@ const GuideEditor = () => {
                   );
                 return (
                   <p key={idx} className="text-sm sm:text-base leading-relaxed">
-                    {block.text}
+                    {renderInlineRichText(block.text)}
                   </p>
                 );
               })}

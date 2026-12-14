@@ -11,6 +11,11 @@ import {
 } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { formatGuideForWhatsApp, openWhatsAppShare } from "../utils/whatsappShare";
+import {
+  renderInlineRichText,
+  parseVideoEmbedUrl,
+  sanitizeUrl,
+} from "../utils/richText";
 
 // Interactive Stream Matcher Widget within the dynamic template
 const StreamMatcherWidget = () => {
@@ -349,7 +354,7 @@ const GuideDetails = () => {
               case "p":
                 return (
                   <p key={idx} className={block.fontStyle || ""}>
-                    {block.text}
+                    {renderInlineRichText(block.text)}
                   </p>
                 );
               case "h2":
@@ -358,16 +363,79 @@ const GuideDetails = () => {
                     key={idx}
                     className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white pt-6"
                   >
-                    {block.text}
+                    {renderInlineRichText(block.text)}
                   </h2>
                 );
+              case "h3":
+                return (
+                  <h3
+                    key={idx}
+                    className="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100 pt-4"
+                  >
+                    {renderInlineRichText(block.text)}
+                  </h3>
+                );
+              case "divider":
+                return (
+                  <hr
+                    key={idx}
+                    className="my-8 border-slate-200 dark:border-slate-800"
+                  />
+                );
+              case "image":
+                return (
+                  <figure key={idx} className="my-6">
+                    <img
+                      src={sanitizeUrl(block.url)}
+                      alt={block.alt || article.title}
+                      loading="lazy"
+                      className="w-full rounded-2xl border border-slate-200/80 dark:border-slate-800 object-cover"
+                    />
+                    {block.alt && (
+                      <figcaption className="text-center text-xs text-slate-400 mt-2">
+                        {block.alt}
+                      </figcaption>
+                    )}
+                  </figure>
+                );
+              case "embed": {
+                const embedSrc = parseVideoEmbedUrl(block.url);
+                if (embedSrc) {
+                  return (
+                    <div
+                      key={idx}
+                      className="aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-950 my-6"
+                    >
+                      <iframe
+                        src={embedSrc}
+                        title="Embedded video"
+                        className="w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  );
+                }
+                const safeHref = sanitizeUrl(block.url);
+                return safeHref ? (
+                  <a
+                    key={idx}
+                    href={safeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm font-bold text-primary-600 dark:text-secondary-400 hover:underline break-all my-4"
+                  >
+                    {safeHref}
+                  </a>
+                ) : null;
+              }
               case "blockquote":
                 return (
                   <blockquote
                     key={idx}
                     className="border-l-2 border-secondary-500 pl-5 py-1 italic text-slate-800 dark:text-slate-200 font-medium my-8"
                   >
-                    "{block.text}"
+                    "{renderInlineRichText(block.text)}"
                   </blockquote>
                 );
               case "callout":
@@ -380,10 +448,12 @@ const GuideDetails = () => {
                       className="text-secondary-600 dark:text-secondary-400 shrink-0 mt-0.5"
                       size={18}
                     />
-                    <p className="text-slate-600 dark:text-slate-400">{block.text}</p>
+                    <p className="text-slate-600 dark:text-slate-400">
+                      {renderInlineRichText(block.text)}
+                    </p>
                   </div>
                 );
-              case "list":
+              case "list": {
                 const Tag = block.ordered ? "ol" : "ul";
                 return (
                   <Tag
@@ -391,10 +461,11 @@ const GuideDetails = () => {
                     className={`${block.ordered ? "list-decimal" : "list-disc"} pl-6 space-y-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base`}
                   >
                     {block.items.map((item, itemIdx) => (
-                      <li key={itemIdx}>{item}</li>
+                      <li key={itemIdx}>{renderInlineRichText(item)}</li>
                     ))}
                   </Tag>
                 );
+              }
               case "widget":
                 if (block.widgetType === "flowCta") {
                   return (
