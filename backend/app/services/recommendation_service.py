@@ -6,6 +6,14 @@ from app.core.recommender import ml_recommender
 from app.utils.text_processing import prepare_program_text, prepare_user_text
 
 
+def _to_bool(val) -> bool:
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, str):
+        return val.strip().lower() == "true"
+    return bool(val)
+
+
 def fetch_programs_from_db():
     url = os.getenv('SUPABASE_URL')
     key = os.getenv('SUPABASE_KEY')
@@ -13,10 +21,10 @@ def fetch_programs_from_db():
         return None
     try:
         supabase = create_client(url, key)
-        # Fetch programs and include linked institution verification status so
-        # we can expose programs that are either approved OR whose institution
-        # has been verified.
-        resp = supabase.table('programs').select('*, institutions(verification_status)').execute()
+        # Fetch programs and include linked institution verification status and
+        # concours metadata so we expose verified/approved programs with full
+        # entrance exam details.
+        resp = supabase.table('programs').select('*, institutions(verification_status), concours:concours_id(*)').execute()
         data = getattr(resp, 'data', None)
         if data and isinstance(data, list) and len(data) > 0:
             # Normalize keys to match existing program dict shape used elsewhere
@@ -33,22 +41,25 @@ def fetch_programs_from_db():
                     # Skip unapproved programs that belong to unverified institutions
                     continue
 
+                req_conc = _to_bool(p.get('requires_concour')) or _to_bool(p.get('requiresConcour')) or _to_bool(p.get('requiresConcours'))
                 normalized.append({
                     'id': p.get('id'),
                     'name': p.get('name'),
                     'university': p.get('university'),
                     'faculty': p.get('faculty'),
                     'durations': p.get('durations') or p.get('duration'),
-                    'requiresConcour': p.get('requires_concour') or p.get('requiresConcour'),
+                    'requiresConcour': req_conc,
+                    'requiresConcours': req_conc,
                     'concours_id': p.get('concours_id'),
+                    'concours': p.get('concours'),
                     'portalUrl': p.get('portal_url') or p.get('portalUrl'),
                     'required_al_subjects': p.get('required_al_subjects'),
                     'tags': p.get('tags') or [],
                     'careers': p.get('careers') or p.get('Careers') or [],
                     'Careers': p.get('Careers') or p.get('careers') or [],
-                        'descriptions': p.get('descriptions') or p.get('description'),
-                        'degree_obtained': p.get('degree_obtained') or p.get('degreeObtained') or p.get('degree'),
-                        'tuition_fee_xaf': p.get('tuition_fee_xaf') or p.get('tuition_fee') or p.get('tuition_fee_xaf')
+                    'descriptions': p.get('descriptions') or p.get('description'),
+                    'degree_obtained': p.get('degree_obtained') or p.get('degreeObtained') or p.get('degree'),
+                    'tuition_fee_xaf': p.get('tuition_fee_xaf') or p.get('tuition_fee')
                 })
             return normalized
     except Exception:
@@ -156,11 +167,19 @@ def get_recommendations(request: RecommendationRequest) -> RecommendationRespons
         score = item["final_score"]
         
         # Check concours
-        requires_conc = prog.get("requiresConcour") == "true" or prog.get("requiresConcours") is True
+        requires_conc = (
+            _to_bool(prog.get("requiresConcour"))
+            or _to_bool(prog.get("requiresConcours"))
+            or _to_bool(prog.get("requires_concour"))
+        )
         exam_details = None
-        if requires_conc and prog.get("concours_id"):
-            conc_data = data_store.concours_map.get(prog["concours_id"])
-            if conc_data:
+        if requires_conc:
+            conc_data = prog.get("concours") or (
+                data_store.concours_map.get(prog["concours_id"])
+                if prog.get("concours_id")
+                else None
+            )
+            if isinstance(conc_data, dict) and conc_data:
                 # Extended exam details are optional: older concours.json may not include them.
                 exam_details = ExamDetails(
                     name=conc_data.get("name"),
@@ -169,13 +188,13 @@ def get_recommendations(request: RecommendationRequest) -> RecommendationRespons
                     deadline=conc_data.get("deadline") or conc_data.get("reg_date"),
                     fee=str(conc_data.get("fee")) if conc_data.get("fee") is not None else None,
 
-                    required_subjects=conc_data.get("required_al_subjects"),
+                    required_subjects=conc_data.get("required_al_subjects") or conc_data.get("required_subjects"),
                     required_documents=conc_data.get("required_documents"),
-                    summary=conc_data.get("brief_summary"),
+                    summary=conc_data.get("brief_summary") or conc_data.get("summary"),
                     reg_date=conc_data.get("reg_date"),
                     writing_date=conc_data.get("writing_date"),
                     registration_procedure=conc_data.get("registration_procedure"),
-                    portalUrl=conc_data.get("portalUrl"),
+                    portalUrl=conc_data.get("portalUrl") or conc_data.get("portal_url"),
                     notes=conc_data.get("notes"),
                 )
 

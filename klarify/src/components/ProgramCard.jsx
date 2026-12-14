@@ -19,6 +19,10 @@ const ProgramCard = ({ program, isSaved, onSave, onRemove }) => {
   const [isSaving, setIsSaving] = useState(false);
 
   const isPaidTier = !program.institution_id || program.subscription_tier === "PRO" || program.subscription_tier === "FEATURED";
+  const requiresConcours =
+    program.requiresConcours === true ||
+    program.requires_concour === true ||
+    String(program.requiresConcour).toLowerCase() === "true";
 
   const handleToggleSave = async () => {
     if (isSaving) return;
@@ -87,7 +91,7 @@ const ProgramCard = ({ program, isSaved, onSave, onRemove }) => {
         </div>
 
         <div className="flex flex-col items-end gap-2.5 shrink-0 w-full md:w-auto mt-4 md:mt-0">
-          {program.requiresConcours && (
+          {requiresConcours && (
             <div className="inline-flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-amber-200/60 dark:border-amber-900/50 w-full md:w-auto justify-center">
               <Award size={14} />
               <span>Entrance Exam Required</span>
@@ -149,7 +153,7 @@ const ProgramCard = ({ program, isSaved, onSave, onRemove }) => {
         {expanded && (
           <div className="mt-4 space-y-4">
             {/* Entrance Exam Details : Soft Clean Callout */}
-            {program.requiresConcours && program.examDetails && (
+            {requiresConcours && program.examDetails && (
               <div className="rounded-[1.75rem] border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 p-5 sm:p-6 shadow-xs">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex items-center justify-center w-9 h-9 rounded-full bg-primary-100 dark:bg-primary-950/60 text-primary-600 dark:text-primary-300">

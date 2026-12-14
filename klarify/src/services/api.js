@@ -121,7 +121,11 @@ export const getSavedPrograms = async (userId) => {
         `
         id,
         created_at,
-        programs (*)
+        programs (
+          *,
+          concours:concours_id (*),
+          institutions:institution_id (subscription_tier, whatsapp_number)
+        )
       `,
       )
       .eq("user_id", userId)
@@ -138,12 +142,14 @@ export const getSavedPrograms = async (userId) => {
 
     if (!data) return [];
 
-    // Flatten the response so it's easier to use in the UI
-    return data.map((item) => ({
-      save_id: item.id,
-      saved_at: item.created_at,
-      ...item.programs,
-    }));
+    // Flatten and normalize the response so ProgramCard gets requiresConcours, duration, and examDetails
+    return data
+      .filter((item) => item.programs)
+      .map((item) => ({
+        save_id: item.id,
+        saved_at: item.created_at,
+        ...formatProgramRecord(item.programs),
+      }));
   } catch (err) {
     console.error("Failed to fetch saved programs:", err);
     return [];
