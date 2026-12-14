@@ -322,6 +322,15 @@ const GuideDetails = () => {
       {/* Clean Single-Column Reading Body (Medium style) */}
       <article className="bg-white dark:bg-slate-900 py-10 sm:py-12 px-6">
         <div className="max-w-2xl mx-auto text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed space-y-6">
+          {article.image && (
+            <div className="aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+              <img
+                src={article.image}
+                alt={article.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
           {article.takeaways && article.takeaways.length > 0 && (
             <div className="p-5 rounded-2xl bg-primary-50/70 dark:bg-primary-950/30 border border-primary-200/80 dark:border-primary-900/50">
               <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-primary-700 dark:text-secondary-400 mb-2.5">

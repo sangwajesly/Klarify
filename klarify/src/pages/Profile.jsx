@@ -52,12 +52,17 @@ const Profile = () => {
   const { user, loading: authLoading, updateUserProfile } = useAuth();
   const navigate = useNavigate();
 
-  // Platform Admin state
-  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
+  // Platform Admin state (check primary admin email synchronously to avoid any flash)
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(
+    () => user?.email?.toLowerCase() === "adminklarify@gmail.com"
+  );
   const [forceStudentView, setForceStudentView] = useState(false);
 
   useEffect(() => {
     if (user) {
+      if (user.email?.toLowerCase() === "adminklarify@gmail.com") {
+        setIsPlatformAdmin(true);
+      }
       checkIsPlatformAdmin(user).then(setIsPlatformAdmin);
     } else {
       setIsPlatformAdmin(false);

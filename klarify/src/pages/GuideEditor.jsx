@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -17,6 +17,9 @@ import {
   ShieldCheck,
   Loader2,
   AlertCircle,
+  Upload,
+  Crop,
+  Link2,
 } from "lucide-react";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
@@ -28,6 +31,7 @@ import {
   saveGuide,
   deleteGuide,
 } from "../services/api";
+import { uploadGuideCoverImage } from "../utils/imageCrop";
 
 const CATEGORIES = [
   "Concours",
@@ -160,10 +164,55 @@ const GuideEditor = () => {
   const [category, setCategory] = useState("Orientation");
   const [description, setDescription] = useState("");
   const [coverImage, setCoverImage] = useState(DEFAULT_COVERS[0]);
+  const [selectedCoverFile, setSelectedCoverFile] = useState(null);
+  const [cropFocalY, setCropFocalY] = useState("center");
+  const [uploadingCover, setUploadingCover] = useState(false);
+  const [coverError, setCoverError] = useState(null);
+  const [showUrlInput, setShowUrlInput] = useState(false);
+  const fileInputRef = useRef(null);
   const [takeawaysText, setTakeawaysText] = useState("");
   const [bodyText, setBodyText] = useState("");
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState(null); // { type: 'success'|'error', message }
+
+  const processCoverFile = async (file, focalY = "center") => {
+    setCoverError(null);
+    if (!file || !file.type.startsWith("image/")) {
+      setCoverError("Please choose a JPG, PNG, or WebP image.");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setCoverError("Image is too large (max 10 MB). Please choose a smaller photo.");
+      return;
+    }
+
+    setUploadingCover(true);
+    try {
+      const result = await uploadGuideCoverImage(file, user?.id || "anon", focalY);
+      setCoverImage(result.url);
+    } catch (err) {
+      setCoverError(err.message || "Could not process cover image.");
+    } finally {
+      setUploadingCover(false);
+    }
+  };
+
+  const handleCoverFileChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setSelectedCoverFile(file);
+    setCropFocalY("center");
+    await processCoverFile(file, "center");
+    // Reset input value so re-selecting the same file works
+    e.target.value = "";
+  };
+
+  const handleFocalChange = async (newFocalY) => {
+    setCropFocalY(newFocalY);
+    if (selectedCoverFile) {
+      await processCoverFile(selectedCoverFile, newFocalY);
+    }
+  };
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -446,46 +495,149 @@ const GuideEditor = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Key Takeaways (TL;DR Box - one per line, optional)
+                  Cover Image (auto-cropped to 16:9 card fit)
                 </label>
-                <textarea
-                  rows={3}
-                  value={takeawaysText}
-                  onChange={(e) => setTakeawaysText(e.target.value)}
-                  placeholder={"Start past papers 4 months early\nFocus 60% of revision on Maths & Physics\nVerify your exam center 1 week before"}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white"
-                />
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Cover Image URL (or pick a preset)
-                </label>
+                {/* 16:9 Live Cropped Preview */}
+                <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 mb-3">
+                  {coverImage ? (
+                    <img
+                      src={coverImage}
+                      alt="Guide cover preview"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">
+                      No cover selected
+                    </div>
+                  )}
+                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-950/75 text-white text-[10px] font-bold tracking-wide">
+                    16:9 Preview
+                  </span>
+                  {uploadingCover && (
+                    <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-[1px] flex flex-col items-center justify-center gap-2 text-white">
+                      <Loader2 size={22} className="animate-spin text-secondary-400" />
+                      <span className="text-xs font-bold">Cropping &amp; optimizing...</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Upload & Crop Controls */}
                 <input
-                  type="url"
-                  value={coverImage}
-                  onChange={(e) => setCoverImage(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white mb-2"
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleCoverFileChange}
+                  className="hidden"
                 />
-                <div className="flex items-center gap-2">
+
+                <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                  <button
+                    type="button"
+                    disabled={uploadingCover}
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  >
+                    <Upload size={14} />
+                    <span>{selectedCoverFile ? "Change Photo" : "Upload Cover Photo"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowUrlInput((prev) => !prev)}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <Link2 size={13} />
+                    <span>{showUrlInput ? "Hide URL" : "Paste URL"}</span>
+                  </button>
+                </div>
+
+                {/* Crop Focal Point Selector (visible when a photo is uploaded) */}
+                {selectedCoverFile && (
+                  <div className="flex flex-wrap items-center gap-1.5 mb-2.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">
+                      <Crop size={12} />
+                      Crop focus:
+                    </span>
+                    {[
+                      { id: "top", label: "Top" },
+                      { id: "center", label: "Center" },
+                      { id: "bottom", label: "Bottom" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        disabled={uploadingCover}
+                        onClick={() => handleFocalChange(opt.id)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                          cropFocalY === opt.id
+                            ? "bg-primary-500 text-white"
+                            : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {coverError && (
+                  <p className="text-xs font-semibold text-red-600 dark:text-red-400 mb-2">
+                    {coverError}
+                  </p>
+                )}
+
+                {showUrlInput && (
+                  <input
+                    type="url"
+                    value={coverImage}
+                    onChange={(e) => {
+                      setSelectedCoverFile(null);
+                      setCoverImage(e.target.value);
+                    }}
+                    placeholder="https://example.com/cover.jpg"
+                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white mb-2.5"
+                  />
+                )}
+
+                {/* Preset Cover Thumbnails */}
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-[11px] font-semibold text-slate-400">Presets:</span>
                   {DEFAULT_COVERS.map((imgUrl, idx) => (
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => setCoverImage(imgUrl)}
-                      className={`w-14 h-9 rounded-lg overflow-hidden border-2 cursor-pointer ${
+                      onClick={() => {
+                        setSelectedCoverFile(null);
+                        setCoverError(null);
+                        setCoverImage(imgUrl);
+                      }}
+                      className={`w-14 h-8 rounded-lg overflow-hidden border-2 cursor-pointer transition-opacity ${
                         coverImage === imgUrl
-                          ? "border-primary-500 dark:border-secondary-500"
-                          : "border-transparent opacity-70 hover:opacity-100"
+                          ? "border-primary-500 dark:border-secondary-500 opacity-100"
+                          : "border-transparent opacity-65 hover:opacity-100"
                       }`}
                     >
                       <img src={imgUrl} alt="" className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Key Takeaways (TL;DR Box - one per line, optional)
+                </label>
+                <textarea
+                  rows={8}
+                  value={takeawaysText}
+                  onChange={(e) => setTakeawaysText(e.target.value)}
+                  placeholder={"Start past papers 4 months early\nFocus 60% of revision on Maths & Physics\nVerify your exam center 1 week before"}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white leading-relaxed"
+                />
               </div>
             </div>
 
@@ -601,6 +753,15 @@ const GuideEditor = () => {
               </div>
             </div>
             <div className="p-6 sm:p-10 max-w-2xl mx-auto space-y-5 text-slate-700 dark:text-slate-300">
+              {coverImage && (
+                <div className="aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+                  <img
+                    src={coverImage}
+                    alt={title || "Guide cover"}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
               {takeawaysList.length > 0 && (
                 <div className="p-5 rounded-2xl bg-primary-50/70 dark:bg-primary-950/30 border border-primary-200 dark:border-primary-900/50">
                   <h4 className="text-xs font-black uppercase tracking-wider text-primary-700 dark:text-secondary-400 mb-2">

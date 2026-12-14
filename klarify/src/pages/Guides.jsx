@@ -94,19 +94,26 @@ const Guides = () => {
 
   // Filtering Logic
   const filteredArticles = useMemo(() => {
-    return articles.filter((article) => {
-      const matchesSearch =
-        article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        article.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return (articles || []).filter((article) => {
+      const title = (article.title || "").toLowerCase();
+      const desc = (article.description || "").toLowerCase();
+      const q = searchQuery.toLowerCase();
+      const matchesSearch = title.includes(q) || desc.includes(q);
 
       const matchesCategory =
         activeCategory === "All" || article.category === activeCategory;
 
       return matchesSearch && matchesCategory;
     });
-  }, [searchQuery, activeCategory]);
+  }, [articles, searchQuery, activeCategory]);
 
-  const categories = ["All", "Concours", "Orientation", "Gap Year"];
+  const categories = useMemo(() => {
+    const base = ["All", "Concours", "Orientation"];
+    const dynamic = (articles || [])
+      .map((a) => a.category)
+      .filter((c) => c && !base.includes(c));
+    return [...base, ...Array.from(new Set(dynamic))];
+  }, [articles]);
 
   const handleCardClick = (article) => {
     if (article.published) {

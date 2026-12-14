@@ -340,15 +340,29 @@ export function deepenTrackRecommendation(input = {}, liveResources = []) {
 }
 
 /**
- * Legacy compatibility wrapper
+ * Legacy compatibility wrapper (preserves role/matchScore/acquiredSkills/missingSkills shape for Profile.jsx)
  */
 export function evaluateSkillGaps(userSkills = [], preferences = {}) {
-  return evaluateTrackRecommendations({
+  const result = evaluateTrackRecommendations({
     skills: userSkills,
     selectedPaths: preferences.selectedPaths || [],
     interestKeywords: preferences.interestKeywords || [],
     startingLevel: preferences.startingLevel || (userSkills.length === 0 ? "beginner" : "practicing"),
     goal: preferences.goal || "job_ready",
     weeklyHours: preferences.weeklyHours || 8,
-  }).tracks;
+  });
+
+  return (result.tracks || []).map((item) => ({
+    ...item,
+    role: {
+      id: item.track.id,
+      title: item.track.name,
+      domain: item.track.path_name,
+      description: item.track.summary,
+      salaryRange: item.track.salary_range,
+    },
+    matchScore: item.fitScore,
+    acquiredSkills: item.acquiredCompetencies || [],
+    missingSkills: item.missingCompetencies || [],
+  }));
 }

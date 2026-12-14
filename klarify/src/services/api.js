@@ -915,9 +915,86 @@ export const deleteGuide = async (guideId) => {
 // --- Platform Admin Command Center Endpoints ---
 
 export const fetchAdminOverview = async () => {
-  const headers = await getAuthHeaders();
-  const response = await axios.get(`${API_URL}/admin/overview`, { headers });
-  return response.data;
+  try {
+    const headers = await getAuthHeaders();
+    const response = await axios.get(`${API_URL}/admin/overview`, {
+      headers,
+      timeout: 8000,
+    });
+    if (response.data && response.data.metrics) {
+      return response.data;
+    }
+  } catch (backendErr) {
+    console.warn("Admin backend overview unavailable, falling back to direct Supabase queries:", backendErr);
+  }
+
+  // Direct Supabase fallback so Admin Command Center never renders blank
+  const safeCount = async (table) => {
+    try {
+      const { count } = await supabase.from(table).select("id", { count: "exact", head: true });
+      return count || 0;
+    } catch {
+      return 0;
+    }
+  };
+
+  const [
+    total_programs,
+    total_gce_records,
+    total_career_tracks,
+    total_learning_resources,
+    total_saved_programs,
+    total_saved_roadmaps,
+    instRes,
+    guidesRes,
+    lrRes,
+  ] = await Promise.all([
+    safeCount("programs"),
+    safeCount("gce_results"),
+    safeCount("career_tracks"),
+    safeCount("learning_resources"),
+    safeCount("saved_programs"),
+    safeCount("user_roadmaps"),
+    supabase.from("institutions").select("*").order("created_at", { ascending: false }),
+    supabase.from("guides").select("id, title, slug, status, published, author, category, created_at").order("created_at", { ascending: false }),
+    supabase.from("learning_resources").select("*").order("created_at", { ascending: false }),
+  ]);
+
+  const institutions = instRes.data || [];
+  const guides = guidesRes.data || [];
+  const allLr = lrRes.data || [];
+  const creator_resources = allLr.filter((r) => r.creator_user_id || !r.is_approved);
+
+  const tier_breakdown = { STARTER: 0, PRO: 0, FEATURED: 0 };
+  institutions.forEach((i) => {
+    const t = (i.subscription_tier || "STARTER").toUpperCase();
+    if (tier_breakdown[t] !== undefined) tier_breakdown[t] += 1;
+  });
+
+  return {
+    status: "success",
+    source: "supabase_fallback",
+    metrics: {
+      total_programs,
+      total_gce_records,
+      total_career_tracks,
+      total_learning_resources,
+      total_institutions: institutions.length,
+      verified_institutions: institutions.filter((i) => i.verification_status === "VERIFIED").length,
+      pending_institutions: institutions.filter((i) => i.verification_status !== "VERIFIED").length,
+      total_saved_programs,
+      total_saved_roadmaps,
+      guides_published: guides.filter((g) => g.published || g.status === "published").length,
+      guides_pending: guides.filter((g) => g.status === "pending_review").length,
+      pending_creator_resources: creator_resources.filter((r) => !r.is_approved).length,
+    },
+    tier_breakdown,
+    top_bookmarked_programs: [],
+    top_career_tracks: [],
+    institutions,
+    creator_resources,
+    recent_guides: guides.slice(0, 8),
+  };
 };
 
 export const adminUpdateInstitutionStatus = async (institutionId, verificationStatus) => {
