@@ -20,6 +20,7 @@ import PartnersLanding from "./pages/PartnersLanding";
 import PartnerRegister from "./pages/PartnerRegister";
 import PartnerDashboard from "./pages/PartnerDashboard";
 import PartnerPrograms from "./pages/PartnerPrograms";
+import CreatorTrainings from "./pages/CreatorTrainings";
 import PartnerLogin from "./pages/PartnerLogin";
 import GuideDetails from "./pages/GuideDetails";
 import Guides from "./pages/Guides";
@@ -67,6 +68,7 @@ function App() {
         <Route path="/partner/register" element={<PartnerRegister />} />
         <Route path="/partner/dashboard" element={<PartnerDashboard />} />
         <Route path="/partner/programs" element={<PartnerPrograms />} />
+        <Route path="/creator/trainings" element={<CreatorTrainings />} />
 
         {/* Architecture Routes */}
         <Route path="/universities" element={<Universities />} />

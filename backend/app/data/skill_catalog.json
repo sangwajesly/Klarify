@@ -1,0 +1,3823 @@
+{
+  "career_paths": [
+    {
+      "id": "data_ai",
+      "slug": "data-and-ai",
+      "name": "Data & AI",
+      "tagline": "Analytics, Data Science & Generative AI",
+      "description": "Turn raw data into business insights, predictive models, and intelligent AI tools.",
+      "icon": "BarChart3",
+      "keywords": [
+        "numbers",
+        "data",
+        "analytics",
+        "ai",
+        "patterns",
+        "research",
+        "math",
+        "python",
+        "statistics"
+      ],
+      "display_order": 1
+    },
+    {
+      "id": "software_it",
+      "slug": "software-and-it",
+      "name": "Software & IT",
+      "tagline": "Web, Mobile, Backend & Networking",
+      "description": "Build modern websites, mobile apps, scalable APIs, and enterprise IT infrastructure.",
+      "icon": "Code2",
+      "keywords": [
+        "coding",
+        "apps",
+        "websites",
+        "software",
+        "tech",
+        "systems",
+        "networks",
+        "problem solving"
+      ],
+      "display_order": 2
+    },
+    {
+      "id": "business_finance",
+      "slug": "business-and-finance",
+      "name": "Business, Finance & Remote Ops",
+      "tagline": "Accounting, Virtual Assistance & Digital Growth",
+      "description": "Manage finances, support international teams remotely, and grow brands online.",
+      "icon": "Briefcase",
+      "keywords": [
+        "business",
+        "money",
+        "finance",
+        "accounting",
+        "marketing",
+        "remote",
+        "organization",
+        "sales",
+        "communication"
+      ],
+      "display_order": 3
+    },
+    {
+      "id": "creative_media",
+      "slug": "creative-and-media",
+      "name": "Creative & Media",
+      "tagline": "UI/UX, Graphic Design & Video Production",
+      "description": "Design digital products, brand identities, and engaging video content for global clients.",
+      "icon": "Palette",
+      "keywords": [
+        "design",
+        "visual",
+        "art",
+        "creative",
+        "video",
+        "branding",
+        "storytelling",
+        "media"
+      ],
+      "display_order": 4
+    },
+    {
+      "id": "technical_trades",
+      "slug": "technical-and-trades",
+      "name": "Technical & Industrial Trades",
+      "tagline": "Solar Energy, Electrical & Auto Diagnostics",
+      "description": "Master high-demand hands-on engineering trades powering homes and businesses across Cameroon.",
+      "icon": "Wrench",
+      "keywords": [
+        "hands-on",
+        "electrical",
+        "solar",
+        "energy",
+        "mechanics",
+        "cars",
+        "technical",
+        "repair",
+        "fieldwork"
+      ],
+      "display_order": 5
+    },
+    {
+      "id": "culinary_crafts",
+      "slug": "culinary-events-crafts",
+      "name": "Culinary, Events & Craft Entrepreneurship",
+      "tagline": "Catering, Decor, Soap Making & Fashion",
+      "description": "Launch profitable local businesses in culinary arts, event decoration, cosmetics, and tailoring.",
+      "icon": "Sparkles",
+      "keywords": [
+        "cooking",
+        "baking",
+        "catering",
+        "decor",
+        "events",
+        "soap",
+        "cosmetics",
+        "fashion",
+        "tailoring",
+        "crafts",
+        "entrepreneurship"
+      ],
+      "display_order": 6
+    }
+  ],
+  "interest_keywords": [
+    {
+      "id": "numbers",
+      "label": "Numbers, Patterns & Problem Solving",
+      "paths": [
+        "data_ai",
+        "business_finance"
+      ]
+    },
+    {
+      "id": "apps",
+      "label": "Building Apps, Websites & Tech",
+      "paths": [
+        "software_it",
+        "data_ai"
+      ]
+    },
+    {
+      "id": "business",
+      "label": "Business, Money & Remote Work",
+      "paths": [
+        "business_finance"
+      ]
+    },
+    {
+      "id": "creative",
+      "label": "Visual Design, Video & Creativity",
+      "paths": [
+        "creative_media",
+        "culinary_crafts"
+      ]
+    },
+    {
+      "id": "hands_on",
+      "label": "Hands-On Technical & Energy Work",
+      "paths": [
+        "technical_trades",
+        "software_it"
+      ]
+    },
+    {
+      "id": "crafts",
+      "label": "Food, Events, Cosmetics & Fashion",
+      "paths": [
+        "culinary_crafts"
+      ]
+    }
+  ],
+  "industry_domains": [
+    {
+      "id": "general",
+      "label": "General / Open to Any Industry"
+    },
+    {
+      "id": "finance",
+      "label": "Finance, Banking & FinTech"
+    },
+    {
+      "id": "healthcare",
+      "label": "Healthcare & Public Health"
+    },
+    {
+      "id": "transport",
+      "label": "Transport, Logistics & Supply Chain"
+    },
+    {
+      "id": "agriculture",
+      "label": "Agriculture & Agribusiness"
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom, Tech & Mobile Money"
+    },
+    {
+      "id": "ecommerce",
+      "label": "Retail, Trade & E-Commerce"
+    },
+    {
+      "id": "hospitality",
+      "label": "Hospitality, Events & Consumer Goods"
+    }
+  ],
+  "career_tracks": [
+    {
+      "id": "data_analytics",
+      "path_id": "data_ai",
+      "slug": "data-analytics",
+      "name": "Data Analytics & Business Intelligence",
+      "summary": "Clean business data, build executive dashboards in Excel, Power BI, and SQL, and guide company decisions.",
+      "entry_friendly": true,
+      "work_modes": [
+        "remote",
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "High (Banks, Telecoms, NGOs in Douala & Yaounde)",
+      "remote_demand": "Very High (Global remote analytics contracts)",
+      "salary_range": "250,000 - 700,000 XAF/mo (Local) | $1,200 - $3,200/mo (Remote)",
+      "keywords": [
+        "excel",
+        "sql",
+        "power bi",
+        "tableau",
+        "dashboards",
+        "business",
+        "numbers",
+        "reporting"
+      ],
+      "degree_keywords": [
+        "computer",
+        "mathematics",
+        "economics",
+        "statistic",
+        "information"
+      ],
+      "core_competencies": [
+        {
+          "id": "excel",
+          "name": "Excel & Spreadsheets",
+          "phase": 1
+        },
+        {
+          "id": "sql",
+          "name": "SQL & Databases",
+          "phase": 2
+        },
+        {
+          "id": "powerbi",
+          "name": "Power BI / Tableau",
+          "phase": 2
+        },
+        {
+          "id": "python_data",
+          "name": "Python for Data Analysis",
+          "phase": 3
+        },
+        {
+          "id": "statistics",
+          "name": "Applied Statistics",
+          "phase": 1
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Data Foundations & Spreadsheets",
+          "description": "Master data cleaning, pivot tables, formulas, and descriptive statistics in Excel/Google Sheets.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "Spreadsheet Modeling",
+            "Data Cleaning",
+            "Pivot Tables",
+            "Basic Statistics"
+          ],
+          "milestone_project": "Build a Monthly Sales & Expense Tracker Dashboard in Excel"
+        },
+        {
+          "phase": 2,
+          "title": "SQL Querying & Interactive Dashboards",
+          "description": "Query real relational databases with SQL and design visual executive reports in Power BI or Tableau.",
+          "estimated_hours": 40,
+          "key_topics": [
+            "SQL Joins & Aggregations",
+            "Data Modeling",
+            "Power BI DAX",
+            "Executive Storytelling"
+          ],
+          "milestone_project": "Create an Interactive Business KPI Dashboard from a Multi-Table Database"
+        },
+        {
+          "phase": 3,
+          "title": "Python Automation & Domain Portfolio",
+          "description": "Automate data pipelines with Python (Pandas) and publish 2 portfolio case studies on GitHub.",
+          "estimated_hours": 36,
+          "key_topics": [
+            "Python & Pandas",
+            "Exploratory Data Analysis",
+            "GitHub Portfolio",
+            "Domain KPIs"
+          ],
+          "milestone_project": "End-to-End Industry Case Study with SQL, Python, and Power BI"
+        },
+        {
+          "phase": 4,
+          "title": "Internships, Fellowships & Job Launch",
+          "description": "Apply to data fellowships, local corporate internships, and remote freelance analytics roles.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Technical SQL Interviews",
+            "Portfolio Presentation",
+            "Fellowship Applications"
+          ],
+          "milestone_project": "Complete 5 Mock SQL Challenges & Apply to 10 Verified Roles"
+        }
+      ],
+      "domain_specializations": {
+        "finance": {
+          "title": "Financial & FinTech Data Analytics",
+          "focus": "Focus on credit scoring, Mobile Money transaction trends, OHADA financial ratios, and loan default reporting.",
+          "capstone": "Analyze a Mobile Money & Microfinance Loan Repayment Dataset to Predict Late Payments"
+        },
+        "healthcare": {
+          "title": "Public Health & Clinical Analytics",
+          "focus": "Focus on patient flow metrics, epidemiology dashboards, clinic inventory, and NGO impact reporting (DHIS2).",
+          "capstone": "Build a Regional Health Clinic Resource & Vaccination Coverage Dashboard"
+        },
+        "transport": {
+          "title": "Transport & Logistics Analytics",
+          "focus": "Focus on fleet utilization, delivery route efficiency, Douala port clearance delays, and fuel cost optimization.",
+          "capstone": "Optimize Inter-City Delivery Fleet Routes & Cost per Kilometer Dashboard"
+        },
+        "agriculture": {
+          "title": "Agribusiness & Supply Chain Analytics",
+          "focus": "Focus on crop yield forecasting, cocoa/coffee cooperative pricing, and post-harvest loss tracking.",
+          "capstone": "Build a Cooperative Harvest Yield & Market Price Margin Tracker"
+        },
+        "telecom": {
+          "title": "Telecom & Customer Churn Analytics",
+          "focus": "Focus on subscriber retention, ARPU metrics, bundle conversion, and network outage impact.",
+          "capstone": "Analyze Telecom Customer Churn Drivers & Retention Cohort Dashboard"
+        },
+        "ecommerce": {
+          "title": "E-Commerce & Retail Analytics",
+          "focus": "Focus on conversion funnels, WhatsApp commerce sales tracking, inventory turnover, and customer lifetime value.",
+          "capstone": "Build a Retail Inventory & Customer Cohort Sales Dashboard"
+        },
+        "general": {
+          "title": "Cross-Industry Business Intelligence",
+          "focus": "Master universal KPI frameworks (revenue, retention, operations) applicable to any Cameroonian or remote firm.",
+          "capstone": "Executive Revenue, Operations & Customer Growth Dashboard"
+        }
+      }
+    },
+    {
+      "id": "data_science",
+      "path_id": "data_ai",
+      "slug": "data-science",
+      "name": "Data Science & Machine Learning",
+      "summary": "Use Python, statistics, and machine learning algorithms to forecast outcomes and solve complex problems.",
+      "entry_friendly": false,
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "cameroon_demand": "Growing (FinTech, Telecoms, Research Labs)",
+      "remote_demand": "Very High (Global AI/Data roles)",
+      "salary_range": "350,000 - 1,000,000 XAF/mo (Local) | $2,000 - $5,000/mo (Remote)",
+      "keywords": [
+        "python",
+        "machine learning",
+        "statistics",
+        "forecasting",
+        "models",
+        "math",
+        "research"
+      ],
+      "degree_keywords": [
+        "computer",
+        "mathematics",
+        "statistic",
+        "physics",
+        "data"
+      ],
+      "core_competencies": [
+        {
+          "id": "python_data",
+          "name": "Python (Pandas, NumPy)",
+          "phase": 1
+        },
+        {
+          "id": "statistics",
+          "name": "Probability & Statistics",
+          "phase": 1
+        },
+        {
+          "id": "sql",
+          "name": "SQL & Data Wrangling",
+          "phase": 2
+        },
+        {
+          "id": "machine_learning",
+          "name": "Machine Learning (Scikit-Learn)",
+          "phase": 2
+        },
+        {
+          "id": "data_scraping",
+          "name": "Feature Engineering & Deployment",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Python & Statistical Thinking",
+          "description": "Build fluency in Python programming, Pandas data manipulation, and core probability/statistics.",
+          "estimated_hours": 35,
+          "key_topics": [
+            "Python Basics",
+            "NumPy & Pandas",
+            "Hypothesis Testing",
+            "Data Visualization"
+          ],
+          "milestone_project": "Statistical Exploratory Analysis Notebook on Real Open Data"
+        },
+        {
+          "phase": 2,
+          "title": "Supervised & Unsupervised Machine Learning",
+          "description": "Train, evaluate, and tune regression, classification, and clustering models with Scikit-Learn.",
+          "estimated_hours": 45,
+          "key_topics": [
+            "Linear & Logistic Regression",
+            "Random Forests & XGBoost",
+            "Cross-Validation",
+            "Model Metrics"
+          ],
+          "milestone_project": "Train & Benchmark a Predictive Classification Model on Kaggle/Zindi"
+        },
+        {
+          "phase": 3,
+          "title": "Model Deployment & Domain ML Project",
+          "description": "Package your ML model into an interactive web app or FastAPI endpoint tailored to a real industry.",
+          "estimated_hours": 40,
+          "key_topics": [
+            "Feature Engineering",
+            "Streamlit / FastAPI Deployment",
+            "Model Monitoring"
+          ],
+          "milestone_project": "Deploy a Live Predictive Web App with Documentation"
+        },
+        {
+          "phase": 4,
+          "title": "Competitions, Fellowships & Career Entry",
+          "description": "Compete on Zindi Africa, apply to African AI fellowships, and prepare for ML interviews.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "Zindi Africa Competitions",
+            "ML System Design",
+            "Fellowship Applications"
+          ],
+          "milestone_project": "Submit 2 Zindi Solutions & Apply to 5 AI/Data Fellowships"
+        }
+      ],
+      "domain_specializations": {
+        "finance": {
+          "title": "FinTech Credit Risk & Fraud Detection ML",
+          "focus": "Learn imbalanced classification, credit scoring models, and Mobile Money fraud anomaly detection.",
+          "capstone": "Build & Deploy a Mobile Money Fraud Detection Classifier"
+        },
+        "healthcare": {
+          "title": "Healthcare Predictive Modeling",
+          "focus": "Focus on disease outbreak forecasting, diagnostic support models, and medical data ethics.",
+          "capstone": "Predict Clinic Patient No-Show & Triage Demand Model"
+        },
+        "agriculture": {
+          "title": "Precision Agriculture & Yield ML",
+          "focus": "Use weather, soil, and satellite features to predict crop yields and detect plant disease.",
+          "capstone": "Crop Yield & Plant Disease Classification Model"
+        },
+        "transport": {
+          "title": "Demand Forecasting & Route ML",
+          "focus": "Time-series forecasting for passenger/cargo demand and ETA prediction.",
+          "capstone": "Inter-City Transport Demand & Arrival Time Predictor"
+        },
+        "general": {
+          "title": "Applied Machine Learning",
+          "focus": "Master tabular ML, time-series forecasting, and production API deployment.",
+          "capstone": "End-to-End Predictive Model Deployed as a Live Web Service"
+        }
+      }
+    },
+    {
+      "id": "ai_genai",
+      "path_id": "data_ai",
+      "slug": "ai-and-genai",
+      "name": "AI & Generative AI Engineering",
+      "summary": "Build AI assistants, workflow automations, and LLM-powered applications using modern APIs and RAG.",
+      "entry_friendly": true,
+      "work_modes": [
+        "remote",
+        "hybrid"
+      ],
+      "cameroon_demand": "Rapidly Emerging (Startups, Agencies, Automation Consultants)",
+      "remote_demand": "Explosive (Global AI automation & GenAI developer demand)",
+      "salary_range": "300,000 - 950,000 XAF/mo (Local) | $1,800 - $4,500/mo (Remote)",
+      "keywords": [
+        "ai",
+        "genai",
+        "llm",
+        "chatgpt",
+        "gemini",
+        "automation",
+        "prompts",
+        "agents"
+      ],
+      "degree_keywords": [
+        "computer",
+        "software",
+        "artificial intelligence",
+        "mathematics"
+      ],
+      "core_competencies": [
+        {
+          "id": "prompt_eng",
+          "name": "Prompt Engineering & AI Workflows",
+          "phase": 1
+        },
+        {
+          "id": "python_data",
+          "name": "Python & API Integration",
+          "phase": 2
+        },
+        {
+          "id": "rag_agents",
+          "name": "RAG, Vector Search & AI Agents",
+          "phase": 3
+        },
+        {
+          "id": "ai_automation",
+          "name": "No-Code AI Automation (Make / n8n)",
+          "phase": 2
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "GenAI Foundations & Structured Prompting",
+          "description": "Understand how LLMs work, master structured prompting, evaluation, and AI productivity workflows.",
+          "estimated_hours": 18,
+          "key_topics": [
+            "How LLMs Work",
+            "System Prompts & Few-Shot",
+            "JSON Output Control",
+            "AI Ethics"
+          ],
+          "milestone_project": "Design a Reusable Prompt Library for a Local Business"
+        },
+        {
+          "phase": 2,
+          "title": "AI Automations & LLM APIs",
+          "description": "Connect Gemini/OpenAI APIs with Python or no-code tools (n8n/Make) to automate WhatsApp and business workflows.",
+          "estimated_hours": 32,
+          "key_topics": [
+            "LLM API Calls",
+            "n8n / Make Automations",
+            "WhatsApp Bot Workflows"
+          ],
+          "milestone_project": "Build an Automated Customer Support Assistant for a Small Business"
+        },
+        {
+          "phase": 3,
+          "title": "RAG Systems & Domain AI Apps",
+          "description": "Build Retrieval-Augmented Generation (RAG) apps that answer questions accurately from custom PDFs and databases.",
+          "estimated_hours": 36,
+          "key_topics": [
+            "Embeddings & Vector DBs",
+            "RAG Architecture",
+            "Evaluation & Guardrails"
+          ],
+          "milestone_project": "Deploy a Document Q&A AI Assistant for a Specific Industry"
+        },
+        {
+          "phase": 4,
+          "title": "Freelance AI Consulting & Fellowships",
+          "description": "Package AI automation services for SMEs or apply to global remote GenAI engineering roles.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Demo Videos & Case Studies",
+            "Client Pricing",
+            "AI Hackathons"
+          ],
+          "milestone_project": "Launch 2 Live AI Demos & Pitch 5 Local or Remote Clients"
+        }
+      ],
+      "domain_specializations": {
+        "finance": {
+          "title": "AI for Finance & Compliance",
+          "focus": "Automate invoice extraction, OHADA document Q&A, and customer banking support bots.",
+          "capstone": "Build an Invoice & Receipt Extraction AI Workflow"
+        },
+        "healthcare": {
+          "title": "AI for Health Information & Triage",
+          "focus": "Build multilingual (English/French) health FAQ assistants and clinic appointment automations.",
+          "capstone": "Bilingual Clinic Appointment & Patient FAQ Assistant"
+        },
+        "ecommerce": {
+          "title": "AI for E-Commerce & WhatsApp Sales",
+          "focus": "Automate product catalog answers, order tracking, and bilingual sales copy generation.",
+          "capstone": "WhatsApp Store Product Recommendation Bot"
+        },
+        "general": {
+          "title": "Applied GenAI & Workflow Automation",
+          "focus": "Build practical LLM apps and automations that save businesses hours every week.",
+          "capstone": "Custom Knowledge-Base AI Assistant with Live Web UI"
+        }
+      }
+    },
+    {
+      "id": "frontend_dev",
+      "path_id": "software_it",
+      "slug": "frontend-web-development",
+      "name": "Frontend Web Development",
+      "summary": "Build fast, responsive websites and interactive web apps using HTML, CSS, JavaScript, and React.",
+      "entry_friendly": true,
+      "work_modes": [
+        "remote",
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "High (Silicon Mountain Buea, Douala & Yaounde agencies)",
+      "remote_demand": "Very High (Global remote contracts & freelance)",
+      "salary_range": "200,000 - 600,000 XAF/mo (Local) | $1,000 - $3,000/mo (Remote)",
+      "keywords": [
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "websites",
+        "frontend",
+        "coding",
+        "web"
+      ],
+      "degree_keywords": [
+        "computer",
+        "software",
+        "information technology"
+      ],
+      "core_competencies": [
+        {
+          "id": "html_css",
+          "name": "HTML5, CSS3 & Tailwind",
+          "phase": 1
+        },
+        {
+          "id": "javascript",
+          "name": "JavaScript & TypeScript",
+          "phase": 2
+        },
+        {
+          "id": "react",
+          "name": "React.js & State Management",
+          "phase": 3
+        },
+        {
+          "id": "git_github",
+          "name": "Git & GitHub",
+          "phase": 1
+        },
+        {
+          "id": "api_design",
+          "name": "REST API Integration",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Web Foundations & Responsive Layouts",
+          "description": "Master semantic HTML, Flexbox/Grid CSS, Tailwind CSS, and Git version control.",
+          "estimated_hours": 30,
+          "key_topics": [
+            "Semantic HTML5",
+            "CSS Flexbox & Grid",
+            "Mobile-First Design",
+            "Git & GitHub"
+          ],
+          "milestone_project": "Build & Deploy a Responsive Portfolio Website"
+        },
+        {
+          "phase": 2,
+          "title": "Modern JavaScript & Interactivity",
+          "description": "Learn ES6+ JavaScript, DOM manipulation, async/await, and fetching real APIs.",
+          "estimated_hours": 40,
+          "key_topics": [
+            "JS Fundamentals",
+            "DOM & Events",
+            "Async/Await & Fetch",
+            "Local Storage"
+          ],
+          "milestone_project": "Build an Interactive Web App Consuming a Live Public API"
+        },
+        {
+          "phase": 3,
+          "title": "React.js & Production Web Apps",
+          "description": "Build component-driven applications with React, routing, forms, and authentication.",
+          "estimated_hours": 45,
+          "key_topics": [
+            "React Components & Hooks",
+            "React Router",
+            "API State",
+            "Vercel Deployment"
+          ],
+          "milestone_project": "Full Multi-Page React Dashboard or E-Commerce Storefront"
+        },
+        {
+          "phase": 4,
+          "title": "Internships, Open Source & Hiring Prep",
+          "description": "Contribute to projects, polish GitHub, and apply for tech internships and junior roles.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Frontend Interview Prep",
+            "Freelance Client Delivery",
+            "Tech Internships"
+          ],
+          "milestone_project": "Ship 3 Deployed Projects & Apply to 10 Verified Internships"
+        }
+      ],
+      "domain_specializations": {
+        "ecommerce": {
+          "title": "E-Commerce & Mobile Money Storefronts",
+          "focus": "Focus on fast mobile storefronts, cart flows, and MTN MoMo / Orange Money checkout UX.",
+          "capstone": "Mobile-First Cameroonian E-Commerce Web App"
+        },
+        "finance": {
+          "title": "FinTech Dashboards & Portals",
+          "focus": "Focus on data tables, transaction charts, multi-step KYC forms, and high-trust UI.",
+          "capstone": "Personal Savings & Njangi Group Tracker Web App"
+        },
+        "general": {
+          "title": "Modern Web Engineering",
+          "focus": "Build accessible, fast, mobile-responsive web apps deployed on modern cloud platforms.",
+          "capstone": "Full-Featured SaaS Web Application in React"
+        }
+      }
+    },
+    {
+      "id": "backend_api",
+      "path_id": "software_it",
+      "slug": "backend-api-engineering",
+      "name": "Backend & API Engineering",
+      "summary": "Design secure databases, REST APIs, payment integrations, and cloud backends with Python or Node.js.",
+      "entry_friendly": false,
+      "work_modes": [
+        "remote",
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "High (Banks, FinTechs, Software Houses)",
+      "remote_demand": "Very High (Global backend roles)",
+      "salary_range": "250,000 - 800,000 XAF/mo (Local) | $1,500 - $4,000/mo (Remote)",
+      "keywords": [
+        "python",
+        "nodejs",
+        "fastapi",
+        "django",
+        "databases",
+        "sql",
+        "api",
+        "backend",
+        "server"
+      ],
+      "degree_keywords": [
+        "computer",
+        "software",
+        "information technology"
+      ],
+      "core_competencies": [
+        {
+          "id": "python_backend",
+          "name": "Python (FastAPI/Django) or Node.js",
+          "phase": 1
+        },
+        {
+          "id": "sql",
+          "name": "PostgreSQL & Database Design",
+          "phase": 2
+        },
+        {
+          "id": "api_design",
+          "name": "REST APIs & Auth (JWT/OAuth)",
+          "phase": 2
+        },
+        {
+          "id": "git_github",
+          "name": "Git, Docker & Cloud Deployment",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Programming & HTTP Foundations",
+          "description": "Master Python or Node.js fundamentals, HTTP protocols, and Git workflows.",
+          "estimated_hours": 32,
+          "key_topics": [
+            "Python / JS Core",
+            "HTTP Methods & Status Codes",
+            "JSON & Validation"
+          ],
+          "milestone_project": "Build a CLI & Basic REST API Service"
+        },
+        {
+          "phase": 2,
+          "title": "Databases, Auth & Security",
+          "description": "Design relational schemas in PostgreSQL, implement JWT auth, and secure API endpoints.",
+          "estimated_hours": 42,
+          "key_topics": [
+            "PostgreSQL & Indexing",
+            "Authentication & RBAC",
+            "Error Handling & Testing"
+          ],
+          "milestone_project": "Build a Multi-User Authenticated Backend API with PostgreSQL"
+        },
+        {
+          "phase": 3,
+          "title": "Payments, Webhooks & Cloud Deployment",
+          "description": "Integrate webhooks, background jobs, and deploy production APIs to cloud infrastructure.",
+          "estimated_hours": 36,
+          "key_topics": [
+            "Payment Webhooks",
+            "Docker Basics",
+            "CI/CD & Monitoring"
+          ],
+          "milestone_project": "Deploy a Production API with Automated Tests & Live Docs"
+        },
+        {
+          "phase": 4,
+          "title": "Internships & Backend Engineering Roles",
+          "description": "Prepare for system design interviews and apply to backend fellowships and internships.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "System Design Basics",
+            "API Documentation",
+            "Technical Interviews"
+          ],
+          "milestone_project": "Publish 2 Open-Source Backend Templates & Apply to Roles"
+        }
+      ],
+      "domain_specializations": {
+        "finance": {
+          "title": "FinTech & Mobile Money APIs",
+          "focus": "Master idempotent payment APIs, double-entry ledgers, and MTN MoMo / Orange Money webhooks.",
+          "capstone": "Digital Wallet & Payment Reconciliation API"
+        },
+        "general": {
+          "title": "Scalable Cloud Backends",
+          "focus": "Master clean API architecture, SQL optimization, and reliable deployment.",
+          "capstone": "Production Multi-Tenant REST API Service"
+        }
+      }
+    },
+    {
+      "id": "mobile_dev",
+      "path_id": "software_it",
+      "slug": "mobile-app-development",
+      "name": "Mobile App Development (Flutter / React Native)",
+      "summary": "Build cross-platform Android and iOS apps tailored for mobile-first African users.",
+      "entry_friendly": false,
+      "work_modes": [
+        "remote",
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "High (90%+ of Cameroonian internet users are mobile-first)",
+      "remote_demand": "High (Global mobile product teams)",
+      "salary_range": "250,000 - 750,000 XAF/mo (Local) | $1,500 - $3,800/mo (Remote)",
+      "keywords": [
+        "mobile",
+        "flutter",
+        "android",
+        "ios",
+        "apps",
+        "react native"
+      ],
+      "degree_keywords": [
+        "computer",
+        "software",
+        "information technology"
+      ],
+      "core_competencies": [
+        {
+          "id": "mobile_flutter",
+          "name": "Flutter & Dart (or React Native)",
+          "phase": 1
+        },
+        {
+          "id": "api_design",
+          "name": "REST APIs & Offline Storage",
+          "phase": 2
+        },
+        {
+          "id": "git_github",
+          "name": "Git & Play Store Deployment",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Dart / Flutter UI Foundations",
+          "description": "Learn Dart basics and build responsive mobile layouts that work smoothly on low-end Android phones.",
+          "estimated_hours": 32,
+          "key_topics": [
+            "Dart Fundamentals",
+            "Flutter Widgets",
+            "Navigation & Responsive UI"
+          ],
+          "milestone_project": "Build a Multi-Screen Mobile Utility App"
+        },
+        {
+          "phase": 2,
+          "title": "State Management, APIs & Offline Mode",
+          "description": "Connect to Supabase/REST backends and cache data locally for intermittent mobile networks.",
+          "estimated_hours": 40,
+          "key_topics": [
+            "Provider / Riverpod",
+            "REST & Supabase Auth",
+            "Local Caching"
+          ],
+          "milestone_project": "Build an Offline-Capable Marketplace or Student Companion App"
+        },
+        {
+          "phase": 3,
+          "title": "Testing & Play Store Publishing",
+          "description": "Optimize APK size, add push notifications, and prepare release builds.",
+          "estimated_hours": 28,
+          "key_topics": [
+            "Performance Profiling",
+            "Push Notifications",
+            "App Release Signing"
+          ],
+          "milestone_project": "Publish a Complete Android APK & Portfolio Walkthrough"
+        },
+        {
+          "phase": 4,
+          "title": "Mobile Internships & Freelance Contracts",
+          "description": "Pitch mobile apps to local businesses or apply to remote Flutter teams.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "App Store Portfolio",
+            "Client Demos",
+            "Technical Interviews"
+          ],
+          "milestone_project": "Ship 2 Polished Mobile Apps with Video Demos"
+        }
+      ],
+      "domain_specializations": {
+        "general": {
+          "title": "Cross-Platform Mobile Engineering",
+          "focus": "Focus on lightweight APKs, offline-first UX, and fast mobile performance.",
+          "capstone": "Full Offline-First Android App Connected to Cloud Backend"
+        }
+      }
+    },
+    {
+      "id": "it_networking",
+      "path_id": "software_it",
+      "slug": "it-support-networking",
+      "name": "IT Support, Networking & Cybersecurity Basics",
+      "summary": "Maintain enterprise networks, troubleshoot hardware/software, and secure company IT systems.",
+      "entry_friendly": true,
+      "work_modes": [
+        "onsite",
+        "hybrid",
+        "remote"
+      ],
+      "cameroon_demand": "Very High (Banks, Ministries, ISPs, Hospitals, Universities)",
+      "remote_demand": "Moderate (Remote helpdesk & cloud support)",
+      "salary_range": "180,000 - 550,000 XAF/mo (Local) | $900 - $2,500/mo (Remote)",
+      "keywords": [
+        "networking",
+        "cisco",
+        "ccna",
+        "hardware",
+        "it support",
+        "cybersecurity",
+        "linux"
+      ],
+      "degree_keywords": [
+        "computer",
+        "network",
+        "telecom",
+        "information technology"
+      ],
+      "core_competencies": [
+        {
+          "id": "network_admin",
+          "name": "Networking (TCP/IP, Routing, CCNA)",
+          "phase": 2
+        },
+        {
+          "id": "it_hardware",
+          "name": "OS Administration (Windows & Linux)",
+          "phase": 1
+        },
+        {
+          "id": "cyber_basics",
+          "name": "Cybersecurity & Backup Hygiene",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Computer Hardware & OS Support",
+          "description": "Master PC troubleshooting, Windows/Linux administration, and helpdesk ticketing.",
+          "estimated_hours": 28,
+          "key_topics": [
+            "Hardware Diagnostics",
+            "Windows & Linux CLI",
+            "User Support"
+          ],
+          "milestone_project": "Set Up a Dual-OS Virtual Lab & Troubleshooting Playbook"
+        },
+        {
+          "phase": 2,
+          "title": "Networking & Cisco CCNA Core",
+          "description": "Configure IPv4/IPv6 subnetting, VLANs, routers, switches, and Wi-Fi security.",
+          "estimated_hours": 44,
+          "key_topics": [
+            "Subnetting",
+            "Routing & Switching",
+            "Packet Tracer Labs",
+            "DNS & DHCP"
+          ],
+          "milestone_project": "Design & Simulate a Multi-Department Office Network in Packet Tracer"
+        },
+        {
+          "phase": 3,
+          "title": "Security, Cloud & Enterprise Readiness",
+          "description": "Implement firewalls, VPNs, backups, and Microsoft 365 / Google Workspace admin.",
+          "estimated_hours": 30,
+          "key_topics": [
+            "Firewalls & VPNs",
+            "Active Directory",
+            "Security Best Practices"
+          ],
+          "milestone_project": "Audit & Harden a Small Business Network Setup"
+        },
+        {
+          "phase": 4,
+          "title": "Certifications & Local IT Internships",
+          "description": "Target Google IT Support / CCNA prep and apply to ISP, bank, and enterprise internships.",
+          "estimated_hours": 18,
+          "key_topics": [
+            "Certification Prep",
+            "Onsite IT Internships",
+            "CV Positioning"
+          ],
+          "milestone_project": "Complete Practical Lab Portfolio & Apply to 10 IT Roles"
+        }
+      ],
+      "domain_specializations": {
+        "telecom": {
+          "title": "Telecom & ISP Network Operations",
+          "focus": "Focus on fiber/wireless link monitoring, BGP basics, and NOC incident response.",
+          "capstone": "Simulate a Multi-Site ISP Branch Connectivity Topology"
+        },
+        "general": {
+          "title": "Enterprise IT & Network Support",
+          "focus": "Master reliable office networking, endpoint security, and cloud user administration.",
+          "capstone": "Complete SME Network & Security Blueprint"
+        }
+      }
+    },
+    {
+      "id": "accounting_finance",
+      "path_id": "business_finance",
+      "slug": "accounting-ohada-finance",
+      "name": "Accounting & OHADA Financial Operations",
+      "summary": "Manage journals, payroll, tax compliance, and financial statements under OHADA standards.",
+      "entry_friendly": true,
+      "work_modes": [
+        "onsite",
+        "hybrid",
+        "remote"
+      ],
+      "cameroon_demand": "Very High (Every registered Cameroonian company & NGO)",
+      "remote_demand": "Moderate (Remote bookkeeping for francophone/African SMEs)",
+      "salary_range": "180,000 - 550,000 XAF/mo (Local)",
+      "keywords": [
+        "accounting",
+        "finance",
+        "sage",
+        "saari",
+        "ohada",
+        "excel",
+        "bookkeeping",
+        "tax"
+      ],
+      "degree_keywords": [
+        "accounting",
+        "finance",
+        "banking",
+        "management",
+        "economics"
+      ],
+      "core_competencies": [
+        {
+          "id": "financial_accounting",
+          "name": "OHADA Bookkeeping & Accounting",
+          "phase": 1
+        },
+        {
+          "id": "excel",
+          "name": "Excel Financial Spreadsheets",
+          "phase": 1
+        },
+        {
+          "id": "sage_saari",
+          "name": "Sage / Saari Accounting Software",
+          "phase": 2
+        },
+        {
+          "id": "financial_modeling",
+          "name": "Payroll, Tax & Financial Reporting",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Accounting Principles & Excel",
+          "description": "Master double-entry bookkeeping, OHADA chart of accounts, and Excel financial formulas.",
+          "estimated_hours": 28,
+          "key_topics": [
+            "Double-Entry Accounting",
+            "OHADA Accounts",
+            "Excel Reconciliation"
+          ],
+          "milestone_project": "Prepare a Complete Trial Balance & Cash Flow Sheet in Excel"
+        },
+        {
+          "phase": 2,
+          "title": "Sage / Saari & Practical Payroll",
+          "description": "Process real company entries, VAT, CNPS payroll, and bank reconciliations in Sage.",
+          "estimated_hours": 36,
+          "key_topics": [
+            "Sage Comptabilite",
+            "CNPS & Payroll",
+            "VAT & Monthly Declarations"
+          ],
+          "milestone_project": "Run a Full Monthly Accounting Close for a Sample SME"
+        },
+        {
+          "phase": 3,
+          "title": "Financial Analysis & Audit Readiness",
+          "description": "Produce balance sheets, income statements, and budget variance reports for management.",
+          "estimated_hours": 26,
+          "key_topics": [
+            "Financial Statements",
+            "Budgeting",
+            "Internal Controls"
+          ],
+          "milestone_project": "Build an Annual SME Financial Performance Pack"
+        },
+        {
+          "phase": 4,
+          "title": "Accounting Firm Internships & Placement",
+          "description": "Apply to cabinets comptables, microfinance institutions, and corporate finance teams.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Accounting Case Tests",
+            "LinkedIn & CV",
+            "Local Firm Outreach"
+          ],
+          "milestone_project": "Apply to 10 Verified Accounting & Finance Internships"
+        }
+      ],
+      "domain_specializations": {
+        "general": {
+          "title": "OHADA Corporate & SME Accounting",
+          "focus": "Practical bookkeeping, tax compliance, and Sage mastery for Cameroonian enterprises.",
+          "capstone": "Full Quarterly OHADA Financial & Tax Compliance Pack"
+        }
+      }
+    },
+    {
+      "id": "virtual_assistance",
+      "path_id": "business_finance",
+      "slug": "virtual-assistance-remote-ops",
+      "name": "Virtual Assistance & Remote Operations",
+      "summary": "Support international founders and remote teams with inbox, calendar, CRM, and project coordination.",
+      "entry_friendly": true,
+      "work_modes": [
+        "remote"
+      ],
+      "cameroon_demand": "Moderate (Startups & diaspora-owned businesses)",
+      "remote_demand": "Extremely High (Direct USD/EUR remote contracts)",
+      "salary_range": "$500 - $2,000/mo (Remote USD)",
+      "keywords": [
+        "virtual assistant",
+        "remote",
+        "admin",
+        "notion",
+        "slack",
+        "customer support",
+        "crm",
+        "bilingual"
+      ],
+      "degree_keywords": [
+        "management",
+        "communication",
+        "administration",
+        "bilingual"
+      ],
+      "core_competencies": [
+        {
+          "id": "virtual_assistance",
+          "name": "Executive Admin & Calendar Ops",
+          "phase": 1
+        },
+        {
+          "id": "remote_work_tools",
+          "name": "Remote Stack (Notion, Slack, Workspace)",
+          "phase": 1
+        },
+        {
+          "id": "customer_support",
+          "name": "CRM & Client Support (HubSpot/Zendesk)",
+          "phase": 2
+        },
+        {
+          "id": "business_writing",
+          "name": "Professional Communication & SOPs",
+          "phase": 2
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Digital Workspace & Remote Etiquette",
+          "description": "Master Google Workspace, Notion, Slack, Loom, and async remote communication.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Google Workspace",
+            "Calendar & Travel Ops",
+            "Async Communication",
+            "Time Zones"
+          ],
+          "milestone_project": "Build an Executive Workspace Hub in Notion"
+        },
+        {
+          "phase": 2,
+          "title": "CRM, Inbox Systems & AI Productivity",
+          "description": "Manage client pipelines in HubSpot, write crisp SOPs, and use AI tools to 3x speed.",
+          "estimated_hours": 26,
+          "key_topics": [
+            "CRM Hygiene",
+            "Standard Operating Procedures",
+            "AI Meeting Summaries"
+          ],
+          "milestone_project": "Create a Client Onboarding SOP & CRM Pipeline Demo"
+        },
+        {
+          "phase": 3,
+          "title": "Portfolio & Service Packaging",
+          "description": "Build a clean 1-page VA portfolio, set hourly/retainer rates, and set up USD payment rails.",
+          "estimated_hours": 18,
+          "key_topics": [
+            "Portfolio Site",
+            "Discovery Calls",
+            "International Payments"
+          ],
+          "milestone_project": "Publish Your Live VA Portfolio & 3 Service Packages"
+        },
+        {
+          "phase": 4,
+          "title": "Fellowships & Remote Client Acquisition",
+          "description": "Join ALX VA / remote communities and apply to verified remote operations roles.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Upwork & LinkedIn Outreach",
+            "Mock Client Interviews",
+            "Remote Job Boards"
+          ],
+          "milestone_project": "Send 15 Tailored Proposals & Complete 2 Mock Interviews"
+        }
+      ],
+      "domain_specializations": {
+        "ecommerce": {
+          "title": "E-Commerce Operations VA",
+          "focus": "Focus on Shopify order support, supplier follow-ups, and customer ticket resolution.",
+          "capstone": "Build an E-Commerce Customer Support Macro & Order Tracking SOP"
+        },
+        "general": {
+          "title": "Executive & Operations Virtual Assistance",
+          "focus": "High-trust executive support for global founders and agencies.",
+          "capstone": "Complete Executive Operations Playbook & Notion Dashboard"
+        }
+      }
+    },
+    {
+      "id": "digital_marketing",
+      "path_id": "business_finance",
+      "slug": "digital-marketing-ecommerce",
+      "name": "Digital Marketing & E-Commerce Growth",
+      "summary": "Grow brands and drive sales using Meta/Google ads, social content strategy, SEO, and WhatsApp funnels.",
+      "entry_friendly": true,
+      "work_modes": [
+        "remote",
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "Very High (SMEs, Schools, Real Estate, Retail Brands)",
+      "remote_demand": "High (Global agencies & e-commerce brands)",
+      "salary_range": "150,000 - 500,000 XAF/mo (Local) | $800 - $2,500/mo (Remote)",
+      "keywords": [
+        "marketing",
+        "social media",
+        "ads",
+        "meta",
+        "seo",
+        "copywriting",
+        "sales",
+        "ecommerce"
+      ],
+      "degree_keywords": [
+        "marketing",
+        "communication",
+        "management",
+        "business"
+      ],
+      "core_competencies": [
+        {
+          "id": "digital_marketing",
+          "name": "Meta & Google Performance Ads",
+          "phase": 2
+        },
+        {
+          "id": "content_writing",
+          "name": "Copywriting & Content Strategy",
+          "phase": 1
+        },
+        {
+          "id": "seo",
+          "name": "SEO & Analytics (GA4)",
+          "phase": 3
+        },
+        {
+          "id": "sales_negotiation",
+          "name": "WhatsApp & Funnel Conversion",
+          "phase": 2
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Marketing Strategy & Copywriting",
+          "description": "Understand customer personas, persuasive copywriting, and organic content calendars.",
+          "estimated_hours": 22,
+          "key_topics": [
+            "Buyer Personas",
+            "Direct-Response Copy",
+            "Content Calendars"
+          ],
+          "milestone_project": "Design a 30-Day Content & Growth Strategy for a Local Brand"
+        },
+        {
+          "phase": 2,
+          "title": "Paid Ads & WhatsApp Conversion Funnels",
+          "description": "Run structured Meta Ads campaigns, track ROAS, and convert leads via WhatsApp Business.",
+          "estimated_hours": 30,
+          "key_topics": [
+            "Meta Ads Manager",
+            "Audience Targeting",
+            "WhatsApp Sales Funnels"
+          ],
+          "milestone_project": "Build a Complete Ad Campaign Plan with Creatives & Budget Breakdown"
+        },
+        {
+          "phase": 3,
+          "title": "SEO, Analytics & Reporting",
+          "description": "Measure traffic and conversions with Google Analytics 4 and optimize pages for search.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "On-Page SEO",
+            "GA4 & Pixel Tracking",
+            "Client ROI Reports"
+          ],
+          "milestone_project": "Publish a Full SEO & Conversion Audit of a Real Website"
+        },
+        {
+          "phase": 4,
+          "title": "Agency Internships & Freelance Clients",
+          "description": "Package growth retainers for local SMEs or join a digital marketing agency.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Case Study Deck",
+            "Freelance Retainers",
+            "Agency Roles"
+          ],
+          "milestone_project": "Build 2 Campaign Case Studies & Pitch 5 SMEs"
+        }
+      ],
+      "domain_specializations": {
+        "hospitality": {
+          "title": "Hospitality, Food & Event Brand Growth",
+          "focus": "Local geo-targeted Instagram/TikTok reels, WhatsApp booking funnels, and influencer partnerships.",
+          "capstone": "Launch Strategy for a Local Restaurant or Catering Brand"
+        },
+        "general": {
+          "title": "Full-Funnel Digital Growth",
+          "focus": "Combine organic content, paid ads, and analytics to drive measurable revenue.",
+          "capstone": "End-to-End 90-Day Digital Acquisition Playbook"
+        }
+      }
+    },
+    {
+      "id": "ui_ux_design",
+      "path_id": "creative_media",
+      "slug": "ui-ux-product-design",
+      "name": "UI/UX Product Design",
+      "summary": "Research user needs and design intuitive mobile apps and websites in Figma.",
+      "entry_friendly": true,
+      "work_modes": [
+        "remote",
+        "hybrid",
+        "onsite"
+      ],
+      "cameroon_demand": "Growing (Tech startups, banks, software agencies)",
+      "remote_demand": "Very High (Global remote product design roles)",
+      "salary_range": "200,000 - 650,000 XAF/mo (Local) | $1,200 - $3,500/mo (Remote)",
+      "keywords": [
+        "figma",
+        "ui",
+        "ux",
+        "design",
+        "mobile apps",
+        "wireframes",
+        "product"
+      ],
+      "degree_keywords": [
+        "computer",
+        "multimedia",
+        "arts",
+        "communication"
+      ],
+      "core_competencies": [
+        {
+          "id": "ui_ux_figma",
+          "name": "Figma & Interactive Prototyping",
+          "phase": 2
+        },
+        {
+          "id": "ux_research",
+          "name": "User Research & Wireframing",
+          "phase": 1
+        },
+        {
+          "id": "design_systems",
+          "name": "Design Systems & Mobile UX",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "UX Principles & Visual Hierarchy",
+          "description": "Learn typography, color contrast, spacing, user flows, and low-fidelity wireframing.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "Design Principles",
+            "User Flows",
+            "Wireframing",
+            "Accessibility"
+          ],
+          "milestone_project": "Redesign 3 Screens of a Local App with UX Rationale"
+        },
+        {
+          "phase": 2,
+          "title": "Figma Mastery & Prototyping",
+          "description": "Master Auto Layout, Components, Variants, and clickable prototypes in Figma.",
+          "estimated_hours": 36,
+          "key_topics": [
+            "Figma Auto Layout",
+            "Component Libraries",
+            "Interactive Prototypes"
+          ],
+          "milestone_project": "Design a Full Clickable Mobile App Prototype in Figma"
+        },
+        {
+          "phase": 3,
+          "title": "Usability Testing & Portfolio Case Studies",
+          "description": "Test prototypes with 5 real users, iterate, and write 2 deep Behance/Notion case studies.",
+          "estimated_hours": 30,
+          "key_topics": [
+            "Usability Testing",
+            "Design Handoff",
+            "Case Study Storytelling"
+          ],
+          "milestone_project": "Publish 2 End-to-End UX Case Studies on Behance/Portfolio"
+        },
+        {
+          "phase": 4,
+          "title": "Design Internships & Remote Roles",
+          "description": "Apply to startup product design internships and remote UI/UX contracts.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Portfolio Walkthroughs",
+            "Design Critiques",
+            "Job Applications"
+          ],
+          "milestone_project": "Present Portfolio in 2 Peer Reviews & Apply to 10 Roles"
+        }
+      ],
+      "domain_specializations": {
+        "finance": {
+          "title": "FinTech & Mobile Banking UX",
+          "focus": "Design trust-centered payment flows, clear transaction receipts, and simple onboarding.",
+          "capstone": "Mobile Money & Micro-Savings App UX Case Study"
+        },
+        "general": {
+          "title": "Mobile & Web Product Design",
+          "focus": "Design clean, accessible interfaces for both mobile-first African and global audiences.",
+          "capstone": "End-to-End Mobile App Design System & Prototype"
+        }
+      }
+    },
+    {
+      "id": "graphic_design",
+      "path_id": "creative_media",
+      "slug": "graphic-design-branding",
+      "name": "Graphic Design & Brand Identity",
+      "summary": "Create logos, flyers, packaging, and visual brand identities for businesses and events.",
+      "entry_friendly": true,
+      "work_modes": [
+        "remote",
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "Very High (Agencies, Churches, Events, SMEs, Print Houses)",
+      "remote_demand": "High (Global freelance branding & social graphics)",
+      "salary_range": "150,000 - 450,000 XAF/mo (Local) | $600 - $2,000/mo (Remote)",
+      "keywords": [
+        "graphic design",
+        "photoshop",
+        "illustrator",
+        "canva",
+        "logos",
+        "branding",
+        "flyers"
+      ],
+      "degree_keywords": [
+        "arts",
+        "multimedia",
+        "communication",
+        "marketing"
+      ],
+      "core_competencies": [
+        {
+          "id": "graphic_design",
+          "name": "Photoshop, Illustrator & Canva",
+          "phase": 1
+        },
+        {
+          "id": "brand_identity",
+          "name": "Logo & Brand Identity Systems",
+          "phase": 2
+        },
+        {
+          "id": "print_packaging",
+          "name": "Print, Packaging & Social Kits",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Visual Design & Tool Fundamentals",
+          "description": "Master layout, color theory, typography, and core Photoshop/Canva/Illustrator workflows.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "Typography",
+            "Color Harmony",
+            "Social Media Flyers",
+            "Grid Layouts"
+          ],
+          "milestone_project": "Design a 10-Piece Social Media Visual Pack for a Brand"
+        },
+        {
+          "phase": 2,
+          "title": "Logo Design & Brand Guidelines",
+          "description": "Craft memorable vector logos and full brand style guides in Illustrator/Figma.",
+          "estimated_hours": 32,
+          "key_topics": [
+            "Vector Illustration",
+            "Logo Grids",
+            "Brand Guidelines",
+            "Mockups"
+          ],
+          "milestone_project": "Create a Complete Brand Identity Guide for a Cameroonian SME"
+        },
+        {
+          "phase": 3,
+          "title": "Packaging, Print & Portfolio",
+          "description": "Prepare print-ready CMYK files for product labels, event banners, and packaging.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "CMYK & Bleed Setup",
+            "Product Packaging",
+            "Behance Portfolio"
+          ],
+          "milestone_project": "Design Product Packaging & Label Mockups for a Consumer Brand"
+        },
+        {
+          "phase": 4,
+          "title": "Client Acquisition & Studio Internships",
+          "description": "Build a freelance client pipeline or join a creative agency.",
+          "estimated_hours": 14,
+          "key_topics": [
+            "Pricing Design Packages",
+            "Client Briefs",
+            "Agency Applications"
+          ],
+          "milestone_project": "Publish Behance Portfolio & Pitch 5 Local Businesses"
+        }
+      ],
+      "domain_specializations": {
+        "general": {
+          "title": "Commercial Branding & Visual Design",
+          "focus": "High-impact visual identities and marketing assets for SMEs and startups.",
+          "capstone": "Full Brand Identity & Packaging Showcase"
+        }
+      }
+    },
+    {
+      "id": "video_content",
+      "path_id": "creative_media",
+      "slug": "video-editing-content-creation",
+      "name": "Video Editing & Short-Form Content",
+      "summary": "Edit high-retention reels, YouTube videos, and commercial promos using CapCut and Premiere Pro.",
+      "entry_friendly": true,
+      "work_modes": [
+        "remote",
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "High (Creators, Events, Brands, Media Agencies)",
+      "remote_demand": "Very High (YouTubers & global content agencies)",
+      "salary_range": "150,000 - 500,000 XAF/mo (Local) | $800 - $2,500/mo (Remote)",
+      "keywords": [
+        "video",
+        "editing",
+        "capcut",
+        "premiere",
+        "reels",
+        "tiktok",
+        "youtube",
+        "content"
+      ],
+      "degree_keywords": [
+        "multimedia",
+        "journalism",
+        "communication",
+        "arts"
+      ],
+      "core_competencies": [
+        {
+          "id": "video_editing",
+          "name": "CapCut & Premiere Pro Editing",
+          "phase": 1
+        },
+        {
+          "id": "storytelling",
+          "name": "Hooks, Pacing & Sound Design",
+          "phase": 2
+        },
+        {
+          "id": "motion_captions",
+          "name": "Dynamic Captions & Color Grading",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Editing Basics & Smartphone Production",
+          "description": "Master cuts, audio cleanup, lighting, and fast mobile/desktop editing in CapCut.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Shooting with a Phone",
+            "Clean Audio",
+            "Jump Cuts & Pacing"
+          ],
+          "milestone_project": "Edit 3 High-Energy 60-Second Promo Reels"
+        },
+        {
+          "phase": 2,
+          "title": "Retention Storytelling & Premiere Pro",
+          "description": "Use B-roll, sound effects, motion graphics, and hooks that keep viewers watching.",
+          "estimated_hours": 32,
+          "key_topics": [
+            "Visual Hooks",
+            "Sound Design",
+            "Premiere Pro / DaVinci Resolve"
+          ],
+          "milestone_project": "Edit a 5-Minute Documentary or YouTube Explainer Video"
+        },
+        {
+          "phase": 3,
+          "title": "Color Grading & Client Delivery",
+          "description": "Polish color, build reusable caption templates, and manage client revisions smoothly.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Color Correction",
+            "Export Settings",
+            "Showreel Creation"
+          ],
+          "milestone_project": "Publish a 60-Second Editor Showreel"
+        },
+        {
+          "phase": 4,
+          "title": "Creator Retainers & Media Roles",
+          "description": "Land monthly video editing retainers with YouTubers, brands, or event studios.",
+          "estimated_hours": 14,
+          "key_topics": [
+            "Outreach Samples",
+            "Retainer Pricing",
+            "Media Internships"
+          ],
+          "milestone_project": "Send 10 Sample Edits to Target Creators & Businesses"
+        }
+      ],
+      "domain_specializations": {
+        "general": {
+          "title": "Commercial & Creator Video Editing",
+          "focus": "Short-form reels and YouTube editing optimized for audience retention.",
+          "capstone": "Multi-Format Brand & Creator Editing Showreel"
+        }
+      }
+    },
+    {
+      "id": "solar_electrical",
+      "path_id": "technical_trades",
+      "slug": "solar-pv-electrical-installation",
+      "name": "Solar PV & Electrical Installation",
+      "summary": "Size, wire, install, and maintain off-grid and hybrid solar backup systems for homes and businesses.",
+      "entry_friendly": true,
+      "work_modes": [
+        "onsite"
+      ],
+      "cameroon_demand": "Extremely High (Power reliability demand across all 10 regions)",
+      "remote_demand": "Onsite Field Trade",
+      "salary_range": "200,000 - 800,000+ XAF/mo (Employment or Independent Contractor)",
+      "keywords": [
+        "solar",
+        "electrical",
+        "wiring",
+        "inverter",
+        "batteries",
+        "energy",
+        "technician",
+        "hands-on"
+      ],
+      "degree_keywords": [
+        "electrical",
+        "electronic",
+        "physics",
+        "energy",
+        "mechanical"
+      ],
+      "core_competencies": [
+        {
+          "id": "electrical_wiring",
+          "name": "Electrical Safety & Domestic Wiring",
+          "phase": 1
+        },
+        {
+          "id": "solar_installation",
+          "name": "Solar Sizing, Inverters & Batteries",
+          "phase": 2
+        },
+        {
+          "id": "system_maintenance",
+          "name": "Fault Diagnostics & Quoting",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Electrical Safety & Circuit Fundamentals",
+          "description": "Learn Ohm's law, AC/DC safety, earthing, circuit breakers, and multimeter testing.",
+          "estimated_hours": 28,
+          "key_topics": [
+            "AC vs DC Safety",
+            "Multimeter Diagnostics",
+            "Protective Breakers",
+            "Wiring Standards"
+          ],
+          "milestone_project": "Wire & Test a Safe Domestic Distribution Board Diagram"
+        },
+        {
+          "phase": 2,
+          "title": "Solar PV Sizing & Hybrid Inverters",
+          "description": "Calculate home/office load audits, panel arrays, MPPT charge controllers, and Lithium/AGM battery banks.",
+          "estimated_hours": 36,
+          "key_topics": [
+            "Load Auditing",
+            "Panel & Battery Sizing",
+            "Hybrid Inverter Setup",
+            "Surge Protection"
+          ],
+          "milestone_project": "Complete a Full 5kVA Home Backup Sizing & Bill of Quantities"
+        },
+        {
+          "phase": 3,
+          "title": "Hands-On Workshop & Field Apprenticeship",
+          "description": "Join a local vocational training center or apprentice on real rooftop installations.",
+          "estimated_hours": 40,
+          "key_topics": [
+            "Roof Mounting",
+            "Commissioning & Testing",
+            "Client Maintenance Plans"
+          ],
+          "milestone_project": "Assist or Complete 2 Supervised Solar Installations"
+        },
+        {
+          "phase": 4,
+          "title": "Contractor Launch & Energy Company Jobs",
+          "description": "Price installation quotes professionally or join renewable energy firms in Douala/Yaounde/Buea.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Client Quoting",
+            "Supplier Sourcing",
+            "Trade Certification"
+          ],
+          "milestone_project": "Build Your Service Quote Sheet & Apply to 5 Solar Firms"
+        }
+      ],
+      "domain_specializations": {
+        "agriculture": {
+          "title": "Solar Water Pumping & Cold-Chain",
+          "focus": "Size solar irrigation pumps and solar cold storage for farms and cooperatives.",
+          "capstone": "Design a Solar Borehole Water Pumping System for a 2-Hectare Farm"
+        },
+        "general": {
+          "title": "Residential & Commercial Solar Backup",
+          "focus": "Design reliable hybrid solar-grid backup systems for homes, shops, and clinics.",
+          "capstone": "Complete 3kVA-10kVA Hybrid Solar Installation Proposal"
+        }
+      }
+    },
+    {
+      "id": "auto_diagnostics",
+      "path_id": "technical_trades",
+      "slug": "automotive-electronic-diagnostics",
+      "name": "Automotive Electronic Diagnostics & Mechatronics",
+      "summary": "Diagnose modern vehicle ECUs, sensors, and hybrid/electronic faults using OBD-II scanners.",
+      "entry_friendly": true,
+      "work_modes": [
+        "onsite"
+      ],
+      "cameroon_demand": "Very High (Modern imported vehicles in Douala, Yaounde, Bafoussam)",
+      "remote_demand": "Onsite Field Trade",
+      "salary_range": "180,000 - 650,000 XAF/mo",
+      "keywords": [
+        "auto",
+        "cars",
+        "mechanics",
+        "diagnostics",
+        "obd",
+        "electronics",
+        "repair"
+      ],
+      "degree_keywords": [
+        "mechanical",
+        "electrical",
+        "automotive",
+        "industrial"
+      ],
+      "core_competencies": [
+        {
+          "id": "automotive_diagnostics",
+          "name": "OBD-II Scanning & ECU Fault Codes",
+          "phase": 2
+        },
+        {
+          "id": "auto_electrical",
+          "name": "Vehicle Wiring & Sensor Testing",
+          "phase": 1
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Automotive Electrical & Sensor Basics",
+          "description": "Understand 12V circuits, relays, alternators, and core engine sensors.",
+          "estimated_hours": 28,
+          "key_topics": [
+            "12V Circuits",
+            "Wiring Diagrams",
+            "Sensor Principles"
+          ],
+          "milestone_project": "Diagnose Common Starting & Charging Circuit Faults"
+        },
+        {
+          "phase": 2,
+          "title": "OBD-II Scanners & Live Data Analysis",
+          "description": "Read DTC fault codes, interpret live fuel trim/oxygen sensor data, and pinpoint root causes.",
+          "estimated_hours": 36,
+          "key_topics": [
+            "OBD-II Protocols",
+            "Live Data Streams",
+            "ABS & Airbag Systems"
+          ],
+          "milestone_project": "Complete 5 Guided Diagnostic Fault Reports"
+        },
+        {
+          "phase": 3,
+          "title": "Garage Apprenticeship & Vocational Practice",
+          "description": "Train hands-on at an accredited auto-mechatronics workshop.",
+          "estimated_hours": 40,
+          "key_topics": [
+            "Oscilloscope Basics",
+            "ECU Resetting",
+            "Customer Reporting"
+          ],
+          "milestone_project": "Log 10 Supervised Vehicle Diagnostic Cases"
+        },
+        {
+          "phase": 4,
+          "title": "Workshop Placement or Mobile Diagnostics",
+          "description": "Join a modern garage or launch a mobile pre-purchase car inspection service.",
+          "estimated_hours": 14,
+          "key_topics": [
+            "Pre-Purchase Inspections",
+            "Tool Kit Planning",
+            "Garage Placement"
+          ],
+          "milestone_project": "Launch a Pre-Purchase Vehicle Diagnostic Checklist Service"
+        }
+      ],
+      "domain_specializations": {
+        "general": {
+          "title": "Modern Vehicle Mechatronics",
+          "focus": "Bridge mechanical repair with electronic scanning for Toyota, Mercedes, and Hyundai fleets.",
+          "capstone": "Complete Multi-System Vehicle Inspection Report"
+        }
+      }
+    },
+    {
+      "id": "catering_pastry",
+      "path_id": "culinary_crafts",
+      "slug": "catering-and-pastry-arts",
+      "name": "Catering, Baking & Pastry Entrepreneurship",
+      "summary": "Master commercial baking, event catering, food costing, and hygiene to build a profitable culinary brand.",
+      "entry_friendly": true,
+      "work_modes": [
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "Very High (Weddings, Corporate Events, Daily Food Delivery)",
+      "remote_demand": "Local Business & Content Monetization",
+      "salary_range": "150,000 - 700,000+ XAF/mo (Self-Employed or Hotel/Catering Staff)",
+      "keywords": [
+        "cooking",
+        "baking",
+        "pastry",
+        "cakes",
+        "catering",
+        "food",
+        "chef",
+        "culinary"
+      ],
+      "degree_keywords": [
+        "hospitality",
+        "tourism",
+        "food",
+        "nutrition",
+        "management"
+      ],
+      "core_competencies": [
+        {
+          "id": "pastry_basics",
+          "name": "Baking, Pastry & Cake Finishing",
+          "phase": 1
+        },
+        {
+          "id": "event_catering",
+          "name": "Bulk Catering & Food Safety",
+          "phase": 2
+        },
+        {
+          "id": "food_costing",
+          "name": "Menu Pricing & WhatsApp Orders",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Culinary Foundations, Hygiene & Core Recipes",
+          "description": "Master food safety, standard measurements, doughs, pastries, and consistent flavor profiles.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "Food Hygiene",
+            "Pastry & Cake Science",
+            "Kitchen Prep Systems"
+          ],
+          "milestone_project": "Standardize 5 Signature Recipes with Exact Ingredient Weights"
+        },
+        {
+          "phase": 2,
+          "title": "Commercial Finishing & Bulk Event Production",
+          "description": "Learn cake decoration, buffet planning, and scaling recipes for 50-300 event guests.",
+          "estimated_hours": 32,
+          "key_topics": [
+            "Cake Decoration",
+            "Buffet Planning",
+            "Batch Prep & Storage"
+          ],
+          "milestone_project": "Plan & Cost a Complete 100-Guest Event Catering Menu"
+        },
+        {
+          "phase": 3,
+          "title": "Food Costing, Packaging & Local Branding",
+          "description": "Calculate exact profit margins per plate/cake and set up a WhatsApp & Instagram catalog.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Unit Costing & Profit Margins",
+            "Food Photography",
+            "WhatsApp Business Catalog"
+          ],
+          "milestone_project": "Build Your Branded Menu Price Sheet & WhatsApp Order Flow"
+        },
+        {
+          "phase": 4,
+          "title": "Vocational Certification & First Paying Clients",
+          "description": "Complete a local hands-on workshop, partner with event planners, or apply to hotels.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Tasting Boxes",
+            "Event Planner Partnerships",
+            "Hotel Internships"
+          ],
+          "milestone_project": "Deliver Your First 5 Paid Orders or Complete a Catering Internship"
+        }
+      ],
+      "domain_specializations": {
+        "hospitality": {
+          "title": "Wedding & Corporate Event Catering",
+          "focus": "Focus on multi-course buffets, cake presentation, staff coordination, and event contracts.",
+          "capstone": "Full Wedding Catering Proposal, Staff Plan & Profit Sheet"
+        },
+        "general": {
+          "title": "Culinary & Pastry Business Launch",
+          "focus": "Start lean from home or a small kitchen with profitable daily and weekend orders.",
+          "capstone": "Launch-Ready Home Bakery / Catering Business Kit"
+        }
+      }
+    },
+    {
+      "id": "event_decor",
+      "path_id": "culinary_crafts",
+      "slug": "event-planning-and-decor",
+      "name": "Event Planning & Venue Decoration",
+      "summary": "Design stunning wedding, birthday, and corporate spaces using balloon artistry, floral backdrops, and lighting.",
+      "entry_friendly": true,
+      "work_modes": [
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "Very High (Weddings, Graduations, Traditional Ceremonies, Corporate Launches)",
+      "remote_demand": "Local Service Business",
+      "salary_range": "200,000 - 1,000,000+ XAF/mo (Per-Event Contracts)",
+      "keywords": [
+        "decor",
+        "decoration",
+        "events",
+        "weddings",
+        "balloons",
+        "flowers",
+        "planning"
+      ],
+      "degree_keywords": [
+        "hospitality",
+        "arts",
+        "management",
+        "communication"
+      ],
+      "core_competencies": [
+        {
+          "id": "decor_styling",
+          "name": "Color Themes, Draping & Backdrops",
+          "phase": 1
+        },
+        {
+          "id": "balloon_floral",
+          "name": "Balloon Garlands & Floral Arrangements",
+          "phase": 2
+        },
+        {
+          "id": "event_budgeting",
+          "name": "Event Budgeting & Vendor Management",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Design Aesthetics & Core Decor Techniques",
+          "description": "Learn color palettes, fabric draping, table settings, and centerpiece balance.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Color & Lighting Themes",
+            "Fabric Draping",
+            "Table Styling"
+          ],
+          "milestone_project": "Style & Photograph a Complete Sample Table & Backdrop Setup"
+        },
+        {
+          "phase": 2,
+          "title": "Balloon Artistry, Florals & Stage Design",
+          "description": "Build organic balloon arches, floral walls, and VIP stage backdrops hands-on.",
+          "estimated_hours": 30,
+          "key_topics": [
+            "Organic Balloon Garlands",
+            "Floral Foam & Structures",
+            "Stage Lighting"
+          ],
+          "milestone_project": "Build a Full Event Backdrop & Balloon Arch Portfolio Piece"
+        },
+        {
+          "phase": 3,
+          "title": "Event Logistics, Quoting & Rental Inventory",
+          "description": "Calculate material costs, manage rental vs. purchase inventory, and draft client contracts.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Client Quotes & Deposits",
+            "Supplier Sourcing",
+            "Setup Timelines"
+          ],
+          "milestone_project": "Create Tiered Decor Packages (Silver / Gold / VIP) in XAF"
+        },
+        {
+          "phase": 4,
+          "title": "Apprenticeship & Client Bookings",
+          "description": "Assist established decorators on weekend gigs and market your portfolio on TikTok/WhatsApp.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Before/After Reels",
+            "Venue Partnerships",
+            "Weekend Apprenticeships"
+          ],
+          "milestone_project": "Assist 2 Live Events & Book Your First Paid Decor Package"
+        }
+      ],
+      "domain_specializations": {
+        "general": {
+          "title": "Celebration & Corporate Event Decor",
+          "focus": "High-margin event styling with smart inventory rental and strong visual social marketing.",
+          "capstone": "Complete Event Moodboard, Quote Sheet & Setup Checklist"
+        }
+      }
+    },
+    {
+      "id": "soap_cosmetics",
+      "path_id": "culinary_crafts",
+      "slug": "soap-making-cosmetics-production",
+      "name": "Soap Making & Natural Cosmetics Production",
+      "summary": "Formulate, safely produce, package, and sell liquid soaps, bar soaps, and natural skincare products.",
+      "entry_friendly": true,
+      "work_modes": [
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "Very High (Everyday household essentials & natural beauty market)",
+      "remote_demand": "Local Manufacturing & Retail Brand",
+      "salary_range": "150,000 - 600,000+ XAF/mo (Micro-Manufacturing & Wholesale)",
+      "keywords": [
+        "soap",
+        "soap making",
+        "detergent",
+        "cosmetics",
+        "skincare",
+        "shea",
+        "production",
+        "crafts"
+      ],
+      "degree_keywords": [
+        "chemistry",
+        "biochemistry",
+        "chemical",
+        "management"
+      ],
+      "core_competencies": [
+        {
+          "id": "soap_formulation",
+          "name": "Cold-Process & Liquid Soap Formulation",
+          "phase": 1
+        },
+        {
+          "id": "safety_quality",
+          "name": "Chemical Safety, pH Testing & Quality",
+          "phase": 2
+        },
+        {
+          "id": "packaging_sales",
+          "name": "Packaging, Labeling & Wholesale Distribution",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Formulation Science & Safety Essentials",
+          "description": "Master lye/chemical safety, saponification ratios, local oils (palm kernel, coconut, shea), and liquid detergent bases.",
+          "estimated_hours": 20,
+          "key_topics": [
+            "Chemical Safety Gear",
+            "Saponification Math",
+            "Liquid & Bar Soap Formulas"
+          ],
+          "milestone_project": "Produce Your First Tested Batch of Liquid & Natural Bar Soap"
+        },
+        {
+          "phase": 2,
+          "title": "Quality Control, Fragrance & Product Line",
+          "description": "Test pH levels, curing times, natural additives (turmeric, honey, aloe), and batch consistency.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "pH Testing",
+            "Curing & Shelf Life",
+            "Skin-Safe Fragrances & Clays"
+          ],
+          "milestone_project": "Develop a 3-Product Line (Dish Liquid, Multipurpose, Beauty Bar)"
+        },
+        {
+          "phase": 3,
+          "title": "Branding, Packaging & Unit Economics",
+          "description": "Source bottles/labels locally, calculate cost per liter/bar, and price for retail + wholesale.",
+          "estimated_hours": 18,
+          "key_topics": [
+            "Local Raw Material Sourcing",
+            "Label Compliance",
+            "Wholesale Margin Math"
+          ],
+          "milestone_project": "Package 20 Sample Units with Branded Labels & Cost Sheet"
+        },
+        {
+          "phase": 4,
+          "title": "Distribution & Local Trade Sales",
+          "description": "Sell via neighborhood shops, WhatsApp resellers, supermarkets, and youth enterprise grants.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Shop Consignment",
+            "WhatsApp Reseller Network",
+            "SME Formalization"
+          ],
+          "milestone_project": "Place Your Products in 3 Local Shops or 10 Direct Customers"
+        }
+      ],
+      "domain_specializations": {
+        "general": {
+          "title": "Household Detergents & Natural Skincare",
+          "focus": "Low-capital startup production with fast repeat customer demand.",
+          "capstone": "Small-Batch Production Formula Book & Wholesale Pricing Plan"
+        }
+      }
+    },
+    {
+      "id": "fashion_tailoring",
+      "path_id": "culinary_crafts",
+      "slug": "fashion-design-tailoring",
+      "name": "Fashion Design, Pattern Making & Tailoring",
+      "summary": "Draft clean patterns, sew modern ready-to-wear and traditional outfits, and build a fashion atelier.",
+      "entry_friendly": true,
+      "work_modes": [
+        "onsite",
+        "hybrid"
+      ],
+      "cameroon_demand": "Very High (Ready-to-wear, Traditional Ceremonies, Custom Tailoring)",
+      "remote_demand": "Local Atelier & Diaspora Custom Orders",
+      "salary_range": "150,000 - 650,000+ XAF/mo",
+      "keywords": [
+        "fashion",
+        "tailoring",
+        "sewing",
+        "clothes",
+        "pattern",
+        "design",
+        "atelier"
+      ],
+      "degree_keywords": [
+        "arts",
+        "fashion",
+        "management",
+        "marketing"
+      ],
+      "core_competencies": [
+        {
+          "id": "sewing_patterns",
+          "name": "Measurements, Pattern Drafting & Sewing",
+          "phase": 1
+        },
+        {
+          "id": "garment_finishing",
+          "name": "Professional Finishing & Fittings",
+          "phase": 2
+        },
+        {
+          "id": "fashion_brand",
+          "name": "Ready-to-Wear Collections & Pricing",
+          "phase": 3
+        }
+      ],
+      "roadmap_phases": [
+        {
+          "phase": 1,
+          "title": "Machine Mastery & Accurate Measurements",
+          "description": "Master industrial/domestic sewing machines, body measurements, and basic bodice/skirt blocks.",
+          "estimated_hours": 30,
+          "key_topics": [
+            "Machine Control",
+            "Body Measurement Systems",
+            "Basic Pattern Blocks"
+          ],
+          "milestone_project": "Draft & Sew 2 Clean-Fit Basic Garments"
+        },
+        {
+          "phase": 2,
+          "title": "Advanced Cuts, Linings & Finishing",
+          "description": "Master invisible zippers, linings, collars, African print matching, and structured silhouettes.",
+          "estimated_hours": 40,
+          "key_topics": [
+            "Lining & Interfacing",
+            "Traditional & Modern Cuts",
+            "Quality Finishing"
+          ],
+          "milestone_project": "Create a Tailored Occasion Outfit with Pro Finishing"
+        },
+        {
+          "phase": 3,
+          "title": "Mini Collection & Brand Photography",
+          "description": "Produce a 4-piece ready-to-wear capsule, price labor + fabric, and shoot clean lookbook photos.",
+          "estimated_hours": 24,
+          "key_topics": [
+            "Capsule Collection",
+            "Costing & Turnaround Time",
+            "Instagram/WhatsApp Lookbook"
+          ],
+          "milestone_project": "Launch a 4-Piece Mini Lookbook Online"
+        },
+        {
+          "phase": 4,
+          "title": "Atelier Apprenticeship & Diaspora Orders",
+          "description": "Intern with an established fashion house or take custom orders locally and from the diaspora.",
+          "estimated_hours": 16,
+          "key_topics": [
+            "Client Measurement Forms",
+            "Shipping Logistics",
+            "Atelier Management"
+          ],
+          "milestone_project": "Fulfill 5 Custom Client Orders with Zero Fit Revisions"
+        }
+      ],
+      "domain_specializations": {
+        "general": {
+          "title": "Modern Tailoring & Ready-to-Wear Brand",
+          "focus": "Combine crisp tailoring quality with reliable delivery timelines and social lookbooks.",
+          "capstone": "4-Piece Capsule Collection & Order Workflow"
+        }
+      }
+    }
+  ],
+  "learning_resources": [
+    {
+      "id": "res_da_google_cert",
+      "track_id": "data_analytics",
+      "path_id": "data_ai",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Google Data Analytics Professional Certificate",
+      "provider": "Coursera (Google)",
+      "description": "Industry-recognized beginner program covering spreadsheets, SQL, R/Python, and Tableau dashboards.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 45,
+      "duration_label": "4-6 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/professional-certificates/google-data-analytics",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "finance",
+        "ecommerce",
+        "healthcare"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_da_alex_video",
+      "track_id": "data_analytics",
+      "path_id": "data_ai",
+      "phase_number": 2,
+      "type": "video",
+      "title": "Complete Data Analyst Bootcamp (Excel, SQL, Power BI, Python)",
+      "provider": "Alex The Analyst (YouTube)",
+      "description": "Step-by-step free video playlist with downloadable datasets and guided portfolio projects.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 22,
+      "duration_label": "22 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/playlist?list=PLUaB-1hjhk8FE_XZ87vPPSfHqb6OcM0cF",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "finance",
+        "ecommerce"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_da_book_story",
+      "track_id": "data_analytics",
+      "path_id": "data_ai",
+      "phase_number": 2,
+      "type": "book",
+      "title": "Storytelling with Data: A Data Visualization Guide",
+      "provider": "Cole Nussbaumer Knaflic",
+      "description": "The essential book for turning messy charts into clear executive business presentations.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Book / eBook",
+      "duration_hours": 10,
+      "duration_label": "288 Pages",
+      "certificate_offered": false,
+      "url": "https://www.storytellingwithdata.com/books",
+      "affiliate_network": "amazon",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "finance",
+        "healthcare",
+        "telecom"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_da_alx_boot",
+      "track_id": "data_analytics",
+      "path_id": "data_ai",
+      "phase_number": 3,
+      "type": "bootcamp",
+      "title": "ALX Africa Data Analytics Intensive",
+      "provider": "ALX Africa",
+      "description": "Cohort-based pan-African bootcamp with peer accountability, Power BI, SQL, and career coaching.",
+      "delivery_mode": "remote",
+      "city": "Pan-African / Online",
+      "cost_type": "scholarship",
+      "cost_label": "Subsidized / Scholarship",
+      "duration_hours": 80,
+      "duration_label": "3-4 Months",
+      "certificate_offered": true,
+      "url": "https://www.alxafrica.com/programme/data-analytics/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "finance",
+        "telecom"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_da_intern_douala",
+      "track_id": "data_analytics",
+      "path_id": "data_ai",
+      "phase_number": 4,
+      "type": "internship",
+      "title": "Junior Business Intelligence & Data Internships (Cameroon)",
+      "provider": "Cameroon FinTech & Telecom Hubs",
+      "description": "Hands-on analytics internship roles in Douala and Yaounde supporting reporting and dashboards.",
+      "delivery_mode": "hybrid",
+      "city": "Douala / Yaounde",
+      "cost_type": "stipend",
+      "cost_label": "Monthly Stipend",
+      "duration_hours": 160,
+      "duration_label": "3-6 Months",
+      "certificate_offered": true,
+      "url": "https://www.linkedin.com/jobs/search/?keywords=Data%20Analyst%20Intern&location=Cameroon",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "finance",
+        "telecom",
+        "ecommerce",
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_da_fellow_zindi",
+      "track_id": "data_analytics",
+      "path_id": "data_ai",
+      "phase_number": 4,
+      "type": "fellowship",
+      "title": "Blossom Academy / ExploreAI African Data Fellowships",
+      "provider": "African Data Fellowships",
+      "description": "Structured African data fellowships connecting top learners to global and pan-African employers.",
+      "delivery_mode": "remote",
+      "city": "Africa-Wide",
+      "cost_type": "scholarship",
+      "cost_label": "Fully / Partially Funded",
+      "duration_hours": 120,
+      "duration_label": "4-6 Months",
+      "certificate_offered": true,
+      "url": "https://www.explore.ai/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "finance",
+        "agriculture",
+        "healthcare"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_ds_ml_spec",
+      "track_id": "data_science",
+      "path_id": "data_ai",
+      "phase_number": 2,
+      "type": "course",
+      "title": "Machine Learning Specialization",
+      "provider": "Coursera (DeepLearning.AI & Stanford)",
+      "description": "Andrew Ng's flagship practical ML course covering regression, trees, neural nets, and best practices.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 60,
+      "duration_label": "6-8 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "finance",
+        "healthcare",
+        "agriculture"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_ds_kaggle_video",
+      "track_id": "data_science",
+      "path_id": "data_ai",
+      "phase_number": 1,
+      "type": "video",
+      "title": "Python for Data Science Full Course",
+      "provider": "freeCodeCamp (YouTube)",
+      "description": "Comprehensive free video covering Python, NumPy, Pandas, and Matplotlib with real datasets.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 12,
+      "duration_label": "12 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/watch?v=LHBE6Q9XlzI",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_ds_book_handson",
+      "track_id": "data_science",
+      "path_id": "data_ai",
+      "phase_number": 2,
+      "type": "book",
+      "title": "Hands-On Machine Learning with Scikit-Learn & PyTorch",
+      "provider": "Aurelien Geron (O'Reilly)",
+      "description": "The gold-standard practical reference book for building end-to-end production ML models.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Book / eBook",
+      "duration_hours": 30,
+      "duration_label": "Reference Book",
+      "certificate_offered": false,
+      "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/",
+      "affiliate_network": "amazon",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "finance",
+        "transport"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_ds_fellow_aims",
+      "track_id": "data_science",
+      "path_id": "data_ai",
+      "phase_number": 4,
+      "type": "fellowship",
+      "title": "AIMS Cameroon & AMMI Machine Intelligence Fellowships",
+      "provider": "AIMS Cameroon (Limbe)",
+      "description": "Prestigious fully-funded African mathematical sciences & machine intelligence fellowship in Limbe.",
+      "delivery_mode": "onsite",
+      "city": "Limbe / Buea",
+      "cost_type": "scholarship",
+      "cost_label": "Fully Funded Fellowship",
+      "duration_hours": 400,
+      "duration_label": "10-12 Months",
+      "certificate_offered": true,
+      "url": "https://aims-cameroon.org/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "healthcare",
+        "agriculture",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_genai_dlai",
+      "track_id": "ai_genai",
+      "path_id": "data_ai",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Generative AI for Everyone & Prompt Engineering",
+      "provider": "DeepLearning.AI / Coursera",
+      "description": "Beginner-friendly practical guide to LLM workflows, prompt design, and real business use cases.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "Free Audit / Short Courses",
+      "duration_hours": 12,
+      "duration_label": "2 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/learn/generative-ai-for-everyone",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "ecommerce",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_genai_boot_alx",
+      "track_id": "ai_genai",
+      "path_id": "data_ai",
+      "phase_number": 2,
+      "type": "bootcamp",
+      "title": "ALX AI Career Essentials (AiCE)",
+      "provider": "ALX Africa",
+      "description": "6-week practical AI productivity and automation bootcamp built for young African professionals.",
+      "delivery_mode": "remote",
+      "city": "Online / Pan-African",
+      "cost_type": "scholarship",
+      "cost_label": "Subsidized Program",
+      "duration_hours": 36,
+      "duration_label": "6 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.alxafrica.com/programme/ai-career-essentials/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "ecommerce",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_genai_video_rag",
+      "track_id": "ai_genai",
+      "path_id": "data_ai",
+      "phase_number": 3,
+      "type": "video",
+      "title": "Build Real AI Agents & RAG Apps with Python",
+      "provider": "freeCodeCamp (YouTube)",
+      "description": "Hands-on tutorial building document Q&A chatbots and automated AI workflows.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 8,
+      "duration_label": "8 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/results?search_query=freecodecamp+rag+ai+agents+python",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "finance",
+        "healthcare"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_fe_meta_cert",
+      "track_id": "frontend_dev",
+      "path_id": "software_it",
+      "phase_number": 2,
+      "type": "course",
+      "title": "Meta Front-End Developer Professional Certificate",
+      "provider": "Coursera (Meta)",
+      "description": "Complete curriculum covering HTML, CSS, JavaScript, React, and coding interviews.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 70,
+      "duration_label": "8-12 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/professional-certificates/meta-front-end-developer",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "ecommerce",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_fe_fcc_video",
+      "track_id": "frontend_dev",
+      "path_id": "software_it",
+      "phase_number": 1,
+      "type": "video",
+      "title": "HTML, CSS & JavaScript Full Course for Beginners",
+      "provider": "SuperSimpleDev / freeCodeCamp (YouTube)",
+      "description": "Project-driven video series taking complete beginners to building real responsive websites.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 18,
+      "duration_label": "18 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_fe_book_eloquent",
+      "track_id": "frontend_dev",
+      "path_id": "software_it",
+      "phase_number": 2,
+      "type": "book",
+      "title": "Eloquent JavaScript (4th Edition)",
+      "provider": "Marijn Haverbeke (Free Online Book)",
+      "description": "Deep, interactive free online book for mastering modern JavaScript logic and browser APIs.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "Free Online Book",
+      "duration_hours": 20,
+      "duration_label": "Interactive eBook",
+      "certificate_offered": false,
+      "url": "https://eloquentjavascript.net/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_fe_boot_buea",
+      "track_id": "frontend_dev",
+      "path_id": "software_it",
+      "phase_number": 3,
+      "type": "bootcamp",
+      "title": "Silicon Mountain Web & React Engineering Cohort",
+      "provider": "ActivSpaces / Local Tech Hubs (Buea & Douala)",
+      "description": "In-person & hybrid project bootcamp with local senior engineers and real startup projects.",
+      "delivery_mode": "hybrid",
+      "city": "Buea / Douala",
+      "cost_type": "paid",
+      "cost_label": "Cohort Tuition / Partial Aid",
+      "duration_hours": 100,
+      "duration_label": "12 Weeks",
+      "certificate_offered": true,
+      "url": "https://activspaces.com/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "ecommerce",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_fe_intern_cm",
+      "track_id": "frontend_dev",
+      "path_id": "software_it",
+      "phase_number": 4,
+      "type": "internship",
+      "title": "Junior Frontend Developer Internships (Cameroon & Remote)",
+      "provider": "Verified Tech Startups",
+      "description": "3-6 month engineering internships working with React, Tailwind, and REST APIs.",
+      "delivery_mode": "hybrid",
+      "city": "Buea / Douala / Remote",
+      "cost_type": "stipend",
+      "cost_label": "Paid Internship / Stipend",
+      "duration_hours": 180,
+      "duration_label": "3-6 Months",
+      "certificate_offered": true,
+      "url": "https://www.linkedin.com/jobs/search/?keywords=Frontend%20Developer%20Intern&location=Cameroon",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "ecommerce",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_be_meta_cert",
+      "track_id": "backend_api",
+      "path_id": "software_it",
+      "phase_number": 2,
+      "type": "course",
+      "title": "Meta Back-End Developer Professional Certificate",
+      "provider": "Coursera (Meta)",
+      "description": "Master Python, Django, SQL databases, REST APIs, and backend testing.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 75,
+      "duration_label": "8-12 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/professional-certificates/meta-back-end-developer",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_be_fastapi_video",
+      "track_id": "backend_api",
+      "path_id": "software_it",
+      "phase_number": 2,
+      "type": "video",
+      "title": "Python API Development Full Course (FastAPI & PostgreSQL)",
+      "provider": "freeCodeCamp (YouTube)",
+      "description": "Build a complete production API with authentication, SQL, testing, and cloud deployment.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 19,
+      "duration_label": "19 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/watch?v=0sOvCWFmrtA",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_be_alx_se",
+      "track_id": "backend_api",
+      "path_id": "software_it",
+      "phase_number": 3,
+      "type": "bootcamp",
+      "title": "ALX Back-End Web Development Bootcamp",
+      "provider": "ALX Africa",
+      "description": "Intensive hands-on backend engineering program with real peer code reviews.",
+      "delivery_mode": "remote",
+      "city": "Online / Pan-African",
+      "cost_type": "scholarship",
+      "cost_label": "Subsidized / Scholarship",
+      "duration_hours": 120,
+      "duration_label": "4 Months",
+      "certificate_offered": true,
+      "url": "https://www.alxafrica.com/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_mob_flutter_udemy",
+      "track_id": "mobile_dev",
+      "path_id": "software_it",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Flutter & Dart - The Complete Guide",
+      "provider": "Udemy (Academind)",
+      "description": "Build native Android & iOS mobile apps from scratch with Flutter, state management, and Firebase/REST.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Udemy Course",
+      "duration_hours": 40,
+      "duration_label": "6-8 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.udemy.com/course/learn-flutter-dart-to-build-ios-android-apps/",
+      "affiliate_network": "udemy",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "ecommerce"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_mob_fcc_video",
+      "track_id": "mobile_dev",
+      "path_id": "software_it",
+      "phase_number": 1,
+      "type": "video",
+      "title": "Flutter Course for Beginners (37-Hour Full Tutorial)",
+      "provider": "freeCodeCamp (YouTube)",
+      "description": "Complete free Flutter masterclass taking you to a production-ready mobile app.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 37,
+      "duration_label": "37 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/watch?v=VPvVD8t02U8",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_it_google_cert",
+      "track_id": "it_networking",
+      "path_id": "software_it",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Google IT Support Professional Certificate",
+      "provider": "Coursera (Google)",
+      "description": "Entry-level IT support training covering hardware, networking, Linux, and security.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 50,
+      "duration_label": "6-8 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/professional-certificates/google-it-support",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "telecom"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_it_jeremy_video",
+      "track_id": "it_networking",
+      "path_id": "software_it",
+      "phase_number": 2,
+      "type": "video",
+      "title": "Complete Cisco CCNA 200-301 Free Course + Packet Tracer Labs",
+      "provider": "Jeremy's IT Lab (YouTube)",
+      "description": "The #1 free CCNA networking course with downloadable Packet Tracer labs and flashcards.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 60,
+      "duration_label": "60 Hours + Labs",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "telecom"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_it_voc_cm",
+      "track_id": "it_networking",
+      "path_id": "software_it",
+      "phase_number": 3,
+      "type": "vocational_training",
+      "title": "Hands-On Cisco Networking & PC Maintenance Lab",
+      "provider": "Accredited ICT Vocational Centers (Yaounde & Douala)",
+      "description": "Physical cabling, router configuration, and server room maintenance practice.",
+      "delivery_mode": "onsite",
+      "city": "Yaounde / Douala",
+      "cost_type": "paid",
+      "cost_label": "Vocational Center Tuition",
+      "duration_hours": 90,
+      "duration_label": "3 Months Onsite",
+      "certificate_offered": true,
+      "url": "https://www.netacad.com/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "telecom"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_acc_coursera",
+      "track_id": "accounting_finance",
+      "path_id": "business_finance",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Intuit Academy Bookkeeping & Financial Accounting",
+      "provider": "Coursera (Intuit)",
+      "description": "Master bookkeeping cycles, balance sheets, assets, liabilities, and financial reporting.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 35,
+      "duration_label": "4-6 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/professional-certificates/intuit-bookkeeping",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "finance"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_acc_sage_voc",
+      "track_id": "accounting_finance",
+      "path_id": "business_finance",
+      "phase_number": 2,
+      "type": "vocational_training",
+      "title": "Practical Sage 100 / Saari & OHADA Tax Workshop",
+      "provider": "Cameroon Professional Accounting Centers",
+      "description": "Hands-on training in Sage Comptabilite, CNPS payroll declarations, and OHADA statements.",
+      "delivery_mode": "onsite",
+      "city": "Douala / Yaounde / Buea",
+      "cost_type": "paid",
+      "cost_label": "50,000 - 120,000 XAF",
+      "duration_hours": 40,
+      "duration_label": "4-6 Weeks",
+      "certificate_offered": true,
+      "url": "/programs",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "finance",
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_acc_intern",
+      "track_id": "accounting_finance",
+      "path_id": "business_finance",
+      "phase_number": 4,
+      "type": "internship",
+      "title": "Junior Accounting & Audit Internships (Cameroon)",
+      "provider": "Cabinets Comptables & SMEs",
+      "description": "Practical bookkeeping and tax filing internships across Douala, Yaounde, and Bafoussam.",
+      "delivery_mode": "onsite",
+      "city": "Douala / Yaounde",
+      "cost_type": "stipend",
+      "cost_label": "Transport / Monthly Stipend",
+      "duration_hours": 160,
+      "duration_label": "3-6 Months",
+      "certificate_offered": true,
+      "url": "https://www.linkedin.com/jobs/search/?keywords=Accounting%20Intern&location=Cameroon",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "finance",
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_va_alx",
+      "track_id": "virtual_assistance",
+      "path_id": "business_finance",
+      "phase_number": 1,
+      "type": "bootcamp",
+      "title": "ALX Virtual Assistant Programme",
+      "provider": "ALX Africa",
+      "description": "8-week practical remote operations bootcamp training Africans for international VA roles.",
+      "delivery_mode": "remote",
+      "city": "Online / Pan-African",
+      "cost_type": "scholarship",
+      "cost_label": "Subsidized / Scholarship",
+      "duration_hours": 50,
+      "duration_label": "8 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.alxafrica.com/programme/virtual-assistant/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "ecommerce"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_va_udemy",
+      "track_id": "virtual_assistance",
+      "path_id": "business_finance",
+      "phase_number": 2,
+      "type": "course",
+      "title": "Become a Top-Rated Virtual Assistant & Freelancer",
+      "provider": "Udemy",
+      "description": "Step-by-step client onboarding, calendar management, inbox systems, and Upwork proposals.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Udemy Course",
+      "duration_hours": 14,
+      "duration_label": "2 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.udemy.com/topic/virtual-assistant/",
+      "affiliate_network": "udemy",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_va_fellow_yali",
+      "track_id": "virtual_assistance",
+      "path_id": "business_finance",
+      "phase_number": 4,
+      "type": "fellowship",
+      "title": "YALI Regional Leadership & Business Management Track",
+      "provider": "YALI Network Africa",
+      "description": "Free leadership, professional communication, and entrepreneurship fellowship for young Africans.",
+      "delivery_mode": "remote",
+      "city": "Africa-Wide",
+      "cost_type": "free",
+      "cost_label": "100% Free + Certificate",
+      "duration_hours": 20,
+      "duration_label": "Self-Paced",
+      "certificate_offered": true,
+      "url": "https://yali.state.gov/courses/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_dm_google",
+      "track_id": "digital_marketing",
+      "path_id": "business_finance",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Google Digital Marketing & E-Commerce Certificate",
+      "provider": "Coursera (Google)",
+      "description": "Learn SEO, email marketing, Google Ads, analytics, and e-commerce store growth.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 50,
+      "duration_label": "6-8 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "ecommerce",
+        "hospitality"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_dm_hubspot",
+      "track_id": "digital_marketing",
+      "path_id": "business_finance",
+      "phase_number": 2,
+      "type": "course",
+      "title": "HubSpot Academy Social Media & Inbound Marketing",
+      "provider": "HubSpot Academy",
+      "description": "Free globally recognized certification in social media strategy and inbound lead funnels.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free + Certificate",
+      "duration_hours": 10,
+      "duration_label": "1-2 Weeks",
+      "certificate_offered": true,
+      "url": "https://academy.hubspot.com/courses/digital-marketing",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "ecommerce"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_dm_book",
+      "track_id": "digital_marketing",
+      "path_id": "business_finance",
+      "phase_number": 1,
+      "type": "book",
+      "title": "Building a StoryBrand",
+      "provider": "Donald Miller",
+      "description": "Practical marketing framework for clarifying brand messaging so customers actually buy.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Book / eBook",
+      "duration_hours": 8,
+      "duration_label": "240 Pages",
+      "certificate_offered": false,
+      "url": "https://storybrand.com/",
+      "affiliate_network": "amazon",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "ecommerce",
+        "hospitality"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_ux_google",
+      "track_id": "ui_ux_design",
+      "path_id": "creative_media",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Google UX Design Professional Certificate",
+      "provider": "Coursera (Google)",
+      "description": "Learn wireframing, Figma prototyping, usability testing, and build 3 portfolio case studies.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 60,
+      "duration_label": "8-10 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/professional-certificates/google-ux-design",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "finance",
+        "ecommerce"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_ux_figma_video",
+      "track_id": "ui_ux_design",
+      "path_id": "creative_media",
+      "phase_number": 2,
+      "type": "video",
+      "title": "Figma UI Design Tutorial for Beginners",
+      "provider": "Figma Official / Flux Academy (YouTube)",
+      "description": "Hands-on Auto Layout, components, and mobile app UI prototyping videos.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 10,
+      "duration_label": "10 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/c/Figmadesign",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_ux_book",
+      "track_id": "ui_ux_design",
+      "path_id": "creative_media",
+      "phase_number": 1,
+      "type": "book",
+      "title": "Don't Make Me Think, Revisited",
+      "provider": "Steve Krug",
+      "description": "The most readable practical book on web and mobile usability.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Book / eBook",
+      "duration_hours": 6,
+      "duration_label": "216 Pages",
+      "certificate_offered": false,
+      "url": "https://sensible.com/dont-make-me-think/",
+      "affiliate_network": "amazon",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_gd_calarts",
+      "track_id": "graphic_design",
+      "path_id": "creative_media",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Graphic Design Specialization",
+      "provider": "Coursera (CalArts)",
+      "description": "Master typography, image making, branding systems, and professional composition.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 40,
+      "duration_label": "6 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/specializations/graphic-design",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "hospitality",
+        "ecommerce"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_gd_video",
+      "track_id": "graphic_design",
+      "path_id": "creative_media",
+      "phase_number": 1,
+      "type": "video",
+      "title": "Photoshop & Illustrator Full Beginner Masterclass",
+      "provider": "Envato Tuts+ (YouTube)",
+      "description": "Free project-based tutorials for logos, flyers, and brand mockups.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 12,
+      "duration_label": "12 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/c/envatotuts",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_vid_udemy",
+      "track_id": "video_content",
+      "path_id": "creative_media",
+      "phase_number": 2,
+      "type": "course",
+      "title": "Adobe Premiere Pro & Short-Form Video Editing Masterclass",
+      "provider": "Udemy",
+      "description": "Edit commercial videos, YouTube stories, and viral reels with clean sound and color.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Udemy Course",
+      "duration_hours": 24,
+      "duration_label": "4 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.udemy.com/topic/video-editing/",
+      "affiliate_network": "udemy",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "ecommerce",
+        "hospitality"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_vid_capcut_video",
+      "track_id": "video_content",
+      "path_id": "creative_media",
+      "phase_number": 1,
+      "type": "video",
+      "title": "CapCut Mobile & Desktop Editing Complete Tutorial",
+      "provider": "YouTube Creator Tutorials",
+      "description": "Learn fast smartphone video editing, captions, and transitions without needing an expensive PC.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 6,
+      "duration_label": "6 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/results?search_query=capcut+complete+editing+tutorial+beginners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_sol_coursera",
+      "track_id": "solar_electrical",
+      "path_id": "technical_trades",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Solar Energy Basics & PV System Design",
+      "provider": "Coursera (SUNY)",
+      "description": "Learn solar radiation, battery sizing, charge controllers, and residential PV system math.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "scholarship",
+      "cost_label": "Free Audit / Financial Aid",
+      "duration_hours": 20,
+      "duration_label": "4 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.coursera.org/learn/solar-energy-basics",
+      "affiliate_network": "coursera",
+      "is_affiliate": true,
+      "domain_tags": [
+        "general",
+        "agriculture"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_sol_voc_cm",
+      "track_id": "solar_electrical",
+      "path_id": "technical_trades",
+      "phase_number": 3,
+      "type": "vocational_training",
+      "title": "Practical Solar PV & Hybrid Inverter Installation Workshop",
+      "provider": "MINEFOP Accredited Vocational Centers (Douala, Yaounde, Buea)",
+      "description": "Hands-on rooftop mounting, battery bank wiring, inverter programming, and safety testing.",
+      "delivery_mode": "onsite",
+      "city": "Douala / Yaounde / Buea",
+      "cost_type": "paid",
+      "cost_label": "75,000 - 180,000 XAF",
+      "duration_hours": 80,
+      "duration_label": "6-8 Weeks Hands-On",
+      "certificate_offered": true,
+      "url": "/partners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "agriculture"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_sol_video",
+      "track_id": "solar_electrical",
+      "path_id": "technical_trades",
+      "phase_number": 2,
+      "type": "video",
+      "title": "Off-Grid Solar Wiring & Inverter Sizing Step-by-Step",
+      "provider": "Engineering Mindset / Solar Labs (YouTube)",
+      "description": "Clear visual explanations of inverters, batteries, fuses, and domestic solar backup wiring.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 10,
+      "duration_label": "10 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/results?search_query=solar+pv+system+sizing+wiring+tutorial",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_auto_video",
+      "track_id": "auto_diagnostics",
+      "path_id": "technical_trades",
+      "phase_number": 1,
+      "type": "video",
+      "title": "Automotive Electrical & OBD-II Scanner Diagnostics Course",
+      "provider": "ScannerDanner / Auto Training (YouTube)",
+      "description": "Real-world vehicle sensor testing, wiring troubleshooting, and OBD-II live data walkthroughs.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 16,
+      "duration_label": "16 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/results?search_query=obd2+car+diagnostics+training+beginners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "transport"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_auto_voc",
+      "track_id": "auto_diagnostics",
+      "path_id": "technical_trades",
+      "phase_number": 3,
+      "type": "vocational_training",
+      "title": "Auto Mechatronics & Electronic Scanning Apprenticeship",
+      "provider": "CFPE / Technical Training Centers (Douala & Yaounde)",
+      "description": "Practical workshop training on modern Japanese and European vehicle ECUs.",
+      "delivery_mode": "onsite",
+      "city": "Douala / Yaounde",
+      "cost_type": "paid",
+      "cost_label": "Vocational Tuition",
+      "duration_hours": 120,
+      "duration_label": "3-6 Months",
+      "certificate_offered": true,
+      "url": "/partners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "transport"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_cat_voc",
+      "track_id": "catering_pastry",
+      "path_id": "culinary_crafts",
+      "phase_number": 1,
+      "type": "vocational_training",
+      "title": "Commercial Baking, Cake Artistry & Event Catering Workshop",
+      "provider": "Verified Cameroonian Culinary Trainers (Douala, Yaounde, Buea, Bamenda)",
+      "description": "Hands-on kitchen training in cakes, pastries, small chops, buffet planning, and pricing.",
+      "delivery_mode": "onsite",
+      "city": "Douala / Yaounde / Buea / Bamenda",
+      "cost_type": "paid",
+      "cost_label": "40,000 - 150,000 XAF",
+      "duration_hours": 48,
+      "duration_label": "4-8 Weeks Practical",
+      "certificate_offered": true,
+      "url": "/partners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "hospitality",
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_cat_udemy",
+      "track_id": "catering_pastry",
+      "path_id": "culinary_crafts",
+      "phase_number": 2,
+      "type": "course",
+      "title": "Professional Baking, Cake Decorating & Catering Business",
+      "provider": "Udemy",
+      "description": "Online step-by-step baking techniques, buttercream/fondant finishing, and menu costing.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Udemy Course",
+      "duration_hours": 15,
+      "duration_label": "3 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.udemy.com/topic/baking/",
+      "affiliate_network": "udemy",
+      "is_affiliate": true,
+      "domain_tags": [
+        "hospitality",
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_cat_video",
+      "track_id": "catering_pastry",
+      "path_id": "culinary_crafts",
+      "phase_number": 1,
+      "type": "video",
+      "title": "African & Continental Pastry + Small Chops Profitable Recipes",
+      "provider": "YouTube Culinary Creators",
+      "description": "Free practical video tutorials for meat pies, chin-chin, cakes, and commercial kitchen prep.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 10,
+      "duration_label": "10 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/results?search_query=commercial+baking+catering+business+beginners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "hospitality",
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_dec_voc",
+      "track_id": "event_decor",
+      "path_id": "culinary_crafts",
+      "phase_number": 2,
+      "type": "vocational_training",
+      "title": "Hands-On Wedding, Balloon & Venue Decoration Academy",
+      "provider": "Local Event Styling Studios (Douala, Yaounde, Buea)",
+      "description": "Master draping, floral arches, balloon garlands, lighting, and live venue setup.",
+      "delivery_mode": "onsite",
+      "city": "Douala / Yaounde / Buea",
+      "cost_type": "paid",
+      "cost_label": "50,000 - 150,000 XAF",
+      "duration_hours": 40,
+      "duration_label": "4 Weeks + Live Event",
+      "certificate_offered": true,
+      "url": "/partners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "hospitality",
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_dec_course",
+      "track_id": "event_decor",
+      "path_id": "culinary_crafts",
+      "phase_number": 1,
+      "type": "course",
+      "title": "Event Planning & Decoration Business Blueprint",
+      "provider": "Udemy",
+      "description": "Learn event design moodboards, vendor management, client pricing, and decor logistics.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "paid",
+      "cost_label": "Udemy Course",
+      "duration_hours": 12,
+      "duration_label": "2-3 Weeks",
+      "certificate_offered": true,
+      "url": "https://www.udemy.com/topic/event-planning/",
+      "affiliate_network": "udemy",
+      "is_affiliate": true,
+      "domain_tags": [
+        "hospitality",
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_soap_voc",
+      "track_id": "soap_cosmetics",
+      "path_id": "culinary_crafts",
+      "phase_number": 1,
+      "type": "vocational_training",
+      "title": "Practical Liquid Soap, Bar Soap & Natural Cosmetics Training",
+      "provider": "Cameroon Craft & Agribusiness Training Hubs",
+      "description": "Hands-on production of multipurpose liquid soap, bar soap, body butter, and packaging for sale.",
+      "delivery_mode": "onsite",
+      "city": "Douala / Yaounde / Buea / Bamenda",
+      "cost_type": "paid",
+      "cost_label": "25,000 - 80,000 XAF",
+      "duration_hours": 24,
+      "duration_label": "1-3 Weeks Practical",
+      "certificate_offered": true,
+      "url": "/partners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "hospitality"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_soap_video",
+      "track_id": "soap_cosmetics",
+      "path_id": "culinary_crafts",
+      "phase_number": 1,
+      "type": "video",
+      "title": "Cold-Process Soap & Liquid Detergent Making for Beginners",
+      "provider": "YouTube Craft Chemistry Guides",
+      "description": "Safety-first step-by-step video formulas using palm kernel oil, shea butter, and local ingredients.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 8,
+      "duration_label": "8 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/results?search_query=soap+making+business+beginners+tutorial",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_soap_fellow",
+      "track_id": "soap_cosmetics",
+      "path_id": "culinary_crafts",
+      "phase_number": 4,
+      "type": "fellowship",
+      "title": "Tony Elumelu Foundation (TEF) Entrepreneurship Programme",
+      "provider": "Tony Elumelu Foundation",
+      "description": "Pan-African business training, mentorship, and $5,000 seed capital fellowship for young entrepreneurs.",
+      "delivery_mode": "remote",
+      "city": "Africa-Wide",
+      "cost_type": "scholarship",
+      "cost_label": "Free + $5,000 Seed Grant",
+      "duration_hours": 30,
+      "duration_label": "12 Weeks Online",
+      "certificate_offered": true,
+      "url": "https://www.tonyelumelufoundation.org/",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "agriculture",
+        "hospitality",
+        "ecommerce"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_fash_voc",
+      "track_id": "fashion_tailoring",
+      "path_id": "culinary_crafts",
+      "phase_number": 1,
+      "type": "vocational_training",
+      "title": "Pattern Drafting & Modern Fashion Tailoring Apprenticeship",
+      "provider": "Verified Fashion Academies (Douala, Yaounde, Buea, Bamenda)",
+      "description": "Practical pattern drafting, cutting, and high-finish tailoring for ready-to-wear and events.",
+      "delivery_mode": "onsite",
+      "city": "Douala / Yaounde / Buea / Bamenda",
+      "cost_type": "paid",
+      "cost_label": "60,000 - 200,000 XAF",
+      "duration_hours": 120,
+      "duration_label": "3-6 Months Practical",
+      "certificate_offered": true,
+      "url": "/partners",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general",
+        "hospitality"
+      ],
+      "mobile_friendly": true
+    },
+    {
+      "id": "res_fash_video",
+      "track_id": "fashion_tailoring",
+      "path_id": "culinary_crafts",
+      "phase_number": 1,
+      "type": "video",
+      "title": "Beginner Pattern Making & Sewing Techniques Playlist",
+      "provider": "YouTube Fashion Academy",
+      "description": "Free visual lessons on body measurements, bodice blocks, zippers, and neat garment finishing.",
+      "delivery_mode": "remote",
+      "city": "Online",
+      "cost_type": "free",
+      "cost_label": "100% Free",
+      "duration_hours": 14,
+      "duration_label": "14 Hours Video",
+      "certificate_offered": false,
+      "url": "https://www.youtube.com/results?search_query=pattern+drafting+tailoring+beginners+tutorial",
+      "affiliate_network": "direct",
+      "is_affiliate": false,
+      "domain_tags": [
+        "general"
+      ],
+      "mobile_friendly": true
+    }
+  ]
+}

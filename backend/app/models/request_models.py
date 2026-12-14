@@ -65,7 +65,25 @@ class SkillGapPreferences(BaseModel):
     workMode: Optional[str] = "all"
     preferredCity: Optional[str] = "Douala"
     budgetType: Optional[str] = "all"
+    targetDirection: Optional[str] = "all"
+    goal: Optional[str] = "job_ready"
 
 class SkillGapRequest(BaseModel):
-    skills: List[SkillItem]
+    # Tier 1 track-first inputs (all optional/defaulted for zero-skill & legacy callers)
+    starting_level: Optional[str] = "beginner"  # beginner | switcher | practicing
+    selected_paths: List[str] = Field(default_factory=list)
+    interest_keywords: List[str] = Field(default_factory=list)
+    skills: List[SkillItem] = Field(default_factory=list)
+    goal: Optional[str] = "job_ready"  # job_ready | internship | remote_income | practical_trade | career_switch
+    weekly_hours: Optional[int] = 8
     preferences: Optional[SkillGapPreferences] = None
+
+class DeepenTrackRequest(BaseModel):
+    track_id: str
+    industry_domain: Optional[str] = "general"  # finance | healthcare | transport | agriculture | telecom | ecommerce | hospitality | general
+    background: Optional[str] = ""
+    weekly_hours: Optional[int] = 8
+    city: Optional[str] = "Douala"
+    budget: Optional[str] = "all"  # all | free_only
+    device: Optional[str] = "laptop"  # smartphone | laptop
+    skills: List[SkillItem] = Field(default_factory=list)

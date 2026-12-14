@@ -56,6 +56,14 @@ const PARTNER_TYPES = [
     subtitle: "Post physical Cameroon internships and global remote contracts",
     badge: "Jobs & Internships",
   },
+  {
+    id: "INDEPENDENT_TRAINER",
+    dbType: "INDEPENDENT_TRAINER",
+    icon: User,
+    title: "Independent Trainer & Skill Creator",
+    subtitle: "List hands-on workshops (soap making, catering, decor, tailoring) or online video courses",
+    badge: "Creator Studio",
+  },
 ];
 
 const PartnerRegister = () => {

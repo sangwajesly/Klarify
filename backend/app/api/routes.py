@@ -3,8 +3,18 @@ from fastapi import APIRouter, Query, HTTPException, Depends
 from pydantic import BaseModel
 from supabase import create_client, Client
 from dotenv import load_dotenv
-from app.models.request_models import RecommendationRequest, RecommendationResponse, SkillGapRequest
+from app.models.request_models import (
+    RecommendationRequest,
+    RecommendationResponse,
+    SkillGapRequest,
+    DeepenTrackRequest,
+)
 from app.services.recommendation_service import get_recommendations
+from app.services.skill_recommendation_service import (
+    evaluate_track_recommendations,
+    deepen_track_recommendation,
+    get_full_catalog,
+)
 from app.core.auth import get_current_user
 from app.core.otp_service import send_otp, verify_otp
 from app.api.payments import router as payments_router
@@ -44,25 +54,33 @@ async def recommend_programs(
     """Get academic program recommendations based on A/L subjects and interests."""
     return get_recommendations(request)
 
-@router.post("/recommend/skill-gap")
-async def evaluate_skill_gap_endpoint(
-    request: SkillGapRequest,
-    current_user: dict = Depends(get_current_user)
-):
-    """
-    Evaluates a user's skills against high-demand remote and onsite career trajectories,
-    calculating missing competencies and matching courses, bootcamps, and internships.
-    """
-    user_skill_ids = {s.id for s in request.skills}
-    work_mode = request.preferences.workMode if request.preferences else "all"
+@router.get("/catalog/skill-tracks")
+async def get_skill_tracks_catalog():
+    """Return all Career Paths, Tracks, Interest Keywords, and Industry Domains."""
+    return get_full_catalog()
 
-    # Lightweight seed data for backend parity
-    return {
-        "status": "success",
-        "assessed_skills_count": len(user_skill_ids),
-        "target_mode": work_mode,
-        "message": "Skill assessment pipeline successfully analyzed."
-    }
+
+@router.post("/recommend/skill-gap")
+async def evaluate_skill_gap_endpoint(request: SkillGapRequest):
+    """
+    Tier 1: Track-first career recommendation engine.
+    Handles complete beginners (0 skills), career switchers, and practicing learners.
+    Returns ranked tracks, full multi-modal resources, and a 4-phase learning roadmap.
+    """
+    return evaluate_track_recommendations(request)
+
+
+@router.post("/recommend/skill-gap/deepen")
+async def deepen_skill_gap_endpoint(request: DeepenTrackRequest):
+    """
+    Tier 2: Deeper personalization for a selected career track.
+    Injects industry domain knowledge, background bridge insights, city/budget/device
+    resource re-ranking, and recalculated weekly schedules.
+    """
+    result = deepen_track_recommendation(request)
+    if result.get("status") == "error":
+        raise HTTPException(status_code=404, detail=result.get("message", "Track not found"))
+    return result
 
 
 # ── GCE Results ───────────────────────────────────────────────────────────────

@@ -37,9 +37,15 @@ import {
 
 const PARTNER_TYPE_LABELS = {
   university: "Higher Institute (IPES)",
+  PRIVATE_IPES: "Higher Institute (IPES)",
   tech_academy: "Tech Academy & Bootcamp",
+  TECH_ACADEMY: "Tech Academy & Bootcamp",
   vocational_center: "Vocational & Trade Hub",
+  VOCATIONAL_CENTER: "Vocational & Trade Hub",
   company: "Company & Hiring Partner",
+  COMPANY_EMPLOYER: "Company & Hiring Partner",
+  independent_trainer: "Independent Trainer & Creator",
+  INDEPENDENT_TRAINER: "Independent Trainer & Creator",
 };
 
 const PartnerDashboard = () => {
@@ -323,6 +329,14 @@ const PartnerDashboard = () => {
               >
                 <span>Edit Profile</span>
               </button>
+
+              <Link
+                to="/creator/trainings"
+                className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all border border-white/15 shrink-0"
+              >
+                <BookOpen size={15} />
+                <span>Creator Trainings</span>
+              </Link>
 
               <Link
                 to="/partner/programs"

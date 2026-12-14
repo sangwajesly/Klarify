@@ -22,8 +22,8 @@ import Layout from "../components/Layout";
 import ProgressBar from "../components/ProgressBar";
 import SubjectSelector from "../components/SubjectSelector";
 import TradeSelector from "../components/TradeSelector";
-import SkillSelector from "../components/SkillSelector";
-import SkillPreferenceSelector from "../components/SkillPreferenceSelector";
+import TrackPathSelector from "../components/TrackPathSelector";
+import OptionalCompetencySelector from "../components/OptionalCompetencySelector";
 import InterestSelector from "../components/InterestSelector";
 import LoadingScreen from "../components/LoadingScreen";
 import SEOHead from "../components/SEOHead";
@@ -221,24 +221,23 @@ const InputFlow = () => {
   });
   const [skillPreferences, setSkillPreferences] = useState(() => {
     try {
-      return (
-        JSON.parse(sessionStorage.getItem("flow_user_preferences")) || {
-          targetDirection: "all",
-          opportunityGoal: "all",
-          experienceLevel: "self_taught",
-          workMode: "all",
-          preferredCity: "Douala",
-          budgetType: "all",
-        }
-      );
+      const saved = JSON.parse(sessionStorage.getItem("flow_user_preferences"));
+      return {
+        selectedPaths: saved?.selectedPaths || [],
+        interestKeywords: saved?.interestKeywords || [],
+        startingLevel: saved?.startingLevel || "beginner",
+        goal: saved?.goal || "job_ready",
+        weeklyHours: saved?.weeklyHours || 8,
+        workMode: saved?.workMode || "all",
+      };
     } catch {
       return {
-        targetDirection: "all",
-        opportunityGoal: "all",
-        experienceLevel: "self_taught",
+        selectedPaths: [],
+        interestKeywords: [],
+        startingLevel: "beginner",
+        goal: "job_ready",
+        weeklyHours: 8,
         workMode: "all",
-        preferredCity: "Douala",
-        budgetType: "all",
       };
     }
   });
@@ -267,7 +266,11 @@ const InputFlow = () => {
     } else if (step === 2) {
       if (persona === "highschool" && track) {
         setStep(3);
-      } else if (persona === "professional" && userSkills.length >= 1) {
+      } else if (
+        persona === "professional" &&
+        ((skillPreferences.selectedPaths || []).length >= 1 ||
+          (skillPreferences.interestKeywords || []).length >= 1)
+      ) {
         setStep(3);
       }
     } else if (step === 3 && persona === "highschool") {
@@ -279,15 +282,15 @@ const InputFlow = () => {
     }
   };
 
-  const handleSubmitSkills = () => {
-    if (userSkills.length === 0) return;
-    sessionStorage.setItem("flow_user_skills", JSON.stringify(userSkills));
+  const handleSubmitSkills = (overrideSkills = null) => {
+    const finalSkills = Array.isArray(overrideSkills) ? overrideSkills : userSkills;
+    sessionStorage.setItem("flow_user_skills", JSON.stringify(finalSkills));
     sessionStorage.setItem(
       "flow_user_preferences",
       JSON.stringify(skillPreferences)
     );
     navigate("/skills-results", {
-      state: { skills: userSkills, preferences: skillPreferences },
+      state: { skills: finalSkills, preferences: skillPreferences },
     });
   };
 
@@ -377,7 +380,12 @@ const InputFlow = () => {
     if (step === 1) return !!persona;
     if (step === 2) {
       if (persona === "highschool") return !!track;
-      if (persona === "professional") return userSkills.length >= 1;
+      if (persona === "professional") {
+        return (
+          (skillPreferences.selectedPaths || []).length >= 1 ||
+          (skillPreferences.interestKeywords || []).length >= 1
+        );
+      }
       return true;
     }
     if (step === 3) {
@@ -386,7 +394,7 @@ const InputFlow = () => {
           ? selectedSubjects.length >= 1
           : selectedSubjects.length >= 2;
       }
-      if (persona === "professional") return userSkills.length >= 1;
+      if (persona === "professional") return true;
     }
     if (step === 4) {
       return interest.length >= 1;
@@ -398,8 +406,13 @@ const InputFlow = () => {
     if (step === 1 && !persona) return "Choose an option to continue";
     if (step === 2 && persona === "highschool" && !track)
       return "Select your educational track";
-    if (step === 2 && persona === "professional" && userSkills.length === 0)
-      return "Select at least 1 skill";
+    if (
+      step === 2 &&
+      persona === "professional" &&
+      (skillPreferences.selectedPaths || []).length === 0 &&
+      (skillPreferences.interestKeywords || []).length === 0
+    )
+      return "Choose a career path or interest";
     if (step === 3 && persona === "highschool") {
       if (track === "technical" && selectedSubjects.length === 0)
         return "Select your trade specialty";
@@ -598,21 +611,21 @@ const InputFlow = () => {
                     </>
                   ) : persona === "professional" ? (
                     <>
-                      <div className="mb-8">
+                      <div className="mb-6">
                         <span className="text-xs font-black tracking-widest text-primary-600 dark:text-secondary-400 uppercase">
-                          Skill Inventory - Step 2
+                          Career Track Discovery - Step 2
                         </span>
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mt-1.5 tracking-tight">
-                          Select Your Current Skills & Tools
+                          What Career Path Excites You?
                         </h2>
                         <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-2 max-w-2xl leading-relaxed">
-                          Pick the tools and competencies you already have. We will evaluate market demand and map out the exact skills you need to land remote contracts and top local roles.
+                          Pick 1 or 2 paths (or tell us what you enjoy if you are undecided). You can customize industry domain, format, and schedule once your roadmap is ready.
                         </p>
                       </div>
 
-                      <SkillSelector
-                        selectedSkills={userSkills}
-                        onChange={setUserSkills}
+                      <TrackPathSelector
+                        value={skillPreferences}
+                        onChange={setSkillPreferences}
                       />
                     </>
                   ) : (
@@ -728,21 +741,24 @@ const InputFlow = () => {
                 >
                   {persona === "professional" ? (
                     <>
-                      <div className="mb-8">
+                      <div className="mb-6">
                         <span className="text-xs font-black tracking-widest text-primary-600 dark:text-secondary-400 uppercase">
-                          Target Preferences - Step 3
+                          Current Skills (Optional) - Step 3
                         </span>
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mt-1.5 tracking-tight">
-                          Work Mode & Opportunity Preferences
+                          Do You Already Have Any Skills?
                         </h2>
                         <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-2 max-w-2xl leading-relaxed">
-                          Choose whether you want to prioritize global remote jobs in USD/EUR, local physical opportunities in Cameroon, or both.
+                          Select anything you already know so we can fast-track those phases in your roadmap, or skip straight ahead if you are starting fresh.
                         </p>
                       </div>
 
-                      <SkillPreferenceSelector
-                        preferences={skillPreferences}
-                        onChange={setSkillPreferences}
+                      <OptionalCompetencySelector
+                        selectedPaths={skillPreferences.selectedPaths}
+                        interestKeywords={skillPreferences.interestKeywords}
+                        selectedSkills={userSkills}
+                        onChange={setUserSkills}
+                        onSkipToResults={(emptySkills) => handleSubmitSkills(emptySkills)}
                       />
                     </>
                   ) : track === "technical" ? (
