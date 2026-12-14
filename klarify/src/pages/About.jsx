@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import SEOHead from "../components/SEOHead";
-import heroBg from "../assets/hero.jpg";
+import heroBg from "../assets/hero.webp";
 import sangwaJesly from "../assets/Sangwa Jesly.jpg";
 import desmondYembi from "../assets/Desmond Yembi.jpg";
 const missJoyce = null;

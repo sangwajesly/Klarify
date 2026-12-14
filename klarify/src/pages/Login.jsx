@@ -4,7 +4,7 @@ import { Mail, Phone, Lock, Eye, EyeOff, Loader2, ArrowRight } from "lucide-reac
 import Layout from "../components/Layout";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
-import heroVisual from "../assets/pexels-the-artboard-131151099-18346466.jpg";
+import heroVisual from "../assets/students-artboard.webp";
 
 const isPhone = (value) => /^[+\d]/.test(value.trim()) && !value.includes("@");
 

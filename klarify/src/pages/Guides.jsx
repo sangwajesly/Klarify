@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { Search, Clock, Compass, ArrowUpRight, Bell, Zap, PenSquare, ShieldCheck } from "lucide-react";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
+import { SoftImage } from "../components/SoftUI";
 import { fetchGuides, checkIsPlatformAdmin } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
@@ -11,15 +12,14 @@ const BlogCard = ({ article, onClick }) => {
   return (
     <div
       onClick={onClick}
-      className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-2xs overflow-hidden flex flex-col hover:shadow-md hover:border-secondary-500/20 transition-all duration-300 cursor-pointer group"
+      className="soft-surface overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl transition-all duration-300 cursor-pointer group"
     >
       {/* Top rounded image spanning full width */}
-      <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-800">
-        <img
+      <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <SoftImage
           src={article.image}
           alt={article.title}
-          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
         />
       </div>
 
@@ -213,15 +213,18 @@ const Guides = () => {
           <div className="lg:col-span-8 space-y-8">
             {loading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {[1, 2].map((n) => (
+                {[1, 2, 3, 4].map((n) => (
                   <div
                     key={n}
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-250/80 p-5 space-y-4 animate-pulse"
+                    className="soft-surface overflow-hidden"
                   >
-                    <div className="aspect-video w-full bg-slate-200 dark:bg-slate-700 rounded-xl" />
-                    <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-1/3" />
-                    <div className="h-6 bg-slate-200 dark:bg-slate-700 rounded w-3/4" />
-                    <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full" />
+                    <div className="aspect-video w-full soft-skeleton rounded-none" />
+                    <div className="p-5 sm:p-6 space-y-3">
+                      <div className="h-3.5 w-1/3 soft-skeleton rounded-full" />
+                      <div className="h-5 w-4/5 soft-skeleton rounded-lg" />
+                      <div className="h-3.5 w-full soft-skeleton rounded-md" />
+                      <div className="h-3.5 w-2/3 soft-skeleton rounded-md" />
+                    </div>
                   </div>
                 ))}
               </div>

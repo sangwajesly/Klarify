@@ -104,7 +104,7 @@ const Layout = ({
       {/* ── Header ── */}
       {!hideHeader && (
         <>
-      <header className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200/60 dark:border-slate-700/60 py-3.5 px-6 md:px-12 sticky top-0 z-50">
+      <header className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/40 dark:border-slate-800/60 shadow-[0_2px_14px_-6px_rgba(15,23,42,0.06)] py-3.5 px-6 md:px-12 sticky top-0 z-50 transition-colors">
         <div className="max-w-7xl w-full mx-auto flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-3">
@@ -465,9 +465,9 @@ const Layout = ({
         </button>
       )}
 
-      {/* ── Page Content ── */}
+      {/* Page Content */}
       <main
-        className={`flex-1 ${
+        className={`flex-1 animate-soft-enter ${
           fullScreen ? "h-full max-h-screen overflow-hidden flex flex-col" : ""
         } ${noPadding ? "" : "max-w-7xl w-full mx-auto px-6 md:px-12 pt-6 md:pt-8 pb-12"}`}
       >

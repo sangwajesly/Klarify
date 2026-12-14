@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
+import { SoftConfirmModal } from "../components/SoftUI";
 import { useAuth } from "../context/AuthContext";
 import {
   checkIsPlatformAdmin,
@@ -42,6 +43,7 @@ const AdminGuides = () => {
   const [activeTab, setActiveTab] = useState("pending_review");
   const [actionBusyId, setActionBusyId] = useState(null);
   const [error, setError] = useState("");
+  const [pendingDeleteGuide, setPendingDeleteGuide] = useState(null);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -111,12 +113,18 @@ const AdminGuides = () => {
     }
   };
 
-  const handleDelete = async (guide) => {
-    if (!window.confirm(`Permanently delete "${guide.title}"? This cannot be undone.`)) return;
+  const handleDelete = (guide) => {
+    setPendingDeleteGuide(guide);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDeleteGuide) return;
+    const guide = pendingDeleteGuide;
     setActionBusyId(guide.id);
     try {
       await deleteGuide(guide.id);
       setGuides((prev) => prev.filter((g) => g.id !== guide.id));
+      setPendingDeleteGuide(null);
     } catch (err) {
       setError(err.message || "Delete failed.");
     } finally {
@@ -346,6 +354,19 @@ const AdminGuides = () => {
           </div>
         )}
       </main>
+      <SoftConfirmModal
+        open={Boolean(pendingDeleteGuide)}
+        title="Delete this guide permanently?"
+        message={
+          pendingDeleteGuide
+            ? `"${pendingDeleteGuide.title}" will be permanently removed from Klarify and cannot be recovered.`
+            : "This guide will be permanently removed."
+        }
+        confirmLabel="Delete Guide"
+        loading={Boolean(pendingDeleteGuide && actionBusyId === pendingDeleteGuide.id)}
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDeleteGuide(null)}
+      />
     </Layout>
   );
 };

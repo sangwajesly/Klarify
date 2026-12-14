@@ -15,7 +15,7 @@ import {
 import { motion } from "framer-motion";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
-import heroBg from "../assets/pexels-the-artboard-131151099-18346466.jpg";
+import heroBg from "../assets/students-artboard.webp";
 import { trackEvent } from "../utils/analytics";
 import { useLanguage } from "../context/LanguageContext";
 

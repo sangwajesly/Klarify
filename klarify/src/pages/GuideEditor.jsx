@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
+import { SoftConfirmModal } from "../components/SoftUI";
 import { useAuth } from "../context/AuthContext";
 import {
   checkIsPlatformAdmin,
@@ -167,6 +168,7 @@ const GuideEditor = () => {
   const [selectedCoverFile, setSelectedCoverFile] = useState(null);
   const [cropFocalY, setCropFocalY] = useState("center");
   const [uploadingCover, setUploadingCover] = useState(false);
+  const [coverSizeKb, setCoverSizeKb] = useState(null);
   const [coverError, setCoverError] = useState(null);
   const [showUrlInput, setShowUrlInput] = useState(false);
   const fileInputRef = useRef(null);
@@ -174,6 +176,8 @@ const GuideEditor = () => {
   const [bodyText, setBodyText] = useState("");
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState(null); // { type: 'success'|'error', message }
+  const [pendingDeleteId, setPendingDeleteId] = useState(null);
+  const [deletingDraft, setDeletingDraft] = useState(false);
 
   const processCoverFile = async (file, focalY = "center") => {
     setCoverError(null);
@@ -190,6 +194,7 @@ const GuideEditor = () => {
     try {
       const result = await uploadGuideCoverImage(file, user?.id || "anon", focalY);
       setCoverImage(result.url);
+      setCoverSizeKb(result.sizeKb || null);
     } catch (err) {
       setCoverError(err.message || "Could not process cover image.");
     } finally {
@@ -331,20 +336,28 @@ const GuideEditor = () => {
     }
   };
 
-  const handleDeleteDraft = async (id) => {
-    if (!window.confirm("Delete this guide permanently?")) return;
+  const handleDeleteDraft = (id) => {
+    setPendingDeleteId(id);
+  };
+
+  const confirmDeleteDraft = async () => {
+    if (!pendingDeleteId) return;
+    setDeletingDraft(true);
     try {
-      await deleteGuide(id);
-      setMyGuides((prev) => prev.filter((g) => g.id !== id));
-      if (editingId === id) {
+      await deleteGuide(pendingDeleteId);
+      setMyGuides((prev) => prev.filter((g) => g.id !== pendingDeleteId));
+      if (editingId === pendingDeleteId) {
         setEditingId(null);
         setTitle("");
         setDescription("");
         setTakeawaysText("");
         setBodyText("");
       }
+      setPendingDeleteId(null);
     } catch (err) {
       setFeedback({ type: "error", message: err.message || "Could not delete guide." });
+    } finally {
+      setDeletingDraft(false);
     }
   };
 
@@ -515,7 +528,7 @@ const GuideEditor = () => {
                     </div>
                   )}
                   <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-950/75 text-white text-[10px] font-bold tracking-wide">
-                    16:9 Preview
+                    {coverSizeKb ? `16:9 Optimized (${coverSizeKb} KB)` : "16:9 Preview"}
                   </span>
                   {uploadingCover && (
                     <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-[1px] flex flex-col items-center justify-center gap-2 text-white">
@@ -596,6 +609,7 @@ const GuideEditor = () => {
                     value={coverImage}
                     onChange={(e) => {
                       setSelectedCoverFile(null);
+                      setCoverSizeKb(null);
                       setCoverImage(e.target.value);
                     }}
                     placeholder="https://example.com/cover.jpg"
@@ -612,6 +626,7 @@ const GuideEditor = () => {
                       type="button"
                       onClick={() => {
                         setSelectedCoverFile(null);
+                        setCoverSizeKb(null);
                         setCoverError(null);
                         setCoverImage(imgUrl);
                       }}
@@ -916,6 +931,15 @@ const GuideEditor = () => {
           </div>
         )}
       </main>
+      <SoftConfirmModal
+        open={Boolean(pendingDeleteId)}
+        title="Delete this guide?"
+        message="This guide will be permanently removed and cannot be recovered."
+        confirmLabel="Delete Guide"
+        loading={deletingDraft}
+        onConfirm={confirmDeleteDraft}
+        onCancel={() => setPendingDeleteId(null)}
+      />
     </Layout>
   );
 };

@@ -17,17 +17,19 @@ import { motion } from "framer-motion";
 import Layout from "../components/Layout";
 import SEOHead from "../components/SEOHead";
 import FAQBlock from "../components/FAQBlock";
-import heroBg from "../assets/hero.jpg";
-import studentsCampus from "../assets/cameroon_secondary_students.png";
-import uniAerial from "../assets/pexels-skylight-views-2151863365-36347347.jpg";
-import studentsArtboard from "../assets/pexels-the-artboard-131151099-18346466.jpg";
-import studentBeka from "../assets/pexels-addibeka-14660578.jpg";
-import studentPraise from "../assets/pexels-praisetoby-praise-1226513-31533077.jpg";
-import campusStudents from "../assets/students_campus.png";
+import heroBg from "../assets/hero.webp";
+import studentsCampus from "../assets/cameroon-secondary-students.webp";
+import uniAerial from "../assets/uni-aerial.webp";
+import studentsArtboard from "../assets/students-artboard.webp";
+import studentBeka from "../assets/student-beka.webp";
+import studentPraise from "../assets/student-praise.webp";
+import campusStudents from "../assets/students-campus.webp";
 import AnimatedMarqueeHero from "../components/AnimatedMarqueeHero";
+import { SoftImage } from "../components/SoftUI";
 import { trackEvent } from "../utils/analytics";
-import { fetchFeaturedInstitutions } from "../services/api";
+import { fetchFeaturedInstitutions, fetchGuides } from "../services/api";
 import { useLanguage } from "../context/LanguageContext";
+import { useAuth } from "../context/AuthContext";
 
 // Animation Variants
 const fadeInUp = {
@@ -46,6 +48,11 @@ const staggerContainer = {
 const Home = () => {
   const navigate = useNavigate();
   const { t, language } = useLanguage();
+  const { user } = useAuth();
+  const firstName =
+    (user?.user_metadata?.full_name || user?.email?.split("@")[0] || "")
+      .trim()
+      .split(/\s+/)[0] || "";
   // Only display the promotional GCE Results banner during the annual Cameroon GCE release season (Mid-July to end of August)
   const isGceSeason = () => {
     const now = new Date();
@@ -62,17 +69,22 @@ const Home = () => {
     return localStorage.getItem("dismissedGceBanner") !== "true";
   });
   const [featuredUnis, setFeaturedUnis] = useState([]);
+  const [latestGuides, setLatestGuides] = useState([]);
 
   useEffect(() => {
-    const loadFeatured = async () => {
+    const loadLiveHomeData = async () => {
       try {
-        const data = await fetchFeaturedInstitutions();
-        setFeaturedUnis(data);
+        const [unisData, guidesData] = await Promise.all([
+          fetchFeaturedInstitutions(),
+          fetchGuides().catch(() => []),
+        ]);
+        setFeaturedUnis(unisData || []);
+        setLatestGuides((guidesData || []).slice(0, 3));
       } catch (err) {
-        console.error("Error loading featured institutions on home:", err);
+        console.error("Error loading live home data:", err);
       }
     };
-    loadFeatured();
+    loadLiveHomeData();
   }, []);
 
   const handleDismissGceBanner = () => {
@@ -180,8 +192,38 @@ const Home = () => {
           ]}
         />
 
-        {/* ── Editorial About (Matching Brand Mockup) ── */}
-        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-12 bg-[#E9EBF4]/60 dark:bg-slate-950 border-t border-slate-200/60 dark:border-slate-800 transition-colors">
+        {/* Personalized Welcome Strip for Signed-In Users */}
+        {user && (
+          <section className="px-4 sm:px-6 md:px-12 -mt-2 pb-6 bg-gradient-to-b from-[#F7F8FC] to-[#E9EBF4]/50 dark:from-[#080C14] dark:to-slate-950">
+            <div className="max-w-7xl mx-auto">
+              <div className="soft-surface px-5 py-4 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="w-2.5 h-2.5 rounded-full bg-secondary-500 shadow-[0_0_10px_rgba(198,212,51,0.7)] shrink-0" />
+                  <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+                    Welcome back{firstName ? `, ${firstName}` : ""}. Pick up right where you left off.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    to="/profile"
+                    className="px-3.5 py-1.5 rounded-full bg-primary-500/10 hover:bg-primary-500/15 text-primary-600 dark:text-secondary-400 text-xs font-bold transition-colors"
+                  >
+                    My Profile &amp; Saved
+                  </Link>
+                  <Link
+                    to="/flow"
+                    className="px-3.5 py-1.5 rounded-full bg-primary-500 hover:bg-primary-600 text-white text-xs font-bold transition-colors"
+                  >
+                    New Assessment
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Editorial About */}
+        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-12 bg-gradient-to-b from-[#E9EBF4]/55 via-[#F4F6FB] to-[#F7F8FC] dark:from-slate-950 dark:to-[#080C14] transition-colors">
           <div className="max-w-7xl mx-auto space-y-12 md:space-y-16">
             {/* Top Row: Heading + Paragraph 1 + Solid Brand Blue Card */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -424,9 +466,70 @@ const Home = () => {
           </section>
         )}
 
-        {/* ── Partner Advertisement ── */}
+        {/* Latest Educational Guides (Live from CMS) */}
+        {latestGuides.length > 0 && (
+          <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-12 bg-[#F7F8FC] dark:bg-[#080C14]">
+            <div className="max-w-7xl mx-auto">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+                <div>
+                  <span className="section-eyebrow">Fresh Insights</span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+                    Latest from Klarify Guides
+                  </h2>
+                </div>
+                <Link
+                  to="/guides"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary-600 dark:text-secondary-400 hover:gap-2.5 transition-all"
+                >
+                  <span>Explore all guides</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {latestGuides.map((guide) => (
+                  <Link
+                    key={guide.id || guide.slug}
+                    to={`/guides/${guide.slug}`}
+                    className="soft-surface overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl group"
+                  >
+                    <div className="aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+                      <SoftImage
+                        src={guide.image}
+                        alt={guide.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 text-[11px] font-bold text-primary-600 dark:text-secondary-400 mb-2">
+                          <span className="px-2.5 py-0.5 rounded-full bg-primary-500/10 dark:bg-secondary-500/15">
+                            {guide.category}
+                          </span>
+                          <span className="text-slate-400 font-medium">{guide.readTime}</span>
+                        </div>
+                        <h3 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base leading-snug mb-2 group-hover:text-primary-600 dark:group-hover:text-secondary-400 transition-colors line-clamp-2">
+                          {guide.title}
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">
+                          {guide.description}
+                        </p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+                        <span>Read guide</span>
+                        <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform text-primary-500 dark:text-secondary-400" />
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Partner Advertisement */}
         <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-12 bg-white dark:bg-slate-900">
-          <div className="max-w-7xl mx-auto bg-slate-50 dark:bg-slate-950 rounded-3xl sm:rounded-[2.5rem] overflow-hidden border border-slate-200 dark:border-slate-800">
+          <div className="max-w-7xl mx-auto bg-[#F7F8FC] dark:bg-slate-950 rounded-3xl sm:rounded-[2.5rem] overflow-hidden border border-slate-200/50 dark:border-slate-800/70 shadow-[0_8px_30px_-10px_rgba(15,23,42,0.06)]">
             <div className="grid grid-cols-1 lg:grid-cols-2">
               <div className="p-6 sm:p-10 md:p-14 lg:p-16 flex flex-col justify-center">
                 <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
@@ -465,8 +568,8 @@ const Home = () => {
           </div>
         </section>
 
-        {/* ── FAQs ── */}
-        <section className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 md:px-12 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+        {/* FAQs */}
+        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-12 bg-gradient-to-b from-white to-[#F7F8FC] dark:from-slate-900 dark:to-[#080C14]">
           <div className="max-w-3xl mx-auto">
             <FAQBlock faqs={homeFaqs} title={t("home.faq.heading")} />
           </div>
