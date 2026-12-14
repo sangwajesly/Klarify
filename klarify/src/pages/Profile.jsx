@@ -32,7 +32,7 @@ import {
   openWhatsAppShare,
 } from "../utils/whatsappShare";
 import { useAuth } from "../context/AuthContext";
-import { getSavedPrograms, removeSavedProgram } from "../services/api";
+import { getSavedPrograms, removeSavedProgram, checkIsPlatformAdmin } from "../services/api";
 import {
   getSavedCourses,
   removeSavedCourse,
@@ -45,11 +45,24 @@ import { SKILL_CATEGORIES, CAREER_ROLES } from "../data/skillsData";
 import { evaluateSkillGaps } from "../services/skillGapEngine";
 import Layout from "../components/Layout";
 import ProgramCard from "../components/ProgramCard";
+import AdminCommandCenter from "../components/AdminCommandCenter";
 import SEOHead from "../components/SEOHead";
 
 const Profile = () => {
   const { user, loading: authLoading, updateUserProfile } = useAuth();
   const navigate = useNavigate();
+
+  // Platform Admin state
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
+  const [forceStudentView, setForceStudentView] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      checkIsPlatformAdmin(user).then(setIsPlatformAdmin);
+    } else {
+      setIsPlatformAdmin(false);
+    }
+  }, [user]);
 
   // Active Tab: "blueprint", "programs", "courses", "internships", "portfolio"
   const [activeTab, setActiveTab] = useState("blueprint");
@@ -255,6 +268,21 @@ const Profile = () => {
 
   const userInitial = displayName.charAt(0).toUpperCase();
 
+  if (isPlatformAdmin && !forceStudentView) {
+    return (
+      <Layout>
+        <SEOHead
+          title="Klarify Admin Command Center"
+          description="Live platform telemetry, partner verification, creator training approval, and guide moderation."
+        />
+        <AdminCommandCenter
+          user={user}
+          onSwitchToStudentView={() => setForceStudentView(true)}
+        />
+      </Layout>
+    );
+  }
+
   return (
     <Layout>
       <SEOHead
@@ -263,6 +291,20 @@ const Profile = () => {
       />
 
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6">
+        {isPlatformAdmin && forceStudentView && (
+          <div className="mb-5 p-3.5 rounded-2xl bg-slate-900 text-white flex items-center justify-between gap-3">
+            <span className="text-xs font-semibold">
+              Previewing Student Profile View (Admin account)
+            </span>
+            <button
+              type="button"
+              onClick={() => setForceStudentView(false)}
+              className="px-3.5 py-1.5 rounded-xl bg-secondary-500 text-slate-950 font-black text-xs cursor-pointer"
+            >
+              Back to Admin Command Center
+            </button>
+          </div>
+        )}
         {/* ── Top Header Card (Identity + Multi-Track Summary) ── */}
         <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-8">
           <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 pb-6 border-b border-slate-100 dark:border-slate-800">

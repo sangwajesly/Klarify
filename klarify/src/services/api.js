@@ -911,3 +911,37 @@ export const deleteGuide = async (guideId) => {
   if (error) throw error;
   return true;
 };
+
+// --- Platform Admin Command Center Endpoints ---
+
+export const fetchAdminOverview = async () => {
+  const headers = await getAuthHeaders();
+  const response = await axios.get(`${API_URL}/admin/overview`, { headers });
+  return response.data;
+};
+
+export const adminUpdateInstitutionStatus = async (institutionId, verificationStatus) => {
+  const headers = await getAuthHeaders();
+  const response = await axios.patch(
+    `${API_URL}/admin/institutions/${institutionId}/status`,
+    { verification_status: verificationStatus },
+    { headers },
+  );
+  return response.data;
+};
+
+export const adminUpdateResourceStatus = async (resourceId, updates) => {
+  const headers = await getAuthHeaders();
+  const response = await axios.patch(
+    `${API_URL}/admin/resources/${resourceId}/status`,
+    updates,
+    { headers },
+  );
+  return response.data;
+};
+
+export const adminDeleteResource = async (resourceId) => {
+  const headers = await getAuthHeaders();
+  const response = await axios.delete(`${API_URL}/admin/resources/${resourceId}`, { headers });
+  return response.data;
+};
