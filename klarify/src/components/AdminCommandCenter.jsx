@@ -41,11 +41,11 @@ const AdminCommandCenter = ({ user, onSwitchToStudentView }) => {
   const [activeTab, setActiveTab] = useState("overview"); // overview | partners | trainings | guides
   const [busyId, setBusyId] = useState(null);
 
-  const loadOverview = async () => {
+  const loadOverview = async (forceRefresh = false) => {
     setLoading(true);
     setError("");
     try {
-      const res = await fetchAdminOverview();
+      const res = await fetchAdminOverview({ forceRefresh });
       setData(res);
     } catch (err) {
       setError(
@@ -59,7 +59,7 @@ const AdminCommandCenter = ({ user, onSwitchToStudentView }) => {
   };
 
   useEffect(() => {
-    loadOverview();
+    loadOverview(false);
   }, []);
 
   const handleInstitutionStatus = async (instId, nextStatus) => {

@@ -28,6 +28,48 @@ export const API_URL =
     ? "https://klarify-path-be.vercel.app"
     : "http://localhost:8000");
 
+// --- Lightweight TTL Cache & In-Flight Request Deduplicator ---
+const _responseCache = new Map(); // key -> { value, expiresAt }
+const _inFlightRequests = new Map(); // key -> Promise
+
+export function invalidateCache(prefix = "") {
+  if (!prefix) {
+    _responseCache.clear();
+    return;
+  }
+  for (const key of _responseCache.keys()) {
+    if (key.startsWith(prefix)) {
+      _responseCache.delete(key);
+    }
+  }
+}
+
+async function cachedQuery(key, ttlMs, fetcher, { forceRefresh = false } = {}) {
+  const now = Date.now();
+  if (!forceRefresh) {
+    const cached = _responseCache.get(key);
+    if (cached && cached.expiresAt > now) {
+      return cached.value;
+    }
+    if (_inFlightRequests.has(key)) {
+      return _inFlightRequests.get(key);
+    }
+  }
+
+  const promise = Promise.resolve()
+    .then(fetcher)
+    .then((result) => {
+      _responseCache.set(key, { value: result, expiresAt: Date.now() + ttlMs });
+      return result;
+    })
+    .finally(() => {
+      _inFlightRequests.delete(key);
+    });
+
+  _inFlightRequests.set(key, promise);
+  return promise;
+}
+
 export async function getAuthHeaders() {
   const {
     data: { session },
@@ -330,19 +372,21 @@ export const fetchUniversityDetails = async (uniName) => {
 };
 
 export const fetchFeaturedInstitutions = async () => {
-  try {
-    const { data, error } = await supabase
-      .from("institutions")
-      .select("id, name, city, campus, whatsapp_number, website_url")
-      .eq("subscription_tier", "FEATURED")
-      .eq("verification_status", "VERIFIED");
+  return cachedQuery("featured_institutions", 10 * 60 * 1000, async () => {
+    try {
+      const { data, error } = await supabase
+        .from("institutions")
+        .select("id, name, city, campus, whatsapp_number, website_url")
+        .eq("subscription_tier", "FEATURED")
+        .eq("verification_status", "VERIFIED");
 
-    if (error) throw error;
-    return data || [];
-  } catch (err) {
-    console.error("Failed to fetch featured institutions:", err);
-    return [];
-  }
+      if (error) throw error;
+      return data || [];
+    } catch (err) {
+      console.error("Failed to fetch featured institutions:", err);
+      return [];
+    }
+  });
 };
 
 // --- Partner Portal API Queries ---
@@ -759,67 +803,82 @@ const normalizeGuide = (g) => {
 };
 
 /**
- * Fetch all published educational guides from Supabase.
+ * Fetch all published educational guides from Supabase (lean card columns + 5 min TTL cache).
  * Gracefully falls back to local data if the database table is missing/empty.
  */
-export const fetchGuides = async () => {
-  try {
-    const { data, error } = await supabase
-      .from("guides")
-      .select("*")
-      .eq("published", true)
-      .order("created_at", { ascending: false });
+export const fetchGuides = async ({ forceRefresh = false } = {}) => {
+  return cachedQuery(
+    "guides:list",
+    5 * 60 * 1000,
+    async () => {
+      try {
+        const { data, error } = await supabase
+          .from("guides")
+          .select(
+            "id, slug, title, description, category, image, read_time, author, author_role, date, published, status, created_at"
+          )
+          .eq("published", true)
+          .order("created_at", { ascending: false });
 
-    if (error || !data || data.length === 0) {
-      return guidesData.filter((g) => g.published).map(normalizeGuide);
-    }
-    return data.map(normalizeGuide);
-  } catch (err) {
-    console.warn("Exception during fetchGuides, falling back to local data:", err);
-    return guidesData.filter((g) => g.published).map(normalizeGuide);
-  }
+        if (error || !data || data.length === 0) {
+          return guidesData.filter((g) => g.published).map(normalizeGuide);
+        }
+        return data.map(normalizeGuide);
+      } catch (err) {
+        console.warn("Exception during fetchGuides, falling back to local data:", err);
+        return guidesData.filter((g) => g.published).map(normalizeGuide);
+      }
+    },
+    { forceRefresh }
+  );
 };
 
 /**
- * Fetch a single guide from Supabase by slug.
+ * Fetch a single guide from Supabase by slug (cached for 5 min).
  * Gracefully falls back to local data if the database table is missing/empty.
  */
 export const fetchGuideBySlug = async (slug) => {
-  try {
-    const { data, error } = await supabase
-      .from("guides")
-      .select("*")
-      .eq("slug", slug)
-      .single();
+  return cachedQuery(`guides:slug:${slug}`, 5 * 60 * 1000, async () => {
+    try {
+      const { data, error } = await supabase
+        .from("guides")
+        .select("*")
+        .eq("slug", slug)
+        .single();
 
-    if (error || !data) {
+      if (error || !data) {
+        return normalizeGuide(guidesData.find((g) => g.slug === slug));
+      }
+      return normalizeGuide(data);
+    } catch (err) {
+      console.warn(`Exception during fetchGuideBySlug for ${slug}, falling back to local data:`, err);
       return normalizeGuide(guidesData.find((g) => g.slug === slug));
     }
-    return normalizeGuide(data);
-  } catch (err) {
-    console.warn(`Exception during fetchGuideBySlug for ${slug}, falling back to local data:`, err);
-    return normalizeGuide(guidesData.find((g) => g.slug === slug));
-  }
+  });
 };
 
 /**
- * Check if the currently logged-in user is a Klarify Platform Admin.
+ * Check if the currently logged-in user is a Klarify Platform Admin (cached 15 min per email).
  */
 export const checkIsPlatformAdmin = async (user) => {
   if (!user?.email) return false;
   const emailLower = user.email.toLowerCase();
-  try {
-    const { data, error } = await supabase
-      .from("platform_admins")
-      .select("email, role")
-      .ilike("email", emailLower)
-      .maybeSingle();
+  if (emailLower === "adminklarify@gmail.com") return true;
 
-    if (!error && data) return true;
-  } catch {
-    // Fallback check below
-  }
-  return emailLower === "adminklarify@gmail.com";
+  return cachedQuery(`admin_check:${emailLower}`, 15 * 60 * 1000, async () => {
+    try {
+      const { data, error } = await supabase
+        .from("platform_admins")
+        .select("email, role")
+        .ilike("email", emailLower)
+        .maybeSingle();
+
+      if (!error && data) return true;
+    } catch {
+      // Fallback below
+    }
+    return false;
+  });
 };
 
 /**
@@ -871,6 +930,8 @@ export const saveGuide = async (guidePayload, existingId = null) => {
       .select()
       .single();
     if (error) throw error;
+    invalidateCache("guides:");
+    invalidateCache("admin:overview");
     return normalizeGuide(data);
   }
 
@@ -880,6 +941,8 @@ export const saveGuide = async (guidePayload, existingId = null) => {
     .select()
     .single();
   if (error) throw error;
+  invalidateCache("guides:");
+  invalidateCache("admin:overview");
   return normalizeGuide(data);
 };
 
@@ -900,6 +963,8 @@ export const updateGuideStatus = async (guideId, status, rejectionReason = null)
     .select()
     .single();
   if (error) throw error;
+  invalidateCache("guides:");
+  invalidateCache("admin:overview");
   return normalizeGuide(data);
 };
 
@@ -909,92 +974,102 @@ export const updateGuideStatus = async (guideId, status, rejectionReason = null)
 export const deleteGuide = async (guideId) => {
   const { error } = await supabase.from("guides").delete().eq("id", guideId);
   if (error) throw error;
+  invalidateCache("guides:");
+  invalidateCache("admin:overview");
   return true;
 };
 
 // --- Platform Admin Command Center Endpoints ---
 
-export const fetchAdminOverview = async () => {
-  try {
-    const headers = await getAuthHeaders();
-    const response = await axios.get(`${API_URL}/admin/overview`, {
-      headers,
-      timeout: 8000,
-    });
-    if (response.data && response.data.metrics) {
-      return response.data;
-    }
-  } catch (backendErr) {
-    console.warn("Admin backend overview unavailable, falling back to direct Supabase queries:", backendErr);
-  }
+export const fetchAdminOverview = async ({ forceRefresh = false } = {}) => {
+  return cachedQuery(
+    "admin:overview",
+    60 * 1000,
+    async () => {
+      try {
+        const headers = await getAuthHeaders();
+        const response = await axios.get(`${API_URL}/admin/overview`, {
+          headers,
+          params: forceRefresh ? { refresh: "1" } : undefined,
+          timeout: 8000,
+        });
+        if (response.data && response.data.metrics) {
+          return response.data;
+        }
+      } catch (backendErr) {
+        console.warn("Admin backend overview unavailable, falling back to direct Supabase queries:", backendErr);
+      }
 
-  // Direct Supabase fallback so Admin Command Center never renders blank
-  const safeCount = async (table) => {
-    try {
-      const { count } = await supabase.from(table).select("id", { count: "exact", head: true });
-      return count || 0;
-    } catch {
-      return 0;
-    }
-  };
+      // Direct Supabase fallback so Admin Command Center never renders blank
+      const safeCount = async (table) => {
+        try {
+          const { count } = await supabase.from(table).select("id", { count: "exact", head: true });
+          return count || 0;
+        } catch {
+          return 0;
+        }
+      };
 
-  const [
-    total_programs,
-    total_gce_records,
-    total_career_tracks,
-    total_learning_resources,
-    total_saved_programs,
-    total_saved_roadmaps,
-    instRes,
-    guidesRes,
-    lrRes,
-  ] = await Promise.all([
-    safeCount("programs"),
-    safeCount("gce_results"),
-    safeCount("career_tracks"),
-    safeCount("learning_resources"),
-    safeCount("saved_programs"),
-    safeCount("user_roadmaps"),
-    supabase.from("institutions").select("*").order("created_at", { ascending: false }),
-    supabase.from("guides").select("id, title, slug, status, published, author, category, created_at").order("created_at", { ascending: false }),
-    supabase.from("learning_resources").select("*").order("created_at", { ascending: false }),
-  ]);
+      const [
+        total_programs,
+        total_gce_records,
+        total_career_tracks,
+        total_learning_resources,
+        total_saved_programs,
+        total_saved_roadmaps,
+        instRes,
+        guidesRes,
+        lrRes,
+      ] = await Promise.all([
+        safeCount("programs"),
+        safeCount("gce_results"),
+        safeCount("career_tracks"),
+        safeCount("learning_resources"),
+        safeCount("saved_programs"),
+        safeCount("user_roadmaps"),
+        supabase.from("institutions").select("*").order("created_at", { ascending: false }),
+        supabase.from("guides").select("id, title, slug, status, published, author, category, created_at").order("created_at", { ascending: false }),
+        supabase.from("learning_resources").select("*").order("created_at", { ascending: false }),
+      ]);
 
-  const institutions = instRes.data || [];
-  const guides = guidesRes.data || [];
-  const allLr = lrRes.data || [];
-  const creator_resources = allLr.filter((r) => r.creator_user_id || !r.is_approved);
+      const institutions = instRes.data || [];
+      const guides = guidesRes.data || [];
+      const allLr = lrRes.data || [];
+      const creator_resources = allLr.filter((r) => r.creator_user_id || !r.is_approved);
 
-  const tier_breakdown = { STARTER: 0, PRO: 0, FEATURED: 0 };
-  institutions.forEach((i) => {
-    const t = (i.subscription_tier || "STARTER").toUpperCase();
-    if (tier_breakdown[t] !== undefined) tier_breakdown[t] += 1;
-  });
+      const tier_breakdown = { STARTER: 0, PRO: 0, FEATURED: 0 };
+      institutions.forEach((i) => {
+        const t = (i.subscription_tier || "STARTER").toUpperCase();
+        if (tier_breakdown[t] !== undefined) tier_breakdown[t] += 1;
+      });
 
-  return {
-    status: "success",
-    source: "supabase_fallback",
-    metrics: {
-      total_programs,
-      total_gce_records,
-      total_career_tracks,
-      total_learning_resources,
-      total_institutions: institutions.length,
-      verified_institutions: institutions.filter((i) => i.verification_status === "VERIFIED").length,
-      pending_institutions: institutions.filter((i) => i.verification_status !== "VERIFIED").length,
-      total_saved_programs,
-      total_saved_roadmaps,
-      guides_published: guides.filter((g) => g.published || g.status === "published").length,
-      guides_pending: guides.filter((g) => g.status === "pending_review").length,
-      pending_creator_resources: creator_resources.filter((r) => !r.is_approved).length,
+      return {
+        status: "success",
+        source: "supabase_fallback",
+        metrics: {
+          total_programs,
+          total_gce_records,
+          total_career_tracks,
+          total_learning_resources,
+          total_institutions: institutions.length,
+          verified_institutions: institutions.filter((i) => i.verification_status === "VERIFIED").length,
+          pending_institutions: institutions.filter((i) => i.verification_status !== "VERIFIED").length,
+          total_saved_programs,
+          total_saved_roadmaps,
+          guides_published: guides.filter((g) => g.published || g.status === "published").length,
+          guides_pending: guides.filter((g) => g.status === "pending_review").length,
+          pending_creator_resources: creator_resources.filter((r) => !r.is_approved).length,
+        },
+        tier_breakdown,
+        top_bookmarked_programs: [],
+        top_career_tracks: [],
+        institutions,
+        creator_resources,
+        recent_guides: guides.slice(0, 8),
+      };
     },
-    tier_breakdown,
-    top_bookmarked_programs: [],
-    top_career_tracks: [],
-    institutions,
-    creator_resources,
-    recent_guides: guides.slice(0, 8),
-  };
+    { forceRefresh }
+  );
 };
 
 export const adminUpdateInstitutionStatus = async (institutionId, verificationStatus) => {
@@ -1004,6 +1079,8 @@ export const adminUpdateInstitutionStatus = async (institutionId, verificationSt
     { verification_status: verificationStatus },
     { headers },
   );
+  invalidateCache("featured_institutions");
+  invalidateCache("admin:overview");
   return response.data;
 };
 
@@ -1014,11 +1091,13 @@ export const adminUpdateResourceStatus = async (resourceId, updates) => {
     updates,
     { headers },
   );
+  invalidateCache("admin:overview");
   return response.data;
 };
 
 export const adminDeleteResource = async (resourceId) => {
   const headers = await getAuthHeaders();
   const response = await axios.delete(`${API_URL}/admin/resources/${resourceId}`, { headers });
+  invalidateCache("admin:overview");
   return response.data;
 };

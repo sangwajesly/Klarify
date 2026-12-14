@@ -1,6 +1,5 @@
 from app.models.request_models import RecommendationRequest, RecommendationResponse, ProgramResponse, ExamDetails
-import os
-from supabase import create_client
+from app.db.cache import get_supabase_client, ttl_cache_get, ttl_cache_set
 from app.data_loader.loader import data_store
 from app.core.recommender import ml_recommender
 from app.utils.text_processing import prepare_program_text, prepare_user_text
@@ -15,12 +14,14 @@ def _to_bool(val) -> bool:
 
 
 def fetch_programs_from_db():
-    url = os.getenv('SUPABASE_URL')
-    key = os.getenv('SUPABASE_KEY')
-    if not url or not key:
+    hit, cached = ttl_cache_get("programs:live")
+    if hit:
+        return cached
+
+    supabase = get_supabase_client()
+    if supabase is None:
         return None
     try:
-        supabase = create_client(url, key)
         # Fetch programs and include linked institution verification status and
         # concours metadata so we expose verified/approved programs with full
         # entrance exam details.
@@ -61,6 +62,7 @@ def fetch_programs_from_db():
                     'degree_obtained': p.get('degree_obtained') or p.get('degreeObtained') or p.get('degree'),
                     'tuition_fee_xaf': p.get('tuition_fee_xaf') or p.get('tuition_fee')
                 })
+            ttl_cache_set("programs:live", normalized, ttl_seconds=300)
             return normalized
     except Exception:
         return None

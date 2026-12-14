@@ -1,11 +1,17 @@
 import os
 from collections import Counter
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
-from supabase import create_client, Client
+from supabase import Client
 from dotenv import load_dotenv
 from app.core.auth import get_current_user
+from app.db.cache import (
+    get_supabase_client,
+    ttl_cache_get,
+    ttl_cache_set,
+    ttl_cache_invalidate,
+)
 
 load_dotenv()
 
@@ -13,11 +19,10 @@ router = APIRouter(prefix="/admin", tags=["admin"])
 
 
 def _get_supabase() -> Client:
-    url = os.environ.get("SUPABASE_URL")
-    key = os.environ.get("SUPABASE_KEY")
-    if not url or not key:
+    sb = get_supabase_client()
+    if sb is None:
         raise HTTPException(status_code=500, detail="Supabase credentials not configured.")
-    return create_client(url, key)
+    return sb
 
 
 async def require_platform_admin(current_user: dict = Depends(get_current_user)) -> dict:
@@ -66,8 +71,15 @@ def _safe_count(sb: Client, table: str, filters: dict | None = None) -> int:
 
 
 @router.get("/overview")
-async def get_admin_overview(admin_user: dict = Depends(require_platform_admin)):
-    """Aggregate live platform metrics, demand signals, and moderation queues."""
+async def get_admin_overview(
+    refresh: Optional[str] = Query(default=None),
+    admin_user: dict = Depends(require_platform_admin),
+):
+    """Aggregate live platform metrics, demand signals, and moderation queues (cached 60s)."""
+    if not refresh:
+        hit, cached_payload = ttl_cache_get("admin:overview")
+        if hit:
+            return cached_payload
     sb = _get_supabase()
 
     # 1. Core counts
@@ -164,7 +176,7 @@ async def get_admin_overview(admin_user: dict = Depends(require_platform_admin))
     except Exception:
         top_tracks = []
 
-    return {
+    payload = {
         "status": "success",
         "metrics": {
             "total_programs": total_programs,
@@ -191,6 +203,8 @@ async def get_admin_overview(admin_user: dict = Depends(require_platform_admin))
         "creator_resources": creator_resources,
         "recent_guides": guides[:8],
     }
+    ttl_cache_set("admin:overview", payload, ttl_seconds=60)
+    return payload
 
 
 @router.patch("/institutions/{institution_id}/status")
@@ -212,6 +226,8 @@ async def update_institution_status(
     )
     if not resp.data:
         raise HTTPException(status_code=404, detail="Institution not found.")
+    ttl_cache_invalidate("admin:overview")
+    ttl_cache_invalidate("programs:live")
     return {"status": "success", "institution": resp.data[0]}
 
 
@@ -238,6 +254,8 @@ async def update_creator_resource_status(
     )
     if not resp.data:
         raise HTTPException(status_code=404, detail="Resource not found.")
+    ttl_cache_invalidate("admin:overview")
+    ttl_cache_invalidate("learning_resources:live")
     return {"status": "success", "resource": resp.data[0]}
 
 
@@ -248,4 +266,6 @@ async def delete_creator_resource(
 ):
     sb = _get_supabase()
     sb.table("learning_resources").delete().eq("id", resource_id).execute()
+    ttl_cache_invalidate("admin:overview")
+    ttl_cache_invalidate("learning_resources:live")
     return {"status": "success", "deleted_id": resource_id}

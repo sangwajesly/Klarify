@@ -3,7 +3,7 @@ import math
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set
-from supabase import create_client
+from app.db.cache import get_supabase_client, ttl_cache_get, ttl_cache_set
 from app.models.request_models import SkillGapRequest, DeepenTrackRequest
 from app.data_loader.loader import data_store
 
@@ -16,13 +16,15 @@ def _load_local_catalog() -> Dict[str, Any]:
 
 
 def _fetch_live_creator_resources() -> List[Dict[str, Any]]:
-    """Fetch approved, active learning_resources from Supabase (including independent trainers & partners)."""
-    url = os.getenv("SUPABASE_URL")
-    key = os.getenv("SUPABASE_KEY")
-    if not url or not key:
+    """Fetch approved, active learning_resources from Supabase with a 5-min TTL cache."""
+    hit, cached = ttl_cache_get("learning_resources:live")
+    if hit:
+        return cached
+
+    sb = get_supabase_client()
+    if sb is None:
         return []
     try:
-        sb = create_client(url, key)
         resp = (
             sb.table("learning_resources")
             .select("*")
@@ -30,7 +32,9 @@ def _fetch_live_creator_resources() -> List[Dict[str, Any]]:
             .eq("is_active", True)
             .execute()
         )
-        return resp.data or []
+        rows = resp.data or []
+        ttl_cache_set("learning_resources:live", rows, ttl_seconds=300)
+        return rows
     except Exception:
         # Table may not yet be migrated in Supabase; seamlessly fall back to local catalog
         return []
