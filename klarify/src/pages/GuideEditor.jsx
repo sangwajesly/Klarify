@@ -14,6 +14,10 @@ import {
   Code,
   List,
   ListOrdered,
+  AlignLeft,
+  AlignCenter,
+  AlignRight,
+  AlignJustify,
   Quote,
   Compass,
   Sparkles,
@@ -92,24 +96,37 @@ function parseTextToBlocks(rawText) {
   };
 
   for (const rawLine of lines) {
-    const line = rawLine.trim();
+    let line = rawLine.trim();
     if (!line) {
       flushList();
       continue;
     }
 
+    // Extract optional alignment tag: [align:center|right|justify|left]
+    let align = undefined;
+    const alignMatch = line.match(/^\[align:(left|center|right|justify)\]\s*/i);
+    if (alignMatch) {
+      const parsedAlign = alignMatch[1].toLowerCase();
+      if (parsedAlign !== "left") align = parsedAlign;
+      line = line.slice(alignMatch[0].length).trim();
+      if (!line) {
+        flushList();
+        continue;
+      }
+    }
+
     if (line.startsWith("### ")) {
       flushList();
-      blocks.push({ type: "h3", text: line.slice(4).trim() });
+      blocks.push({ type: "h3", text: line.slice(4).trim(), ...(align ? { align } : {}) });
     } else if (line.startsWith("## ")) {
       flushList();
-      blocks.push({ type: "h2", text: line.slice(3).trim() });
+      blocks.push({ type: "h2", text: line.slice(3).trim(), ...(align ? { align } : {}) });
     } else if (line === "---" || line === "***") {
       flushList();
       blocks.push({ type: "divider" });
     } else if (line.startsWith("> ")) {
       flushList();
-      blocks.push({ type: "blockquote", text: line.slice(2).trim() });
+      blocks.push({ type: "blockquote", text: line.slice(2).trim(), ...(align ? { align } : {}) });
     } else if (line.startsWith("[!TIP]")) {
       flushList();
       blocks.push({ type: "callout", text: line.replace("[!TIP]", "").trim() });
@@ -140,11 +157,18 @@ function parseTextToBlocks(rawText) {
       listItems.push(line.replace(/^\d+\.\s+/, "").trim());
     } else {
       flushList();
-      blocks.push({ type: "p", text: line });
+      blocks.push({ type: "p", text: line, ...(align ? { align } : {}) });
     }
   }
   flushList();
   return blocks;
+}
+
+function getAlignClass(align) {
+  if (align === "center") return "text-center";
+  if (align === "right") return "text-right";
+  if (align === "justify") return "text-justify";
+  return "text-left";
 }
 
 /**
@@ -154,10 +178,11 @@ function blocksToText(blocks = []) {
   if (!Array.isArray(blocks)) return "";
   return blocks
     .map((b) => {
-      if (b.type === "h2") return `## ${b.text}`;
-      if (b.type === "h3") return `### ${b.text}`;
+      const alignPrefix = b.align && b.align !== "left" ? `[align:${b.align}] ` : "";
+      if (b.type === "h2") return `${alignPrefix}## ${b.text}`;
+      if (b.type === "h3") return `${alignPrefix}### ${b.text}`;
       if (b.type === "divider") return "---";
-      if (b.type === "blockquote") return `> ${b.text}`;
+      if (b.type === "blockquote") return `${alignPrefix}> ${b.text}`;
       if (b.type === "callout") return `[!TIP] ${b.text}`;
       if (b.type === "embed" && b.url) return `[!EMBED](${b.url})`;
       if (b.type === "image" && b.url) return `![${b.alt || ""}](${b.url})`;
@@ -167,7 +192,7 @@ function blocksToText(blocks = []) {
           .map((item, idx) => (b.ordered ? `${idx + 1}. ${item}` : `- ${item}`))
           .join("\n");
       }
-      return b.text || "";
+      return b.text ? `${alignPrefix}${b.text}` : "";
     })
     .filter(Boolean)
     .join("\n\n");
@@ -399,7 +424,100 @@ const GuideEditor = () => {
     setActiveToolTray(null);
   };
 
+  const toggleListLines = (ordered = false) => {
+    const el = bodyTextareaRef.current;
+    const start = el ? el.selectionStart : bodyText.length;
+    const end = el ? el.selectionEnd : bodyText.length;
+
+    // Expand to full line boundaries for the current line / selection
+    const lineStart = bodyText.lastIndexOf("\n", Math.max(0, start - 1)) + 1;
+    const nextNewline = bodyText.indexOf("\n", end);
+    const lineEnd = nextNewline === -1 ? bodyText.length : nextNewline;
+    const block = bodyText.slice(lineStart, lineEnd);
+    const lines = block.split("\n");
+
+    const allAlreadyFormatted = lines.every((l) =>
+      ordered ? /^\d+\.\s/.test(l) : /^[-*]\s/.test(l)
+    );
+
+    const formatted = lines
+      .map((line, idx) => {
+        const cleaned = line.replace(/^([-*]\s+|\d+\.\s+)/, "");
+        if (allAlreadyFormatted) return cleaned;
+        return ordered ? `${idx + 1}. ${cleaned}` : `- ${cleaned}`;
+      })
+      .join("\n");
+
+    const next = bodyText.slice(0, lineStart) + formatted + bodyText.slice(lineEnd);
+    const cursorPos = lineStart + formatted.length;
+    applyTextareaEdit(next, cursorPos, cursorPos);
+  };
+
+  const applyAlignment = (align) => {
+    const el = bodyTextareaRef.current;
+    const start = el ? el.selectionStart : bodyText.length;
+    const end = el ? el.selectionEnd : bodyText.length;
+
+    const lineStart = bodyText.lastIndexOf("\n", Math.max(0, start - 1)) + 1;
+    const nextNewline = bodyText.indexOf("\n", end);
+    const lineEnd = nextNewline === -1 ? bodyText.length : nextNewline;
+    const block = bodyText.slice(lineStart, lineEnd);
+
+    const formatted = block
+      .split("\n")
+      .map((line) => {
+        const stripped = line.replace(/^\[align:(left|center|right|justify)\]\s*/i, "");
+        if (align === "left") return stripped;
+        return `[align:${align}] ${stripped}`;
+      })
+      .join("\n");
+
+    const next = bodyText.slice(0, lineStart) + formatted + bodyText.slice(lineEnd);
+    const cursorPos = lineStart + formatted.length;
+    applyTextareaEdit(next, cursorPos, cursorPos);
+  };
+
   const handleEditorKeyDown = (e) => {
+    // Smart list continuation on Enter (just like Google Docs / Notion)
+    if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+      const el = bodyTextareaRef.current;
+      if (el && el.selectionStart === el.selectionEnd) {
+        const pos = el.selectionStart;
+        const lineStart = bodyText.lastIndexOf("\n", Math.max(0, pos - 1)) + 1;
+        const currentLine = bodyText.slice(lineStart, pos);
+
+        const bulletMatch = currentLine.match(/^(-|\*)\s+(.*)$/);
+        if (bulletMatch) {
+          e.preventDefault();
+          if (!bulletMatch[2].trim()) {
+            // Pressing Enter on an empty bullet exits the list cleanly
+            const next = bodyText.slice(0, lineStart) + bodyText.slice(pos);
+            applyTextareaEdit(next, lineStart, lineStart);
+          } else {
+            const insert = "\n- ";
+            const next = bodyText.slice(0, pos) + insert + bodyText.slice(pos);
+            applyTextareaEdit(next, pos + insert.length, pos + insert.length);
+          }
+          return;
+        }
+
+        const orderedMatch = currentLine.match(/^(\d+)\.\s+(.*)$/);
+        if (orderedMatch) {
+          e.preventDefault();
+          if (!orderedMatch[2].trim()) {
+            const next = bodyText.slice(0, lineStart) + bodyText.slice(pos);
+            applyTextareaEdit(next, lineStart, lineStart);
+          } else {
+            const nextNum = parseInt(orderedMatch[1], 10) + 1;
+            const insert = `\n${nextNum}. `;
+            const next = bodyText.slice(0, pos) + insert + bodyText.slice(pos);
+            applyTextareaEdit(next, pos + insert.length, pos + insert.length);
+          }
+          return;
+        }
+      }
+    }
+
     if (!(e.ctrlKey || e.metaKey)) return;
     const key = e.key.toLowerCase();
     if (key === "b") {
@@ -866,16 +984,16 @@ const GuideEditor = () => {
                   </button>
                   <button
                     type="button"
-                    title="Bullet List"
-                    onClick={() => prefixLines("- ", "Point 1\nPoint 2")}
+                    title="Bullet List (press Enter to add items)"
+                    onClick={() => toggleListLines(false)}
                     className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <List size={15} />
                   </button>
                   <button
                     type="button"
-                    title="Numbered List"
-                    onClick={() => prefixLines("", "First step\nSecond step", true)}
+                    title="Numbered List (press Enter to continue)"
+                    onClick={() => toggleListLines(true)}
                     className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <ListOrdered size={15} />
@@ -895,6 +1013,42 @@ const GuideEditor = () => {
                     className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <Minus size={15} />
+                  </button>
+
+                  <span className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1" />
+
+                  {/* Text Alignment */}
+                  <button
+                    type="button"
+                    title="Align Left"
+                    onClick={() => applyAlignment("left")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <AlignLeft size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Align Center"
+                    onClick={() => applyAlignment("center")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <AlignCenter size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Align Right"
+                    onClick={() => applyAlignment("right")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <AlignRight size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    title="Justify Text"
+                    onClick={() => applyAlignment("justify")}
+                    className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <AlignJustify size={15} />
                   </button>
 
                   <span className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1" />
@@ -1149,15 +1303,16 @@ const GuideEditor = () => {
                 </div>
               )}
               {parsedBlocks.map((block, idx) => {
+                const alignCls = getAlignClass(block.align);
                 if (block.type === "h2")
                   return (
-                    <h3 key={idx} className="text-xl font-black text-slate-900 dark:text-white pt-3">
+                    <h3 key={idx} className={`text-xl font-black text-slate-900 dark:text-white pt-3 ${alignCls}`}>
                       {renderInlineRichText(block.text)}
                     </h3>
                   );
                 if (block.type === "h3")
                   return (
-                    <h4 key={idx} className="text-lg font-extrabold text-slate-800 dark:text-slate-100 pt-2">
+                    <h4 key={idx} className={`text-lg font-extrabold text-slate-800 dark:text-slate-100 pt-2 ${alignCls}`}>
                       {renderInlineRichText(block.text)}
                     </h4>
                   );
@@ -1213,7 +1368,7 @@ const GuideEditor = () => {
                   return (
                     <blockquote
                       key={idx}
-                      className="border-l-2 border-secondary-500 pl-4 py-1 italic text-slate-800 dark:text-slate-200 font-medium"
+                      className={`border-l-2 border-secondary-500 pl-4 py-1 italic text-slate-800 dark:text-slate-200 font-medium ${alignCls}`}
                     >
                       "{renderInlineRichText(block.text)}"
                     </blockquote>
@@ -1251,7 +1406,7 @@ const GuideEditor = () => {
                     </div>
                   );
                 return (
-                  <p key={idx} className="text-sm sm:text-base leading-relaxed">
+                  <p key={idx} className={`text-sm sm:text-base leading-relaxed ${alignCls}`}>
                     {renderInlineRichText(block.text)}
                   </p>
                 );

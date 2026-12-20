@@ -350,10 +350,18 @@ const GuideDetails = () => {
             </div>
           )}
           {article.content.map((block, idx) => {
+            const alignClass =
+              block.align === "center"
+                ? "text-center"
+                : block.align === "right"
+                ? "text-right"
+                : block.align === "justify"
+                ? "text-justify"
+                : "";
             switch (block.type) {
               case "p":
                 return (
-                  <p key={idx} className={block.fontStyle || ""}>
+                  <p key={idx} className={`${block.fontStyle || ""} ${alignClass}`.trim()}>
                     {renderInlineRichText(block.text)}
                   </p>
                 );
@@ -361,7 +369,7 @@ const GuideDetails = () => {
                 return (
                   <h2
                     key={idx}
-                    className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white pt-6"
+                    className={`text-xl sm:text-2xl font-black text-slate-900 dark:text-white pt-6 ${alignClass}`}
                   >
                     {renderInlineRichText(block.text)}
                   </h2>
@@ -370,7 +378,7 @@ const GuideDetails = () => {
                 return (
                   <h3
                     key={idx}
-                    className="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100 pt-4"
+                    className={`text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100 pt-4 ${alignClass}`}
                   >
                     {renderInlineRichText(block.text)}
                   </h3>
