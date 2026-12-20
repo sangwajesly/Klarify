@@ -482,7 +482,7 @@ const InputFlow = () => {
   };
 
   return (
-    <Layout>
+    <Layout hideWhatsApp={true}>
       <SEOHead
         title="Academic & Career Recommender | Klarify"
         description="Get personalized university program recommendations, concours guides, and in-demand skill paths in Cameroon."
@@ -933,7 +933,7 @@ const InputFlow = () => {
       </main>
 
       {/* MOBILE-FIRST STICKY BOTTOM ACTION BAR */}
-      <footer className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0A0E17]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 px-4 py-3 sm:py-4 shadow-xl">
+      <footer className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0A0E17]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:py-4 shadow-xl">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
           {/* Left: Back Action */}
           <button

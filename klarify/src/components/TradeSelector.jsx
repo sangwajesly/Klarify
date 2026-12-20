@@ -64,7 +64,7 @@ const TradeSelector = ({
               type="button"
               onClick={() => toggleTrade(tradeKey)}
               className={`
-                flex items-center justify-between gap-3 p-4 rounded-2xl text-sm font-semibold transition-all duration-200 text-left cursor-pointer border min-h-[60px]
+                flex items-center justify-between gap-3 p-4 rounded-2xl text-sm font-semibold transition-all duration-200 text-left cursor-pointer border min-h-[60px] overflow-hidden
                 ${
                   isSelected
                     ? "bg-secondary-500/15 dark:bg-secondary-500/20 border-secondary-500 text-slate-900 dark:text-white shadow-sm ring-1 ring-secondary-500"
@@ -72,7 +72,7 @@ const TradeSelector = ({
                 }
               `}
             >
-              <div className="flex items-center gap-3 min-w-0 pr-2">
+              <div className="flex items-center gap-3 flex-1 min-w-0">
                 <div
                   className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                     isSelected
@@ -82,7 +82,7 @@ const TradeSelector = ({
                 >
                   <Wrench size={16} />
                 </div>
-                <span className="font-bold text-sm leading-snug">
+                <span className="font-bold text-sm leading-snug min-w-0 break-words">
                   {t(`trades.${tradeKey}`)}
                 </span>
               </div>

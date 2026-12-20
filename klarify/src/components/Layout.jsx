@@ -58,6 +58,7 @@ const Layout = ({
   noPadding = false,
   hideFooter = false,
   hideHeader = false,
+  hideWhatsApp = false,
   fullScreen = false,
 }) => {
   const { user, loading, signOut } = useAuth();
@@ -440,7 +441,7 @@ const Layout = ({
       )}
 
       {/* Mobile WhatsApp Floating Action Button */}
-      {!hideHeader && (!user || user.user_metadata?.user_type !== "INSTITUTION_ADMIN") && (
+      {!hideHeader && !hideWhatsApp && (!user || user.user_metadata?.user_type !== "INSTITUTION_ADMIN") && (
         <button
           onClick={() => {
             trackEvent("whatsapp_join_click", {
